@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 namespace DuckInvaders
 {
@@ -36,7 +37,6 @@ namespace DuckInvaders
                 Exit();
 
             // TODO: Add your update logic here
-
             base.Update(gameTime);
         }
 
