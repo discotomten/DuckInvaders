@@ -9,6 +9,7 @@ namespace DuckInvaders
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private GameState gameState = GameState.Menu;
 
         public Game1()
         {
@@ -35,7 +36,6 @@ namespace DuckInvaders
         {
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-
             // TODO: Add your update logic here
             base.Update(gameTime);
         }
