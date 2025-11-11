@@ -1,7 +1,14 @@
+using Microsoft.Xna.Framework.Graphics;
+using System.Numerics;
+
 namespace DuckInvaders;
 
 public class NormalDuck : Duck
 {
+    public NormalDuck(int score, int health, int damage, Texture2D texture, Vector2 position) : base(score, health, damage, texture, position)
+    {
+    }
+
     public override void Move()
     {
         //TODO
