@@ -2,19 +2,19 @@
 
 public class Menu
 {
-	public static StartGame()
+	public static void StartGame()
     {
         // TODO: Add your logic here
     }
-    public static ViewHighscores()
+    public static void ViewHighscores()
     {
         // TODO: Add your logic here
     }
-    public static ChooseOptions()
+    public static void ChooseOptions()
     {
         // TODO: Add your logic here
     }
-    public static Exit()
+    public static void Exit()
     {
         // TODO: Add your logic here
     }
