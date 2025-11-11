@@ -10,6 +10,7 @@ namespace DuckInvaders
 {
     public class Player
     {
+        //Kan behöva ändra åtkomstnivåer för properties/metoder, men det märker vi senare 
         private string Name { get; set; }
         private int Health { get; set; } = 5;
         private int Lives { get; set; } = 3;
