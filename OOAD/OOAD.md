@@ -27,7 +27,7 @@ med den logik som behövs för att spelet ska kunna fungera som tänkt.
 I följande klassdiagram visas de inbördes förhållandena mellan klasserna samt de variabler och metoder som respektive  
 klass är tänkt att innehålla:
 
-**lägg in bild**
+![Class diagram.png](Class%20diagram.png)
 
 Klassen Duck är tänkt att vara en abstrakt klass med attribut och metoder, vilken de övriga Duck-klasserna ärver.  
 Många av klasserna interagerar med varandra. Ett exempel är high score-listan, vilken skapar en lista av Score, som i  
