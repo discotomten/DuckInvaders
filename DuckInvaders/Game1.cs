@@ -38,21 +38,26 @@ namespace DuckInvaders
 
         protected override void Update(GameTime gameTime)
         {
-            var kb = Keyboard.GetState();
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+                Exit();
+
+            //var kb = Keyboard.GetState();
+            
             switch (gameState)
             {
                 case GameState.Menu:
-                    var font = Content.Load<SpriteFont>("Font");
+                    _menu.MenuUpdate(this);
+                    break;
+                case GameState.Playing:
+                    //TODO lägg till logik
+                    break;
+                    /*var font = Content.Load<SpriteFont>("Font");
 
                     var menuOptions = new string[] { "Start Game", "Highscore", "Exit" };
-                    var selectedIndex = 0;
-                    break;
-
-
+                    var selectedIndex = 0;*/
+                   
             }
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
-            // TODO: Add your update logic here
+          
             base.Update(gameTime);
         }
 
