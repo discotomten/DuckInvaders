@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
+
 using DuckInvaders;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -80,13 +80,25 @@ public class Menu
 
     }
 
+    public void MenuDraww(SpriteBatch _spriteBatch)
+    {
+        Vector2 position = new Vector2(150, 150);
+        _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(0, 0), Color.Black);
+        for(int i = 0; i < options.Count; i++)
+        {
+            Color color = (selectedOption == i) ? Color.Yellow : Color.White;
+            _spriteBatch.DrawString(Game1.GameFont, options[i], position, color);
+            position.Y += 50;
+        }
+    }
+
 	public static void StartGame()
     {
         // TODO: Add your logic here
     }
     public void ViewHighscores(SpriteBatch spriteBatch)
     {
-        highScore.Draw(spriteBatch);
+        //highScore.Draw(spriteBatch);
         // TODO: Add your logic here
     }
     public static void ChooseOptions()

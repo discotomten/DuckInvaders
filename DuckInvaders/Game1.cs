@@ -10,9 +10,10 @@ namespace DuckInvaders
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private GameState gameState = GameState.Menu;
+        public static SpriteFont GameFont {  get; private set; }
+        public static Texture2D BackgroundSprite { get; private set; }
 
-        Texture2D backgroundSprite;
-
+        Menu _menu = new Menu(GameFont);
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -30,7 +31,7 @@ namespace DuckInvaders
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            backgroundSprite = Content.Load<Texture2D>("background");
+            BackgroundSprite = Content.Load<Texture2D>("background");
 
             // TODO: use this.Content to load your game content here
         }
