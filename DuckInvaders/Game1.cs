@@ -84,8 +84,10 @@ namespace DuckInvaders
                     gameState = GameState.Playing;
                     break;
                 case 1:
+                    gameState = GameState.Options;
                     break;
                 case 2:
+                    gameState = GameState.HighScores;
                     break;
                 case 3:
                     Exit();
