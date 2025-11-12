@@ -27,6 +27,11 @@ public class Menu
         _font = font;
     }
 
+    private bool IsKeyPressed(Keys key)
+    {
+        return currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
+    }
+
 	public static void StartGame()
     {
         // TODO: Add your logic here
