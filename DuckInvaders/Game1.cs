@@ -32,6 +32,7 @@ namespace DuckInvaders
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             BackgroundSprite = Content.Load<Texture2D>("background");
+            GameFont = Content.Load<SpriteFont>("font");
 
             // TODO: use this.Content to load your game content here
         }
@@ -65,7 +66,20 @@ namespace DuckInvaders
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            // TODO: Add your drawing code here
+            _spriteBatch.Begin();
+
+            switch (gameState)
+            {
+                case GameState.Menu:
+                    _menu.MenuDraw(_spriteBatch);
+                    break;
+
+                case GameState.Playing:
+                    break;
+            }
+
+
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
