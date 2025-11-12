@@ -5,6 +5,7 @@ namespace DuckInvaders;
 
 public class MiniDuck : Duck
 {
+    
     public MiniDuck(int score, int health, int damage, Texture2D texture, Vector2 position) : base(score, health, damage, texture, position)
     {
         health = 1;
@@ -24,6 +25,8 @@ public class MiniDuck : Duck
 
     public override void OnDamage()
     {
+
+        
         //TODO
     }
 

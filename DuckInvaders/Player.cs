@@ -17,21 +17,41 @@ namespace DuckInvaders
         private int Score { get; set; } = 0;
         private Texture2D Avatar;
         private Vector2 Position;
+        public bool IsAlive => Health > 0;
         public Player(string name, Texture2D avatar, Vector2 startPosition)
         {
             Name = name;
             Avatar = avatar;
             Position = startPosition;
-            Lives = 3;
-            Score = 0;
-            Health = 5;
+            
         }
         public static void OnDeath()
         {
             //TODO: Logik för när spelaren dör
         }
-        public static void OnDamage(int damage)
+
+        //Lite logik som förhoppningsvis funkar
+        public void OnDamage(int damage)
         {
+            if(!IsAlive) 
+                return;
+
+            Health -= damage;
+
+            if (Health <= 0)
+            {
+                Lives--;
+                if(Lives > 0)
+                {
+                    Console.WriteLine("");
+                }
+                else
+                {
+                    OnDeath();
+                }
+            }
+                
+            
             //TODO: Logik för när spelaren tar skada
         }
         public static void Shoot()
