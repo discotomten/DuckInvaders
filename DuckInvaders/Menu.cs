@@ -15,7 +15,8 @@ public class Menu
 
     private List<string> options = new List<string>() { "Start game", "Options", "View List of Highscores", "Exit" };
     private int selectedOption = 0;
-    
+    public event Action<int> OnMenuOptionSelected;
+
     private HighScore highScore;
     public Menu(HighScore highScore)
     {
