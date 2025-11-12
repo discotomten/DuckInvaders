@@ -32,6 +32,54 @@ public class Menu
         return currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
     }
 
+    public void MenuUpdate(Game1 game)
+    {
+        //Kollar vad nuvarande tilltånd är för keyboard
+        currentKeyboard = Keyboard.GetState();
+
+        //Minskar selectedOption om vi trycker på uppåtpil
+        if (IsKeyPressed(Keys.Up))
+        {
+            selectedOption--;
+        }
+
+        //Ökar selectedOption om vi trycker på nedåtpil
+        if (IsKeyPressed(Keys.Down))
+        {
+            selectedOption++;
+        }
+
+        //Säkerställer att vi inte är utanför "längden" på listan av options
+        if (selectedOption < 0)
+        {
+            selectedOption = options.Count - 1;
+        }
+        else if (selectedOption >= options.Count)
+        {
+            selectedOption = 0;
+        }
+
+        //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
+        if (IsKeyPressed(Keys.Enter))
+        {
+            switch (selectedOption)
+            {
+                case 0: //Start i menyn, behöver lägga till logik
+                    break;
+                case 1: //Options i menyn, behöver lägga till logik
+                    break;
+                case 2: //View highscore i menyn, behöver lägga till logik
+                    break;
+                case 3: //Exit i menyn, behöver lägga till logik
+                    break;
+            }
+        }
+
+        //sätt previous till den här omgångens keyboard
+        previousKeyboard = currentKeyboard;
+
+    }
+
 	public static void StartGame()
     {
         // TODO: Add your logic here
