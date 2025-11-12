@@ -63,6 +63,17 @@ public class Menu
         //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
         if (IsKeyPressed(Keys.Enter))
         {
+            switch (selectedOption)
+            {
+                case 0: //Start i menyn, behöver lägga till logik
+                    break;
+                case 1: //Options i menyn, behöver lägga till logik
+                    break;
+                case 2: //View highscore i menyn, behöver lägga till logik
+                    break;
+                case 3: //Exit i menyn, behöver lägga till logik
+                    break;
+            }
             OnMenuOptionSelected?.Invoke(selectedOption);
         }
 
