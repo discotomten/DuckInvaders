@@ -42,9 +42,6 @@ namespace DuckInvaders
         {
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-
-            //var kb = Keyboard.GetState();
-            
             switch (gameState)
             {
                 case GameState.Menu:
@@ -53,11 +50,6 @@ namespace DuckInvaders
                 case GameState.Playing:
                     //TODO lägg till logik
                     break;
-                    /*var font = Content.Load<SpriteFont>("Font");
-
-                    var menuOptions = new string[] { "Start Game", "Highscore", "Exit" };
-                    var selectedIndex = 0;*/
-                   
             }
           
             base.Update(gameTime);
