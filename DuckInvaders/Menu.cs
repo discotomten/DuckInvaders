@@ -65,15 +65,19 @@ public class Menu
         {
             switch (selectedOption)
             {
-                case 0: //Start i menyn, behöver lägga till logik
+                case 0: 
                     break;
-                case 1: //Options i menyn, behöver lägga till logik
+                case 1: 
                     break;
-                case 2: //View highscore i menyn, behöver lägga till logik
+                case 2: 
                     break;
-                case 3: //Exit i menyn, behöver lägga till logik
+                case 3: 
                     break;
             }
+            /* Här triggas eventet som hanterar menyvalet, 
+             behåller ändå switchen utifall vi vill ha någon särskild logik innan vi kallar på eventet
+            och kommer in i GameState för menyvalet
+             */
             OnMenuOptionSelected?.Invoke(selectedOption);
         }
 
