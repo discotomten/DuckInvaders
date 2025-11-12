@@ -22,6 +22,11 @@ public class Menu
         this.highScore = highScore;
     }
 
+    public Menu(SpriteFont font)
+    {
+        _font = font;
+    }
+
 	public static void StartGame()
     {
         // TODO: Add your logic here
