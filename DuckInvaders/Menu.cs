@@ -80,7 +80,7 @@ public class Menu
 
     }
 
-    public void MenuDraww(SpriteBatch _spriteBatch)
+    public void MenuDraw(SpriteBatch _spriteBatch)
     {
         Vector2 position = new Vector2(150, 150);
         _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(0, 0), Color.Black);
