@@ -83,5 +83,21 @@ namespace DuckInvaders
 
             base.Draw(gameTime);
         }
+        private void HandleMenuOptionSelected(int selectedOption)
+        {
+            switch (selectedOption)
+            {
+                case 0:
+                    gameState = GameState.Playing;
+                    break;
+                case 1:
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    Exit();
+                    break;
+            }
+        }
     }
 }
