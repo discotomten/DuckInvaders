@@ -7,6 +7,9 @@ public class MegaDuck : Duck
 {
     public MegaDuck(int score, int health, int damage, Texture2D texture, Vector2 position) : base(score, health, damage, texture, position)
     {
+        health = 3;
+        score = 3;
+        damage = 3;
     }
 
     public static void SpecialAttack()
