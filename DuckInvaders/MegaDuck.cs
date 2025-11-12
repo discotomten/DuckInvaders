@@ -5,7 +5,8 @@ namespace DuckInvaders;
 
 public class MegaDuck : Duck
 {
-    public MegaDuck(int score, int health, int damage, Texture2D texture, Vector2 position) : base(score, health, damage, texture, position)
+    public MegaDuck(int score, int health, int damage, Texture2D texture, Vector2 position) 
+        : base(score, health, damage,true, texture, position)
     {
         health = 3;
         score = 3;
