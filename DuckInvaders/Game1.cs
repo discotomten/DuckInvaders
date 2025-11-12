@@ -10,7 +10,7 @@ namespace DuckInvaders
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private GameState gameState = GameState.Menu;
-        public static SpriteFont GameFont {  get; private set; }
+        public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
 
         Menu _menu = new Menu(GameFont);
@@ -50,8 +50,15 @@ namespace DuckInvaders
                 case GameState.Playing:
                     //TODO lägg till logik
                     break;
+                case GameState.Options:
+                    //TODO lägg till logik
+                    break;
+                case GameState.HighScores:
+                    _menu.ViewHighscores(_spriteBatch);
+                    break;
+                    //TODO lägg till logik
             }
-          
+
             base.Update(gameTime);
         }
 
@@ -66,9 +73,15 @@ namespace DuckInvaders
                 case GameState.Menu:
                     _menu.MenuDraw(_spriteBatch);
                     break;
-
                 case GameState.Playing:
                     break;
+                    //TODO lägg till logik
+                case GameState.Options:
+                    break;
+                    //TODO lägg till logik
+                case GameState.HighScores:
+                    break;
+                    //TODO lägg till logik
             }
 
 
