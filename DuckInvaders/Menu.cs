@@ -89,6 +89,7 @@ public class Menu
     public void MenuDraw(SpriteBatch _spriteBatch)
     {
         float scale = 0.5f;
+
         Vector2 position = new Vector2(150, 150);
         _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100,0),null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
         for(int i = 0; i < options.Count; i++)
@@ -97,6 +98,7 @@ public class Menu
             _spriteBatch.DrawString(Game1.GameFont, options[i], position, color);
             position.Y += 50;
         }
+
     }
 
 	public static void StartGame()

@@ -43,11 +43,13 @@ namespace DuckInvaders
         {
             HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
             Vector2 position = new Vector2(200, 100);
+            int number = 1;
             foreach (var score in HighScores)
             {
-                string scoreText = $"{score.PlayerName}: {score.PlayerScore}";
+                string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";
                 _spriteBatch.DrawString(_font, scoreText, position, Color.White);
                 position.Y += 40;
+                number++;
             }
         }
     }

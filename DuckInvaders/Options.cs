@@ -18,6 +18,10 @@ namespace DuckInvaders
 
         private List<string> options = new List<string>() { "gädda", "misse", "player", "Exit" };
         private int selectedAvatar = 0;
+        public Options(SpriteFont font)
+        {
+            _font = font;
+        }
         public static void SetAvatar()
         {
             //TODO: Logik för att byta avatar
