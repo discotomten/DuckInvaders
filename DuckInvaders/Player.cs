@@ -34,6 +34,8 @@ namespace DuckInvaders
             this._font = font;
         }
 
+        public Player() { }
+
         public void Update(KeyboardState keyboardState, int screenWidth)
         {
             if (keyboardState.IsKeyDown(Keys.Left))
