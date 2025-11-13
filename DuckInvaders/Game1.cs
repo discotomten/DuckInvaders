@@ -75,10 +75,10 @@ namespace DuckInvaders
                     break;
                 case GameState.Playing:
                     break;
-                    //TODO lägg till logik
+                //TODO lägg till logik
                 case GameState.Options:
                     break;
-                    //TODO lägg till logik
+                //TODO lägg till logik
                 case GameState.HighScores:
                     break;
                     //TODO lägg till logik
