@@ -18,7 +18,11 @@ namespace DuckInvaders
 
     {
         private SpriteFont _font;
+        private KeyboardState currentKeyboard;
+        private KeyboardState previousKeyboard;
         private static readonly string filePath = "highscores.json";
+        public event Action<string> OnMenuOptionSelected;
+
         private static List<Score> HighScores { get; set; } = new List<Score>();
         public HighScore(SpriteFont font)
         {
@@ -27,34 +31,46 @@ namespace DuckInvaders
         }
         public static void Serialize()
         {
-            string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true});
+            string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(filePath, json);
         }
         public static void Deserialize()
         {
             if (!File.Exists(filePath))
             {
-                HighScores = new List<Score>{};
+                HighScores = new List<Score> { };
                 return;
             }
             string json = File.ReadAllText(filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
         }
+        public void Update(Game1 game)
+        {
+            currentKeyboard = Keyboard.GetState();
+            if (IsKeyPressed(Keys.Escape))
+            {
+                OnMenuOptionSelected?.Invoke("ReturnToMenu");
+            }
+            previousKeyboard = currentKeyboard;
+        }
+        private bool IsKeyPressed(Keys key)
+        {
+            return currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
+        }
         public void Draw(SpriteBatch _spriteBatch)
         {
             float scale = 0.5f;
             HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
-            Vector2 position = new Vector2(200, 100);
+            Vector2 position = new Vector2(150, 150);
             int number = 1;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
-            int menuWidth = HighScores.Max(s => s.PlayerName.Length);
-            menuWidth += HighScores.Max(s => s.PlayerScore.ToString().Length);
-            menuWidth += menuWidth * 40;
-            int menuHeight = HighScores.Count * 50;
-            Rectangle menuRect = new Rectangle(180, 80, menuWidth, menuHeight);
+            int menuWidth = 580;
+            int menuHeight = HighScores.Count * 100;
+            Rectangle menuRect = new Rectangle(140, 50, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
+            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(250, 50), Color.White);
             foreach (var score in HighScores)
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";

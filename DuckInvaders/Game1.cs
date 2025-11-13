@@ -60,6 +60,7 @@ namespace DuckInvaders
             _player = new Player(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
+            _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
 
             // TODO: use this.Content to load your game content here
         }
@@ -80,7 +81,7 @@ namespace DuckInvaders
                     _options.MenuUpdate(this);
                     break;
                 case GameState.HighScores:
-                    _menu.ViewHighscores(_spriteBatch);
+                    _highScore.Update(this);
                     break;
                     //TODO lägg till logik
             }
