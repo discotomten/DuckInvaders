@@ -24,10 +24,6 @@ namespace DuckInvaders
             _font = font;
             Deserialize();
         }
-        public static void PrintHighScores()
-        {
-            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
-        }
         public static void Serialize()
         {
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true});
@@ -45,6 +41,7 @@ namespace DuckInvaders
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
             Vector2 position = new Vector2(200, 100);
             foreach (var score in HighScores)
             {
