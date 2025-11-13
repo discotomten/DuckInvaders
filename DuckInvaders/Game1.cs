@@ -12,9 +12,8 @@ namespace DuckInvaders
         private GameState gameState = GameState.Menu;
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
-
-        Menu _menu = new Menu(GameFont);
-        HighScore _highScore = new HighScore(GameFont);
+        Menu _menu;
+        HighScore _highScore;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
