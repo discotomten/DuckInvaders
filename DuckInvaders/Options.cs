@@ -1,22 +1,30 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Windows.Forms.Design.AxImporter;
+using DuckInvaders;
+using Microsoft.Xna.Framework.Input;
 
 namespace DuckInvaders
 {
     public class Options
     {
+        private KeyboardState previousKeyboard;
+        private KeyboardState currentKeyboard;
+        private SpriteFont _font;
+
+        private List<string> options = new List<string>() { "gädda", "misse", "player", "Exit" };
+        private int selectedAvatar = 0;
         public static void SetAvatar()
         {
             //TODO: Logik för att byta avatar
             int selectedAvatar = 0;
             int chosenAvatar = selectedAvatar;
-
-
         }
+        private bool IsKeyPressed(Keys key) => currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
         public void MenuUpdate(Game1 game)
         {
             //Kollar vad nuvarande tilltånd är för keyboard
@@ -25,29 +33,29 @@ namespace DuckInvaders
             //Minskar selectedOption om vi trycker på uppåtpil
             if (IsKeyPressed(Keys.Up))
             {
-                selectedOption--;
+                selectedAvatar--;
             }
 
             //Ökar selectedOption om vi trycker på nedåtpil
             if (IsKeyPressed(Keys.Down))
             {
-                selectedOption++;
+                selectedAvatar++;
             }
 
             //Säkerställer att vi inte är utanför "längden" på listan av options
-            if (selectedOption < 0)
+            if (selectedAvatar < 0)
             {
-                selectedOption = options.Count - 1;
+                selectedAvatar = options.Count - 1;
             }
-            else if (selectedOption >= options.Count)
+            else if (selectedAvatar >= options.Count)
             {
-                selectedOption = 0;
+                selectedAvatar = 0;
             }
 
             //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
             if (IsKeyPressed(Keys.Enter))
             {
-                switch (selectedOption)
+                switch (selectedAvatar)
                 {
                     case 0:
                         break;
@@ -62,7 +70,7 @@ namespace DuckInvaders
                  behåller ändå switchen utifall vi vill ha någon särskild logik innan vi kallar på eventet
                 och kommer in i GameState för menyvalet
                  */
-                OnMenuOptionSelected?.Invoke(selectedOption);
+             
             }
 
             //sätt previous till den här omgångens keyboard
