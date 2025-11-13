@@ -31,7 +31,7 @@ namespace DuckInvaders
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            BackgroundSprite = Content.Load<Texture2D>("background");
+            BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
             GameFont = Content.Load<SpriteFont>("font");
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
 
