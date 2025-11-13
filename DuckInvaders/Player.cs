@@ -1,11 +1,12 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Xna.Framework;
 
 
 namespace DuckInvaders
@@ -35,6 +36,14 @@ namespace DuckInvaders
         }
 
         public Player() { }
+
+        public void LoadContent(ContentManager content)
+        {
+            Avatar = Game1.Avatars[0]; //Här kan vi hämta annat värde från Options om spelaren valt annan avatar, alt sätta default
+            Position = new Vector2(300, 370);
+
+        }
+
 
         public void Update(KeyboardState keyboardState, int screenWidth)
         {
