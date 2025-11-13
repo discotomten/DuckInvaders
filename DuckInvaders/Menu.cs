@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using System.Linq;
 using DuckInvaders;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -92,7 +92,15 @@ public class Menu
 
         Vector2 position = new Vector2(150, 150);
         _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100,0),null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-        for(int i = 0; i < options.Count; i++)
+
+        Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
+        rectTexture.SetData(new[] { Color.Gray });
+        int menuWidth = options.Max().Length * 20;
+        int menuHeight = options.Count * 50;
+        Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
+        _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
+
+        for (int i = 0; i < options.Count; i++)
         {
             Color color = (selectedOption == i) ? Color.Black : Color.White;
             _spriteBatch.DrawString(Game1.GameFont, options[i], position, color);
