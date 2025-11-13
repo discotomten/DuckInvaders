@@ -122,6 +122,7 @@ namespace DuckInvaders
         {
             switch (selectedOption)
             {
+                //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
                     gameState = GameState.Playing;
                     break;
