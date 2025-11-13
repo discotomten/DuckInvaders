@@ -39,13 +39,11 @@ namespace DuckInvaders
             {
                 selectedAvatar--;
             }
-
             //Ökar selectedOption om vi trycker på nedåtpil
             if (IsKeyPressed(Keys.Down))
             {
                 selectedAvatar++;
             }
-
             //Säkerställer att vi inte är utanför "längden" på listan av options
             if (selectedAvatar < 0)
             {
@@ -55,7 +53,6 @@ namespace DuckInvaders
             {
                 selectedAvatar = 0;
             }
-
             //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
             if (IsKeyPressed(Keys.Enter))
             {
@@ -72,10 +69,8 @@ namespace DuckInvaders
                 }
              
             }
-
             //sätt previous till den här omgångens keyboard
             previousKeyboard = currentKeyboard;
-
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
@@ -83,7 +78,7 @@ namespace DuckInvaders
 
             Vector2 position = new Vector2(150, 150);
             Vector2 shadowPosition = new Vector2(152, 152);
-            float textSize = 1.8f;
+            float textSize = 1f;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             
             
