@@ -17,6 +17,7 @@ namespace DuckInvaders
 
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
+        GamePlay _gamePlay = new GamePlay(GameFont);
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -43,6 +44,7 @@ namespace DuckInvaders
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
+            _gamePlay = new GamePlay(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
 
             // TODO: use this.Content to load your game content here
@@ -84,6 +86,7 @@ namespace DuckInvaders
                     _menu.MenuDraw(_spriteBatch);
                     break;
                 case GameState.Playing:
+                    _gamePlay.DrawGameStart(_spriteBatch);
                     break;
                 //TODO lägg till logik
                 case GameState.Options:
