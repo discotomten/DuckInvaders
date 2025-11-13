@@ -17,11 +17,21 @@ namespace DuckInvaders
 
         public bool IsActive = true;
 
-        public CannonBall() 
+        public CannonBall(Texture2D texture, Vector2 startPosition, Vector2 direction, float speed) 
+        {
+            this.texture = texture;
+            Position = startPosition;
+            Velocity = direction * speed;
+        }
+
+        public void UpdateBall(GameTime gameTime)
         {
 
         }
+        public void DrawBall(SpriteBatch spriteBatch)
+        {
 
+        }
        
     }
 
