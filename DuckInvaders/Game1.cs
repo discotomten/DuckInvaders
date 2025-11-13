@@ -81,6 +81,7 @@ namespace DuckInvaders
                     break;
                 //TODO lägg till logik
                 case GameState.HighScores:
+                    _highScore.Draw(_spriteBatch);
                     break;
                     //TODO lägg till logik
             }

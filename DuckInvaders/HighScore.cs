@@ -45,7 +45,6 @@ namespace DuckInvaders
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
-            _spriteBatch.Begin();
             Vector2 position = new Vector2(200, 100);
             foreach (var score in HighScores)
             {
@@ -53,7 +52,6 @@ namespace DuckInvaders
                 _spriteBatch.DrawString(_font, scoreText, position, Color.White);
                 position.Y += 40;
             }
-            _spriteBatch.End();
         }
     }
 }
