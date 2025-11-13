@@ -17,7 +17,7 @@ namespace DuckInvaders
         private KeyboardState currentKeyboard;
         private SpriteFont _font;
 
-        private List<string> options = new List<string>() { "gadda", "misse", "player", "Exit" };
+        private List<string> options = new List<string>() { "Gadda", "Misse", "Player", "Exit" };
         private int selectedAvatar = 0;
         public Options(SpriteFont font)
         {
@@ -25,7 +25,6 @@ namespace DuckInvaders
         }
         public static void SetAvatar()
         {
-            //TODO: Logik för att byta avatar
             int selectedAvatar = 0;
             int chosenAvatar = selectedAvatar;
         }
@@ -71,10 +70,6 @@ namespace DuckInvaders
                     case 3:
                         break;
                 }
-                /* Här triggas eventet som hanterar menyvalet, 
-                 behåller ändå switchen utifall vi vill ha någon särskild logik innan vi kallar på eventet
-                och kommer in i GameState för menyvalet
-                 */
              
             }
 
