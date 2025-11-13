@@ -19,7 +19,14 @@ namespace DuckInvaders
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
-            _spriteBatch.Draw(Game1.Avatars[0], new Vector2(300, 250), Color.White);
+            _spriteBatch.Draw(Game1.Avatars[0], new Vector2(300, 370), Color.White);
+
+            var position = new Vector2(20, 30);
+            for(int i = 0; i < Game1.Ducks.Count; i++)
+            {
+                _spriteBatch.Draw(Game1.Ducks[i], position, Color.White);
+                position.X += 90;
+            }
         }
     }
 }
