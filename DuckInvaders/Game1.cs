@@ -12,7 +12,7 @@ namespace DuckInvaders
         private GameState gameState = GameState.Menu;
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
-        Texture2D[] avatars;
+        public static Texture2D[] Avatars { get; private set; }
         int selectedAvatar = 0;
 
         Menu _menu = new Menu(GameFont);
@@ -34,12 +34,12 @@ namespace DuckInvaders
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
-            avatars = new Texture2D[]
-    {
-        Content.Load<Texture2D>("gadda"),
-        Content.Load<Texture2D>("misse"),
-        Content.Load<Texture2D>("player"),
-    };
+            Avatars = new Texture2D[]
+            {
+                Content.Load<Texture2D>("gadda"),
+                Content.Load<Texture2D>("misse"),
+                Content.Load<Texture2D>("player"),
+            };
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
