@@ -11,10 +11,16 @@ namespace DuckInvaders
     public class GamePlay
     {
         private SpriteFont _font;
+        private Player _player;
 
         public GamePlay(SpriteFont font)
         {
             this._font = font; 
+        }
+
+        public GamePlay()
+        {
+            _player = new Player();
         }
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
