@@ -34,6 +34,8 @@ namespace DuckInvaders
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
             GameFont = Content.Load<SpriteFont>("font");
+            _menu = new Menu(GameFont);
+            _highScore = new HighScore(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
 
             // TODO: use this.Content to load your game content here

@@ -22,7 +22,7 @@ namespace DuckInvaders
         public HighScore(SpriteFont font)
         {
             _font = font;
-            Deserialize(filePath);
+            Deserialize();
         }
         public static void PrintHighScores()
         {
@@ -33,7 +33,7 @@ namespace DuckInvaders
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true});
             File.WriteAllText(filePath, json);
         }
-        public static void Deserialize(string path)
+        public static void Deserialize()
         {
             if (!File.Exists(filePath))
             {
