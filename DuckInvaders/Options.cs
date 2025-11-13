@@ -91,7 +91,7 @@ namespace DuckInvaders
             for (int i = 0; i < options.Count; i++)
             {
                 Color color = (selectedAvatar == i) ? Color.Black : Color.White;
-                _spriteBatch.DrawString(Game1.GameFont, options[i], position, color);
+                _spriteBatch.DrawString(_font, options[i], position, color);
                 position.Y += 50;
             }
 
