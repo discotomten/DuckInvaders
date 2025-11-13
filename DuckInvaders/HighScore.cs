@@ -19,7 +19,11 @@ namespace DuckInvaders
         private SpriteFont _font;
         private static readonly string filePath = "highscores.json";
         private static List<Score> HighScores { get; set; } = new List<Score>();
-
+        public HighScore(SpriteFont font)
+        {
+            _font = font;
+            Deserialize(filePath);
+        }
         public static void PrintHighScores()
         {
             HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
@@ -29,7 +33,7 @@ namespace DuckInvaders
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true});
             File.WriteAllText(filePath, json);
         }
-        public static void Deserialize()
+        public static void Deserialize(string path)
         {
             if (!File.Exists(filePath))
             {
