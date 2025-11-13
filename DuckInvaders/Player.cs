@@ -5,6 +5,8 @@ using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -23,6 +25,7 @@ namespace DuckInvaders
         public Vector2 Position { get; set; }
         public bool IsAlive => Health > 0;
         private SpriteFont _font;
+        private List<CannonBall> cannonBalls = new List<CannonBall>();
         public Player(string name, Texture2D avatar, Vector2 startPosition)
         {
             Name = name;
@@ -37,17 +40,23 @@ namespace DuckInvaders
 
         public Player() { }
 
+        public List<CannonBall> CannonBalls => cannonBalls;
+        Texture2D _cannonballTexture;
+
         public void LoadContent(ContentManager content)
         {
             Avatar = Game1.Avatars[0]; //Här kan vi hämta annat värde från Options om spelaren valt annan avatar, alt sätta default
             Position = new Vector2(300, 370);
+            _cannonballTexture = content.Load<Texture2D>("Kanonkula");
         }
-
-
+        
+        //Gör så att man inte kan spamma skott
+        KeyboardState previousKeyboard;
         public void Update(GameTime gameTime)
         {
-            KeyboardState keyboardState = Keyboard.GetState();
 
+            KeyboardState keyboardState = Keyboard.GetState();
+            
             if (keyboardState.IsKeyDown(Keys.Left))
             {
                 Position = new Vector2(Position.X - speed, Position.Y);
@@ -56,10 +65,22 @@ namespace DuckInvaders
             {
                 Position = new Vector2(Position.X + speed, Position.Y);
             }
+            if (keyboardState.IsKeyDown(Keys.Space) && previousKeyboard.IsKeyUp(Keys.Space))
+            {
+                Vector2 startPos = Position;
+                Vector2 direction = new Vector2(0, -1);
+                float speed = 10f;
+
+                cannonBalls.Add(new CannonBall(_cannonballTexture, Position, direction, speed));
+            }
+            previousKeyboard = keyboardState;
+
+            
         }
         public void PlayerDraw(SpriteBatch _spriteBatch)
         {
             _spriteBatch.Draw(Avatar,Position, Color.White);
+            
         }
         
         public static void OnDeath()
