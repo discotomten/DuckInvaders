@@ -77,6 +77,7 @@ namespace DuckInvaders
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
+            //TODO: Kanske snygga till det här lite mer om vi får tid
             float scale = 0.5f;
 
             Vector2 position = new Vector2(150, 150);
