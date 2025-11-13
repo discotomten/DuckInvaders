@@ -47,12 +47,11 @@ namespace DuckInvaders
             Vector2 position = new Vector2(200, 100);
             int number = 1;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-
-
             Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
             int menuWidth = HighScores.Max(s => s.PlayerName.Length);
-            menuWidth += HighScores.Max(s => s.PlayerScore.ToString().Length) * 100;
+            menuWidth += HighScores.Max(s => s.PlayerScore.ToString().Length);
+            menuWidth += menuWidth * 40;
             int menuHeight = HighScores.Count * 50;
             Rectangle menuRect = new Rectangle(180, 80, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
