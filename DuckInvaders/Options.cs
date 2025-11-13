@@ -10,7 +10,9 @@ namespace DuckInvaders
     {
         public static void SetAvatar()
         {
-            //TODO: Logik för att välja avatar
+            //TODO: Logik för att byta avatar
+
+
         }
         public static void ChangeColour()
         {
