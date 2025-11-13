@@ -27,7 +27,6 @@ namespace DuckInvaders
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-
             base.Initialize();
         }
 
@@ -42,6 +41,8 @@ namespace DuckInvaders
         Content.Load<Texture2D>("player"),
     };
             GameFont = Content.Load<SpriteFont>("font");
+            _menu = new Menu(GameFont);
+            _highScore = new HighScore(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
 
             // TODO: use this.Content to load your game content here

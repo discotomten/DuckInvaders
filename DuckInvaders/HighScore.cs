@@ -22,18 +22,14 @@ namespace DuckInvaders
         public HighScore(SpriteFont font)
         {
             _font = font;
-            Deserialize(filePath);
-        }
-        public static void PrintHighScores()
-        {
-            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
+            Deserialize();
         }
         public static void Serialize()
         {
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true});
             File.WriteAllText(filePath, json);
         }
-        public static void Deserialize(string path)
+        public static void Deserialize()
         {
             if (!File.Exists(filePath))
             {
@@ -45,6 +41,7 @@ namespace DuckInvaders
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
             Vector2 position = new Vector2(200, 100);
             foreach (var score in HighScores)
             {
