@@ -43,15 +43,13 @@ namespace DuckInvaders
                 Lives--;
                 if(Lives > 0)
                 {
-                    Console.WriteLine("");
+                    Respawn();
                 }
                 else
                 {
                     OnDeath();
                 }
             }
-                
-            
             //TODO: Logik för när spelaren tar skada
         }
         public static void Shoot()
@@ -61,6 +59,10 @@ namespace DuckInvaders
         public static void Move(Vector2 direction)
         {
             //TODO: Logik för när spelaren rör sig
+        }
+        private void Respawn()
+        {
+            Health = 5;
         }
     }
 }
