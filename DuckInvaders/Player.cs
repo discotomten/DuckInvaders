@@ -1,23 +1,27 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Xna.Framework;
+
 
 namespace DuckInvaders
 {
     public class Player
     {
         //Kan behöva ändra åtkomstnivåer för properties/metoder, men det märker vi senare 
-        private string Name { get; set; }
-        private int Health { get; set; } = 5;
-        private int Lives { get; set; } = 3;
-        private int Score { get; set; } = 0;
-        private Texture2D Avatar;
-        private Vector2 Position;
+        public string Name { get; set; }
+        public int Health { get; set; } = 5;
+        public int Lives { get; set; } = 3;
+        public int Score { get; set; } = 0;
+        private float speed = 5f;
+        public Texture2D Avatar { get; set; }
+        public Vector2 Position { get; set; }
         public bool IsAlive => Health > 0;
+        private SpriteFont _font;
         public Player(string name, Texture2D avatar, Vector2 startPosition)
         {
             Name = name;
@@ -25,6 +29,27 @@ namespace DuckInvaders
             Position = startPosition;
             
         }
+        public Player(SpriteFont font)
+        {
+            this._font = font;
+        }
+
+        public void Update(KeyboardState keyboardState, int screenWidth)
+        {
+            if (keyboardState.IsKeyDown(Keys.Left))
+            {
+                Position = new Vector2(Position.X - speed, Position.Y);
+            }
+            if (keyboardState.IsKeyDown(Keys.Right))
+            {
+                Position = new Vector2(Position.X + speed, Position.Y);
+            }
+        }
+        public void PlayerDraw(SpriteBatch _spriteBatch)
+        {
+            _spriteBatch.Draw(Game1.Avatars[0], new Vector2(300, 370), Color.White);
+        }
+        
         public static void OnDeath()
         {
             //TODO: Logik för när spelaren dör
