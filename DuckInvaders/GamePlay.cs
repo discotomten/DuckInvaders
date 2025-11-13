@@ -24,15 +24,25 @@ namespace DuckInvaders
             _player = new Player();
         }
 
+        
+       
+
         public void LoadContent(ContentManager content)
         {
             _player = new Player();
             _player.LoadContent(content);
+            
         }
 
         public void UpdateGamePlay(GameTime gameTime)
         {
             _player.Update(gameTime);
+            foreach (var balls in _player.CannonBalls)
+            {
+                balls.UpdateBall(gameTime);
+            }
+            _player.CannonBalls.RemoveAll(p => !p.IsActive);
+
         }
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
@@ -46,6 +56,10 @@ namespace DuckInvaders
                 position.X += 90;
             }
             _player.PlayerDraw(_spriteBatch);
+            foreach(var balls in _player.CannonBalls)
+            {
+                balls.DrawBall(_spriteBatch);
+            }
         }
     }
 }
