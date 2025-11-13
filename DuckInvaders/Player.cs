@@ -1,11 +1,12 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Xna.Framework;
 
 
 namespace DuckInvaders
@@ -34,8 +35,19 @@ namespace DuckInvaders
             this._font = font;
         }
 
-        public void Update(KeyboardState keyboardState, int screenWidth)
+        public Player() { }
+
+        public void LoadContent(ContentManager content)
         {
+            Avatar = Game1.Avatars[0]; //Här kan vi hämta annat värde från Options om spelaren valt annan avatar, alt sätta default
+            Position = new Vector2(300, 370);
+        }
+
+
+        public void Update(GameTime gameTime)
+        {
+            KeyboardState keyboardState = Keyboard.GetState();
+
             if (keyboardState.IsKeyDown(Keys.Left))
             {
                 Position = new Vector2(Position.X - speed, Position.Y);
@@ -47,7 +59,7 @@ namespace DuckInvaders
         }
         public void PlayerDraw(SpriteBatch _spriteBatch)
         {
-            _spriteBatch.Draw(Game1.Avatars[0], new Vector2(300, 370), Color.White);
+            _spriteBatch.Draw(Avatar,Position, Color.White);
         }
         
         public static void OnDeath()

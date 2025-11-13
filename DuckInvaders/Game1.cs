@@ -19,7 +19,7 @@ namespace DuckInvaders
         Player _player = new Player(GameFont);
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
-        GamePlay _gamePlay = new GamePlay(GameFont);
+        private GamePlay _gamePlay;
         Options _options = new Options(GameFont);
         public Game1()
         {
@@ -30,7 +30,7 @@ namespace DuckInvaders
 
         protected override void Initialize()
         {
-            // TODO: Add your initialization logic here
+            _gamePlay = new GamePlay();
             base.Initialize();
         }
 
@@ -55,7 +55,7 @@ namespace DuckInvaders
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
-            _gamePlay = new GamePlay(GameFont);
+            _gamePlay.LoadContent(Content);
             _options = new Options(GameFont);
             _player = new Player(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
@@ -75,7 +75,7 @@ namespace DuckInvaders
                     _menu.MenuUpdate(this);
                     break;
                 case GameState.Playing:
-                    //TODO lägg till logik
+                    _gamePlay.UpdateGamePlay(gameTime);
                     break;
                 case GameState.Options:
                     _options.MenuUpdate(this);
