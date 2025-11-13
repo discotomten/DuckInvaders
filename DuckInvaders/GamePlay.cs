@@ -30,6 +30,11 @@ namespace DuckInvaders
             _player.LoadContent(content);
         }
 
+        public void UpdateGamePlay(GameTime gameTime)
+        {
+            _player.Update(gameTime);
+        }
+
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
             _spriteBatch.Draw(Game1.Avatars[0], new Vector2(300, 370), Color.White);
