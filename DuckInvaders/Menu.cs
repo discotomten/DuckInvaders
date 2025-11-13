@@ -15,7 +15,7 @@ public class Menu
 
     private List<string> options = new List<string>() { "Start game", "Options", "View List of Highscores", "Exit" };
     private int selectedOption = 0;
-    public event Action<int> OnMenuOptionSelected;
+    public event Action<string> OnMenuOptionSelected;
 
     private HighScore highScore;
     public Menu(HighScore highScore)
@@ -65,20 +65,23 @@ public class Menu
         {
             switch (selectedOption)
             {
-                case 0: 
+                case 0:
+                    OnMenuOptionSelected?.Invoke("Play");
                     break;
-                case 1: 
+                case 1:
+                    OnMenuOptionSelected?.Invoke("Options");
                     break;
-                case 2: 
+                case 2:
+                    OnMenuOptionSelected?.Invoke("Highscores");
                     break;
-                case 3: 
+                case 3:
+                    OnMenuOptionSelected?.Invoke("Exit");
                     break;
             }
             /* Här triggas eventet som hanterar menyvalet, 
              behåller ändå switchen utifall vi vill ha någon särskild logik innan vi kallar på eventet
             och kommer in i GameState för menyvalet
              */
-            OnMenuOptionSelected?.Invoke(selectedOption);
         }
 
         //sätt previous till den här omgångens keyboard
@@ -91,7 +94,7 @@ public class Menu
         float scale = 0.5f;
 
         Vector2 position = new Vector2(150, 150);
-        _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100,0),null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+        _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
         Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
         rectTexture.SetData(new[] { Color.Gray });
@@ -109,7 +112,7 @@ public class Menu
 
     }
 
-	public static void StartGame()
+    public static void StartGame()
     {
         // TODO: Add your logic here
     }

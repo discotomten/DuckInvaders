@@ -59,6 +59,7 @@ namespace DuckInvaders
             _options = new Options(GameFont);
             _player = new Player(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
+            _options.OnMenuOptionSelected += HandleMenuOptionSelected;
 
             // TODO: use this.Content to load your game content here
         }
@@ -117,21 +118,24 @@ namespace DuckInvaders
 
             base.Draw(gameTime);
         }
-        private void HandleMenuOptionSelected(int selectedOption)
+        private void HandleMenuOptionSelected(string selectedOption)
         {
             switch (selectedOption)
             {
-                case 0:
+                case "Play":
                     gameState = GameState.Playing;
                     break;
-                case 1:
+                case "Options":
                     gameState = GameState.Options;
                     break;
-                case 2:
+                case "Highscores":
                     gameState = GameState.HighScores;
                     break;
-                case 3:
+                case "Exit":
                     Exit();
+                    break;
+                case "ReturnToMenu":
+                    gameState = GameState.Menu;
                     break;
             }
         }

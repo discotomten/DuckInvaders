@@ -16,6 +16,8 @@ namespace DuckInvaders
         private KeyboardState previousKeyboard;
         private KeyboardState currentKeyboard;
         private SpriteFont _font;
+        public event Action<string> OnMenuOptionSelected;
+
 
         private List<string> options = new List<string>() { "Gadda", "Misse", "Player", "Exit" };
         private int selectedAvatar = 0;
@@ -65,6 +67,7 @@ namespace DuckInvaders
                     case 2:
                         break;
                     case 3:
+                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                 }
              
