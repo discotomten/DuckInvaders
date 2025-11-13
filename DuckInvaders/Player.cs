@@ -41,12 +41,13 @@ namespace DuckInvaders
         {
             Avatar = Game1.Avatars[0]; //Här kan vi hämta annat värde från Options om spelaren valt annan avatar, alt sätta default
             Position = new Vector2(300, 370);
-
         }
 
 
-        public void Update(KeyboardState keyboardState, int screenWidth)
+        public void Update(GameTime gameTime)
         {
+            KeyboardState keyboardState = Keyboard.GetState();
+
             if (keyboardState.IsKeyDown(Keys.Left))
             {
                 Position = new Vector2(Position.X - speed, Position.Y);
