@@ -26,10 +26,16 @@ namespace DuckInvaders
 
         public void UpdateBall(GameTime gameTime)
         {
+            Position += Velocity;
 
+            //Inaktivera om den går utanför skärmen
+            if (Position.X < 0 || Position.X > 800 || Position.Y < 0 || Position.Y > 480)
+                IsActive = false;
         }
         public void DrawBall(SpriteBatch spriteBatch)
         {
+            if (IsActive)
+                spriteBatch.Draw(texture, Position, Color.White);
 
         }
        
