@@ -17,7 +17,7 @@ namespace DuckInvaders
         private KeyboardState currentKeyboard;
         private SpriteFont _font;
 
-        private List<string> options = new List<string>() { "gädda", "misse", "player", "Exit" };
+        private List<string> options = new List<string>() { "gadda", "misse", "player", "Exit" };
         private int selectedAvatar = 0;
         public Options(SpriteFont font)
         {
