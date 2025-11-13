@@ -1,12 +1,13 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using DuckInvaders;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Windows.Forms.Design.AxImporter;
-using DuckInvaders;
-using Microsoft.Xna.Framework.Input;
 
 namespace DuckInvaders
 {
@@ -16,7 +17,7 @@ namespace DuckInvaders
         private KeyboardState currentKeyboard;
         private SpriteFont _font;
 
-        private List<string> options = new List<string>() { "gädda", "misse", "player", "Exit" };
+        private List<string> options = new List<string>() { "Gadda", "Misse", "Player", "Exit" };
         private int selectedAvatar = 0;
         public Options(SpriteFont font)
         {
@@ -24,7 +25,6 @@ namespace DuckInvaders
         }
         public static void SetAvatar()
         {
-            //TODO: Logik för att byta avatar
             int selectedAvatar = 0;
             int chosenAvatar = selectedAvatar;
         }
@@ -70,16 +70,38 @@ namespace DuckInvaders
                     case 3:
                         break;
                 }
-                /* Här triggas eventet som hanterar menyvalet, 
-                 behåller ändå switchen utifall vi vill ha någon särskild logik innan vi kallar på eventet
-                och kommer in i GameState för menyvalet
-                 */
              
             }
 
             //sätt previous till den här omgångens keyboard
             previousKeyboard = currentKeyboard;
 
+        }
+        public void Draw(SpriteBatch _spriteBatch)
+        {
+            float scale = 0.5f;
+
+            Vector2 position = new Vector2(150, 150);
+            Vector2 shadowPosition = new Vector2(152, 152);
+            float textSize = 1.8f;
+            _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            
+            
+            Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
+            rectTexture.SetData(new[] { Color.Gray });
+            int menuWidth = 300;
+            int menuHeight = options.Count * 50;
+            Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
+            _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
+
+
+            for (int i = 0; i < options.Count; i++)
+            {
+                Color color = (selectedAvatar == i) ? Color.Black : Color.White;
+                _spriteBatch.DrawString(_font, options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+                position.Y += 50;
+                shadowPosition.Y += 50;
+            }
         }
         public static void ChangeColour()
         {
