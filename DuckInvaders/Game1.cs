@@ -14,6 +14,7 @@ namespace DuckInvaders
         public static Texture2D BackgroundSprite { get; private set; }
 
         Menu _menu = new Menu(GameFont);
+        HighScore _highScore = new HighScore(GameFont);
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
