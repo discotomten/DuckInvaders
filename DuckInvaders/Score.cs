@@ -9,7 +9,7 @@ namespace DuckInvaders
     public class Score
     {
         public int PlayerScore { get; private set; } = 0;
-        private string PlayerName { get; set; }
+        public string PlayerName { get; private set; }
         public Score(string playerName, int playerScore)
         {
             PlayerName = playerName;

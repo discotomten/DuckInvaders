@@ -6,13 +6,17 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using DuckInvaders;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 
 namespace DuckInvaders
 {
     public class HighScore
 
     {
-         
+        private SpriteFont _font;
         private static readonly string filePath = "highscores.json";
         private static List<Score> HighScores { get; set; } = new List<Score>();
 
@@ -24,8 +28,6 @@ namespace DuckInvaders
         {
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true});
             File.WriteAllText(filePath, json);
-
-            //TODO: Logik för att spara high scores till en fil
         }
         public static void Deserialize()
         {
@@ -36,8 +38,9 @@ namespace DuckInvaders
             }
             string json = File.ReadAllText(filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
-
-            //TODO: Logik för att läsa high scores från en fil
+        }
+        public void Draw(SpriteBatch _spriteBatch)
+        {
         }
     }
 }
