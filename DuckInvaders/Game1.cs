@@ -14,6 +14,7 @@ namespace DuckInvaders
         public static Texture2D BackgroundSprite { get; private set; }
 
         Menu _menu = new Menu(GameFont);
+        HighScore _highScore = new HighScore(GameFont);
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -31,7 +32,7 @@ namespace DuckInvaders
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            BackgroundSprite = Content.Load<Texture2D>("background");
+            BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
             GameFont = Content.Load<SpriteFont>("font");
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
 
