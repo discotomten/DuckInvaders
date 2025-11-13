@@ -59,7 +59,7 @@ namespace DuckInvaders
         }
         public void PlayerDraw(SpriteBatch _spriteBatch)
         {
-            _spriteBatch.Draw(Game1.Avatars[0], new Vector2(300, 370), Color.White);
+            _spriteBatch.Draw(Avatar,Position, Color.White);
         }
         
         public static void OnDeath()
