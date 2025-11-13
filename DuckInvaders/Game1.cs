@@ -74,7 +74,7 @@ namespace DuckInvaders
                     //TODO lägg till logik
                     break;
                 case GameState.Options:
-                    //TODO lägg till logik
+                    _options.MenuUpdate(this);
                     break;
                 case GameState.HighScores:
                     _menu.ViewHighscores(_spriteBatch);
@@ -99,14 +99,15 @@ namespace DuckInvaders
                 case GameState.Playing:
                     _gamePlay.DrawGameStart(_spriteBatch);
                     break;
-                //TODO lägg till logik
+                
                 case GameState.Options:
+                    _options.Draw(_spriteBatch);
                     break;
-                //TODO lägg till logik
+                
                 case GameState.HighScores:
                     _highScore.Draw(_spriteBatch);
                     break;
-                    //TODO lägg till logik
+                   
             }
 
 
