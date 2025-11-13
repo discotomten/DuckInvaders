@@ -19,7 +19,7 @@ namespace DuckInvaders
         Player _player = new Player(GameFont);
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
-        GamePlay _gamePlay = new GamePlay(GameFont);
+        private GamePlay _gameplay;
         Options _options = new Options(GameFont);
         public Game1()
         {
@@ -30,7 +30,7 @@ namespace DuckInvaders
 
         protected override void Initialize()
         {
-            // TODO: Add your initialization logic here
+            _gameplay = new GamePlay();
             base.Initialize();
         }
 
