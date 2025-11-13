@@ -1,15 +1,16 @@
-﻿using System;
-
+﻿using DuckInvaders;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using SharpDX.Direct2D1.Effects;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using DuckInvaders;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
+using static System.Windows.Forms.Design.AxImporter;
 
 namespace DuckInvaders
 {
@@ -41,9 +42,20 @@ namespace DuckInvaders
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
+            float scale = 0.5f;
             HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
             Vector2 position = new Vector2(200, 100);
             int number = 1;
+            _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+
+
+            Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
+            rectTexture.SetData(new[] { Color.Gray });
+            int menuWidth = HighScores.Max(s => s.PlayerName.Length);
+            menuWidth += HighScores.Max(s => s.PlayerScore.ToString().Length) * 100;
+            int menuHeight = HighScores.Count * 50;
+            Rectangle menuRect = new Rectangle(180, 80, menuWidth, menuHeight);
+            _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
             foreach (var score in HighScores)
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";

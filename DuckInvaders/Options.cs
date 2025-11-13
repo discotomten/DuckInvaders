@@ -84,7 +84,7 @@ namespace DuckInvaders
             
             Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
-            int menuWidth = options.Max().Length * 20;
+            int menuWidth = options.Max().Length * 80;
             int menuHeight = options.Count * 50;
             Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
