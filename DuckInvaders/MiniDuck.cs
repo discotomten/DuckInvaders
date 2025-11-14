@@ -22,7 +22,7 @@ public class MiniDuck : Duck
             )
     { 
     }
-
+    
     public MiniDuck () { }
     public override void Shoot(List<CannonBall> cannonBalls)
     {

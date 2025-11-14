@@ -47,6 +47,7 @@ public abstract class Duck
     }
 
     public Duck() { }
+    public List<CannonBall> duckCannonball = new List<CannonBall>();
 
     //Gör så att alla subAnkor måste ärva Shoot med override
     public abstract void Shoot(List<CannonBall> cannonBall);

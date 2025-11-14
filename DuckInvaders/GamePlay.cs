@@ -16,7 +16,10 @@ namespace DuckInvaders
         private SpriteFont _font;
         private Player _player;
         private MiniDuck _miniDuck = new MiniDuck();
+        private NormalDuck _normalDuck = new NormalDuck();
+        private MegaDuck _megaDuck = new MegaDuck();
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
+
 
         public GamePlay(SpriteFont font)
         {
@@ -65,6 +68,25 @@ namespace DuckInvaders
                 balls.DrawBall(_spriteBatch);
             }
             DrawPlayerHealth(_spriteBatch);
+
+            DrawDuckCannonBall(_spriteBatch);
+           
+        }
+        private void DrawDuckCannonBall(SpriteBatch _spriteBatch)
+        {
+            foreach(var balls in _miniDuck.duckCannonball)
+            {
+                balls.DrawBall(_spriteBatch);
+            }
+            foreach(var balls in _normalDuck.duckCannonball)
+            {
+                balls.DrawBall(_spriteBatch);
+            }
+            foreach(var balls in _megaDuck.duckCannonball)
+            {
+                balls.DrawBall(_spriteBatch);
+            }
+
         }
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
         {

@@ -23,6 +23,7 @@ public class MegaDuck : Duck
         
     {
     }
+    public MegaDuck() { }
     public override void Shoot(List<CannonBall> cannonBalls)
     {
         cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(0, 1),5f));
