@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using SharpDX.XAudio2;
 
 namespace DuckInvaders.Content
 {
@@ -51,6 +52,10 @@ namespace DuckInvaders.Content
                 1f
             );
         }
-
+        public static Matrix GetScaleMatrix() => _scaleMatrix;
+        public static void Apply(GraphicsDevice device)
+        {
+            device.Viewport = _viewport;
+        }
     }
 }
