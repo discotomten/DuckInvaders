@@ -17,7 +17,7 @@ namespace DuckInvaders
         public static List<Texture2D> Ducks { get; private set; }
         int selectedAvatar = 0;
 
-        Player _player = new Player(GameFont);
+      
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
@@ -58,7 +58,6 @@ namespace DuckInvaders
             _highScore = new HighScore(GameFont);
             _gamePlay.LoadContent(Content);
             _options = new Options(GameFont);
-            _player = new Player(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
