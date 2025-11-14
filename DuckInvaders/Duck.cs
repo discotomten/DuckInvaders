@@ -15,6 +15,8 @@ public abstract class Duck
     public int Health { get; set; }
     public int Damage { get; set; }
     public bool IsAlive => Health > 0;
+    private int previousXPoisition = new Random().Next(20, 300);
+    private int previousYPoisition = new Random().Next(20, 300);
     public Texture2D Texture { get; set; }
     
     public Vector2 Position = new Vector2(20, 30);
@@ -104,9 +106,12 @@ public abstract class Duck
 
         foreach (var duck in placedDucks.Keys.ToList())
         {
+            int xpos = new Random().Next(-50, 50);
+            int ypos = new Random().Next(-50, 50);
             var value = placedDucks[duck];
-
-            value = new Vector2(Position.X, Position.Y += 50);
+            value = new Vector2(previousXPoisition + xpos, previousYPoisition + ypos);
+            previousXPoisition = (int)value.X;
+            previousYPoisition = (int)value.Y;
 
             placedDucks[duck] = value;
         }
