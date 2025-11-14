@@ -16,17 +16,21 @@ namespace DuckInvaders
         public static int SelectedAvatarIndex { get; set; } = 0;
         public static List<Texture2D> Ducks { get; private set; }
         public static int SelectedAvatar = 0;
+        public static int screenWidth = 1280, screenHeight = 720;
 
       
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
         Options _options = new Options(GameFont);
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+            _graphics.PreferredBackBufferWidth = screenWidth;
+            _graphics.PreferredBackBufferHeight = screenHeight;
         }
 
         protected override void Initialize()
