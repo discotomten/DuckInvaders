@@ -16,14 +16,19 @@ public abstract class Duck
     public Vector2 Position { get; set; }
     protected float ShootTimer {  get; set; }
     protected float ShootCooldown { get; set; }
+    protected Texture2D CannonBallTexture { get; set; }
 
-    public Duck(int score, int health, int damage, bool isAlive, Texture2D texture, Vector2 position)
+    public Duck(int score, int health, int damage, bool isAlive, Texture2D texture, Vector2 position, Texture2D cannonBallTexture, float shootTimer, float shootCoolDown)
     {
         Score = score;
         Health = health;
         Damage = damage;
         Texture = texture;
         Position = position;
+        CannonBallTexture = cannonBallTexture;
+        ShootTimer = shootTimer;
+        ShootCooldown = shootCoolDown;
+       
     }
 
     //Gör så att alla subAnkor måste ärva Shoot med override
