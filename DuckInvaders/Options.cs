@@ -19,7 +19,7 @@ namespace DuckInvaders
         public event Action<string> OnMenuOptionSelected;
 
 
-        private List<string> options = new List<string>() { "Pike", "Cat", "Player", "Return" };
+        private List<string> options = new List<string>() { "Pike", "Cat", "Knight", "Return" };
         private int selectedAvatar = 0;
         public Options(SpriteFont font)
         {

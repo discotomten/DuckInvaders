@@ -48,9 +48,10 @@ namespace DuckInvaders
             BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
             Avatars = new Texture2D[]
             {
+                //Standardstorleken för avatarena är 128x128 pixlar
                 Content.Load<Texture2D>("gadda"),
                 Content.Load<Texture2D>("misse"),
-                Content.Load<Texture2D>("player"),
+                Content.Load<Texture2D>("riddare"),
                 
                 
             };
