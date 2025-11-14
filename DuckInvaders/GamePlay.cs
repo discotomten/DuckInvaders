@@ -49,12 +49,7 @@ namespace DuckInvaders
         {
 
 
-            var position = new Vector2(20, 30);
-            for (int i = 0; i < Game1.Ducks.Count; i++)
-            {
-                _spriteBatch.Draw(Game1.Ducks[i], position, Color.White);
-                position.X += 90;
-            }
+            
             _player.PlayerDraw(_spriteBatch);
             foreach(var balls in _player.CannonBalls)
             {
