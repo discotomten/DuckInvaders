@@ -45,7 +45,6 @@ namespace DuckInvaders
 
         public void LoadContent(ContentManager content)
         {
-            Avatar = Game1.Avatars[0]; //Här kan vi hämta annat värde från Options om spelaren valt annan avatar, alt sätta default
             Position = new Vector2(300, 370);
             _cannonballTexture = content.Load<Texture2D>("Kanonkula");
         }
