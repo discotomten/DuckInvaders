@@ -1,12 +1,13 @@
-﻿using Microsoft.Xna.Framework;
+﻿using DuckInvaders;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using SharpDX.Direct2D1.Effects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DuckInvaders;
 
 namespace DuckInvaders
 {
@@ -49,7 +50,9 @@ namespace DuckInvaders
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
+            float scale = 0.5f;
             //Här ritas bakgrunden
+            _spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
             _player.PlayerDraw(_spriteBatch);
             foreach(var balls in _player.CannonBalls)
