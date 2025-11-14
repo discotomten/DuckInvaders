@@ -99,7 +99,18 @@ public abstract class Duck
     public abstract void OnDamage();
 
 
-    public abstract void OnMove();
-    
-    
+    public void Move(Dictionary<Texture2D, Vector2> placedDucks)
+    {
+
+        foreach (var duck in placedDucks.Keys.ToList())
+        {
+            var value = placedDucks[duck];
+
+            value = new Vector2(Position.X, Position.Y += 50);
+
+            placedDucks[duck] = value;
+        }
+    }
+
+
 }
