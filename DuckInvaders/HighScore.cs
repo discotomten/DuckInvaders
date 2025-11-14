@@ -63,6 +63,7 @@ namespace DuckInvaders
             float scale = 0.5f;
             HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
             Vector2 position = new Vector2(150, 150);
+            Vector2 shadowPosition = new Vector2(152, 152);
             int number = 1;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
@@ -71,12 +72,15 @@ namespace DuckInvaders
             int menuHeight = HighScores.Count * 100;
             Rectangle menuRect = new Rectangle(140, 50, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
-            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(250, 50), Color.White);
+            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(252, 52), Color.Black);
+            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(250, 50), Color.Red);
             foreach (var score in HighScores)
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";
-                _spriteBatch.DrawString(_font, scoreText, position, Color.White);
+                _spriteBatch.DrawString(_font, scoreText, shadowPosition, Color.Black);
+                _spriteBatch.DrawString(_font, scoreText, position, Color.Orange);
                 position.Y += 40;
+                shadowPosition.Y += 40;
                 number++;
             }
         }
