@@ -6,13 +6,26 @@ namespace DuckInvaders;
 
 public class MiniDuck : Duck
 {
-    
-    public MiniDuck(int score, int health, int damage, Texture2D texture, Vector2 position) 
-        : base(score, health, damage,true, texture, position)
+
+    public MiniDuck(Texture2D texture, Vector2 position, Texture2D cannonBallTexture)
+        : base(
+            score: 1,
+            health: 1,
+            damage: 1,
+            isAlive: true,
+            texture: texture,
+            position: position,
+            cannonBallTexture: cannonBallTexture,
+            shootTimer: 3f,
+            shootCoolDown: 3f
+            )
+    { 
+    }
+    public override void Shoot(List<CannonBall> cannonBalls)
     {
-        health = 1;
-        score = 1;
-        damage = 1;
+        cannonBalls.Add(
+            new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)
+        );
     }
 
     public static void Stealth()
@@ -37,8 +50,5 @@ public class MiniDuck : Duck
         //TODO
     }
 
-    public override void Shoot(List<CannonBall>cannonBalls)
-    {
-        //TODO
-    }
+    
 }
