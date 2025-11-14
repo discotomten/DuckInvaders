@@ -69,6 +69,7 @@ namespace DuckInvaders
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
 
             Resolution.Init(GraphicsDevice, 800, 450);
+            //Ta även bort denna om vi ej får till pixlarna
 
             // TODO: use this.Content to load your game content here
         }
@@ -101,7 +102,7 @@ namespace DuckInvaders
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
             Resolution.Apply(GraphicsDevice);
-
+            //Ta bort parametrar för _spriteBatch.Begin() om vi inte löser pixlarna
             _spriteBatch.Begin(transformMatrix: Resolution.GetScaleMatrix(),
                 samplerState: SamplerState.PointClamp);
 
