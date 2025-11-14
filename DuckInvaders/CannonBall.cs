@@ -24,6 +24,8 @@ namespace DuckInvaders
             Velocity = direction * speed;
         }
 
+        public CannonBall() { }
+
         public void UpdateBall(GameTime gameTime)
         {
             Position += Velocity;
