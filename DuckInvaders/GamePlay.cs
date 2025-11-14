@@ -13,6 +13,8 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         private Player _player;
+        private MiniDuck _miniDuck = new MiniDuck();
+        private List<CannonBall> _cannonBalls = new List<CannonBall>();
 
         public GamePlay(SpriteFont font)
         {
@@ -24,8 +26,7 @@ namespace DuckInvaders
             _player = new Player();
         }
 
-        
-       
+        public List<CannonBall> CannonBalls => _cannonBalls;
 
         public void LoadContent(ContentManager content)
         {
@@ -36,6 +37,8 @@ namespace DuckInvaders
 
         public void UpdateGamePlay(GameTime gameTime)
         {
+            _miniDuck.DuckUpdate(gameTime, _cannonBalls);
+
             _player.Update(gameTime);
             foreach (var balls in _player.CannonBalls)
             {
@@ -48,7 +51,7 @@ namespace DuckInvaders
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
 
-
+            _miniDuck.DuckDraw(_spriteBatch);
             
             _player.PlayerDraw(_spriteBatch);
             foreach(var balls in _player.CannonBalls)
