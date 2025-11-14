@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DuckInvaders;
 
 namespace DuckInvaders
 {
@@ -57,8 +58,15 @@ namespace DuckInvaders
         }
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
         {
-            string healthText = "Health: " + _player.Health;
-            _spriteBatch.DrawString(_font, healthText, new Vector2(10, 10), Color.White);
+            int currentHealth = _player.Health;
+            int heartSize = 30;
+            int padding = 5;
+
+            for (int i = 0; i < currentHealth; i++)
+            {
+                Vector2 heartPosition = new Vector2(padding + i * (heartSize + 2), padding);
+                _spriteBatch.Draw(Game1.HealthSymbol, heartPosition, Color.White);
+            }
         }
     }
 }
