@@ -48,7 +48,11 @@ namespace DuckInvaders
             Position = new Vector2(300, 370);
             _cannonballTexture = content.Load<Texture2D>("Kanonkula");
         }
-        
+        public void SetAvatar(Texture2D avatar)
+        {
+            Avatar = avatar;
+        }
+
         //Gör så att man inte kan spamma skott
         KeyboardState previousKeyboard;
         public void Update(GameTime gameTime)
