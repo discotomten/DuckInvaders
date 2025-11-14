@@ -92,7 +92,7 @@ namespace DuckInvaders
             //TODO: Logik för när spelaren dör
         }
 
-        //Lite logik som förhoppningsvis funkar
+        //Lite logik som förhoppningsvis funkar 
         public void OnDamage(int damage)
         {
             if(!IsAlive) 

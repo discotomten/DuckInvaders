@@ -15,7 +15,7 @@ namespace DuckInvaders
         public static Texture2D[] Avatars { get; private set; }
         public static int SelectedAvatarIndex { get; set; } = 0;
         public static List<Texture2D> Ducks { get; private set; }
-        int selectedAvatar = 0;
+        public static int SelectedAvatar = 0;
 
       
         Menu _menu = new Menu(GameFont);
