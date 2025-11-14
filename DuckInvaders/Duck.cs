@@ -8,7 +8,6 @@ namespace DuckInvaders;
 
 public abstract class Duck
 {
-    private bool v;
 
     public int Score { get; set; }
     public int Health { get; set; }
@@ -32,15 +31,6 @@ public abstract class Duck
         ShootCooldown = shootCoolDown;
     }
 
-    protected Duck(int score, int health, int damage, bool v, Texture2D texture, System.Numerics.Vector2 position)
-    {
-        Score = score;
-        Health = health;
-        Damage = damage;
-        this.v = v;
-        Texture = texture;
-        Position = position;
-    }
 
     //Gör så att alla subAnkor måste ärva Shoot med override
     public abstract void Shoot(List<CannonBall> cannonBall);
