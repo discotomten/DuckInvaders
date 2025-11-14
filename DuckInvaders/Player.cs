@@ -68,6 +68,7 @@ namespace DuckInvaders
             {
                 Position = new Vector2(Position.X + speed, Position.Y);
             }
+            //Kan behöva kolla i dessa värden beroenden på hur de fungerar med andra avatarer
             if (Position.X < 0)
             {
                 Position = new Vector2(0, Position.Y);
