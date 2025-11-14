@@ -78,12 +78,7 @@ public class Menu
                     OnMenuOptionSelected?.Invoke("Exit");
                     break;
             }
-            /* Här triggas eventet som hanterar menyvalet, 
-             behåller ändå switchen utifall vi vill ha någon särskild logik innan vi kallar på eventet
-            och kommer in i GameState för menyvalet
-             */
         }
-
         //sätt previous till den här omgångens keyboard
         previousKeyboard = currentKeyboard;
 
@@ -93,6 +88,8 @@ public class Menu
     {
         //TODO: Kanske snygga till det här lite mer om vi får tid
         float scale = 0.5f;
+
+        //Här kan vi försöka få till scaling
 
         Vector2 position = new Vector2(150, 150);
         _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
@@ -111,24 +108,6 @@ public class Menu
             position.Y += 50;
         }
 
-    }
-
-    public static void StartGame()
-    {
-        // TODO: Add your logic here
-    }
-    public void ViewHighscores(SpriteBatch spriteBatch)
-    {
-        //highScore.Draw(spriteBatch);
-        // TODO: Add your logic here
-    }
-    public static void ChooseOptions()
-    {
-        // TODO: Add your logic here
-    }
-    public static void Exit()
-    {
-        // TODO: Add your logic here
     }
     public static void DrawMenu(SpriteBatch _spriteBatch, GraphicsDeviceManager graphics)
     {
