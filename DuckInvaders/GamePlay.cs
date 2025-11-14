@@ -29,6 +29,7 @@ namespace DuckInvaders
 
         public void LoadContent(ContentManager content)
         {
+            _font = content.Load<SpriteFont>("font");
             _player = new Player();
             _player.LoadContent(content);
             _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
@@ -47,14 +48,17 @@ namespace DuckInvaders
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
-
-
-            
             _player.PlayerDraw(_spriteBatch);
             foreach(var balls in _player.CannonBalls)
             {
                 balls.DrawBall(_spriteBatch);
             }
+            DrawPlayerHealth(_spriteBatch);
+        }
+        private void DrawPlayerHealth(SpriteBatch _spriteBatch)
+        {
+            string healthText = "Health: " + _player.Health;
+            _spriteBatch.DrawString(_font, healthText, new Vector2(10, 10), Color.White);
         }
     }
 }
