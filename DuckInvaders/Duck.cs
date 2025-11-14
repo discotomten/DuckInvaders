@@ -28,7 +28,6 @@ public abstract class Duck
         CannonBallTexture = cannonBallTexture;
         ShootTimer = shootTimer;
         ShootCooldown = shootCoolDown;
-       
     }
 
     //Gör så att alla subAnkor måste ärva Shoot med override

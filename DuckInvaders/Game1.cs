@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using DuckInvaders.Content;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
@@ -31,6 +32,7 @@ namespace DuckInvaders
             IsMouseVisible = true;
             _graphics.PreferredBackBufferWidth = screenWidth;
             _graphics.PreferredBackBufferHeight = screenHeight;
+            _graphics.ApplyChanges();
         }
 
         protected override void Initialize()
@@ -66,6 +68,9 @@ namespace DuckInvaders
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
 
+            Resolution.Init(GraphicsDevice, 800, 450);
+            //Ta även bort denna om vi ej får till pixlarna
+
             // TODO: use this.Content to load your game content here
         }
 
@@ -96,8 +101,10 @@ namespace DuckInvaders
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
-            _spriteBatch.Begin();
+            Resolution.Apply(GraphicsDevice);
+            //Ta bort parametrar för _spriteBatch.Begin() om vi inte löser pixlarna
+            _spriteBatch.Begin(transformMatrix: Resolution.GetScaleMatrix(),
+                samplerState: SamplerState.PointClamp);
 
             switch (gameState)
             {
