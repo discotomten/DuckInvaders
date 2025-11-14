@@ -1,9 +1,10 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Graphics.PackedVector;
-using SharpDX.Direct2D1;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 
 namespace DuckInvaders;
@@ -21,11 +22,17 @@ public abstract class Duck
     protected float ShootCooldown { get; set; }
     protected Texture2D CannonBallTexture { get; set; }
 
+    private MiniDuck _miniDuck;
+
     //Tid innan varje position uppdateras
     private static readonly TimeSpan _movementTime = TimeSpan.FromMilliseconds(2000);
 
     //Hur långt det gått sedan position uppdaterades förra gången
     private TimeSpan _movementTimer;
+
+    private bool isFirstTime = true;
+
+    private Dictionary<Texture2D, Vector2> placedDucks = new Dictionary<Texture2D, Vector2>();
 
     public Duck(int score, int health, int damage, bool isAlive, Texture2D texture, Vector2 position, Texture2D cannonBallTexture, float shootTimer, float shootCoolDown)
     {
@@ -39,11 +46,12 @@ public abstract class Duck
         ShootCooldown = shootCoolDown;
     }
 
+    public Duck() { }
+
     //Gör så att alla subAnkor måste ärva Shoot med override
     public abstract void Shoot(List<CannonBall> cannonBall);
-
     
-    public virtual void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall) 
+    public void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall) 
     {
         ShootTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
         if(ShootTimer <= 0f)
@@ -52,33 +60,57 @@ public abstract class Duck
             ShootTimer = ShootCooldown;
                
         }
-        
-        /*for (int i = 0; i < Game1.Ducks.Count; i++)
+
+        if (isFirstTime)
         {
-            _spriteBatch.Draw(Game1.Ducks[i], position, Color.White);
-            position.X += 90;
-        }*/
+
+            foreach (var duck in Game1.Ducks)
+            {
+                placedDucks[duck] = Position;
+                Position.X += 90;
+            }
+            isFirstTime = false;
+        }
 
         _movementTimer += gameTime.ElapsedGameTime;
 
         if (_movementTimer >= _movementTime)
         {
             _movementTimer -= _movementTime;
-            Move();
+            Move(placedDucks);
         }
     }
-      
+
+    public void DuckDraw(SpriteBatch _spriteBatch)
+    {
+        foreach (var item in placedDucks)
+        {
+
+            var key = item.Key;
+            var value = item.Value;
+
+            _spriteBatch.Draw(key, value, Color.White);
+        }
+    }
+
     public abstract void OnDeath();
 
 
     public abstract void OnDamage();
 
 
-    public void Move()
+    public void Move(Dictionary<Texture2D, Vector2> placedDucks)
     {
 
+        foreach (var duck in placedDucks.Keys.ToList())
+        {
+            var value = placedDucks[duck];
 
+            value = new Vector2(Position.X, Position.Y += 50);
+
+            placedDucks[duck] = value;
+        }
     }
-    
-    
+
+
 }
