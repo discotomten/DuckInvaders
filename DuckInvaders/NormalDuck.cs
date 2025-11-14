@@ -6,12 +6,24 @@ namespace DuckInvaders;
 
 public class NormalDuck : Duck
 {
-    public NormalDuck(int score, int health, int damage, Texture2D texture, Vector2 position) 
-        : base(score, health, damage,true, texture, position)
+    public NormalDuck(Texture2D texture, Vector2 position, Texture2D cannonBallTexture) 
+        : base(
+            score: 2,
+            health: 2,
+            damage: 2,
+            true,
+            texture: texture,
+            position: position,
+            cannonBallTexture: cannonBallTexture,
+            shootTimer: 5f,
+            shootCoolDown: 5f
+            )
+    {   
+    }
+    public override void Shoot(List<CannonBall> cannonBalls)
     {
-        health = 2;
-        score = 2;
-        damage = 2;
+        cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)
+        );
     }
 
     public override void Move()
@@ -29,8 +41,5 @@ public class NormalDuck : Duck
         //TODO
     }
 
-    public override void Shoot(List<CannonBall> cannonBalls)
-    {
-        //TODO
-    }
+   
 }
