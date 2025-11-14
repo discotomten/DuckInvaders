@@ -68,6 +68,14 @@ namespace DuckInvaders
             {
                 Position = new Vector2(Position.X + speed, Position.Y);
             }
+            if (Position.X < 0)
+            {
+                Position = new Vector2(0, Position.Y);
+            }
+            if (Position.X > 780)
+            {
+                Position = new Vector2(780, Position.Y);
+            }
             //Skjutlogiken för Avataren
             if (keyboardState.IsKeyDown(Keys.Space) && previousKeyboard.IsKeyUp(Keys.Space))
             {
