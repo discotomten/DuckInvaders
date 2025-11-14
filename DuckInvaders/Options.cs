@@ -19,7 +19,7 @@ namespace DuckInvaders
         public event Action<string> OnMenuOptionSelected;
 
 
-        private List<string> options = new List<string>() { "Gadda", "Misse", "Player", "Return" };
+        private List<string> options = new List<string>() { "Pike", "Cat", "Player", "Return" };
         private int selectedAvatar = 0;
         public Options(SpriteFont font)
         {
@@ -74,7 +74,7 @@ namespace DuckInvaders
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                 }
-             
+
             }
             //sätt previous till den här omgångens keyboard
             previousKeyboard = currentKeyboard;
@@ -85,11 +85,12 @@ namespace DuckInvaders
             float scale = 0.5f;
 
             Vector2 position = new Vector2(150, 150);
+            Vector2 headerPosition = new Vector2(160, 100);
             Vector2 shadowPosition = new Vector2(152, 152);
             float textSize = 1f;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            
-            
+
+
             Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
             int menuWidth = options.Max().Length * 70;
@@ -97,6 +98,7 @@ namespace DuckInvaders
             Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
 
+            _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.Red, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
 
             for (int i = 0; i < options.Count; i++)
             {
