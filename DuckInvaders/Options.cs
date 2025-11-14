@@ -85,8 +85,9 @@ namespace DuckInvaders
             float scale = 0.5f;
 
             Vector2 position = new Vector2(150, 150);
-            Vector2 headerPosition = new Vector2(160, 100);
+            Vector2 headerPosition = new Vector2(250, 100);
             Vector2 shadowPosition = new Vector2(152, 152);
+            Vector2 headerShadow = new Vector2(252, 102);
             float textSize = 1f;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
@@ -98,11 +99,13 @@ namespace DuckInvaders
             Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
 
-            _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.Red, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, "Select Avatar",headerShadow, Color.Yellow, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
 
             for (int i = 0; i < options.Count; i++)
             {
-                Color color = (selectedAvatar == i) ? Color.Black : Color.White;
+                Color color = (selectedAvatar == i) ? Color.Red : Color.Orange;
+                _spriteBatch.DrawString(_font, options[i], shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 _spriteBatch.DrawString(_font, options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 position.Y += 50;
                 shadowPosition.Y += 50;
