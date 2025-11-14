@@ -126,6 +126,7 @@ namespace DuckInvaders
             {
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
+                    _gamePlay.LoadContent(Content);
                     gameState = GameState.Playing;
                     break;
                 case "Options":

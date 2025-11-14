@@ -62,9 +62,11 @@ namespace DuckInvaders
                 {
                     case 0:
                         Game1.SelectedAvatarIndex = 0;
+                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 1:
                         Game1.SelectedAvatarIndex = 1;
+                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 2:
                         break;

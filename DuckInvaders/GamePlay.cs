@@ -31,7 +31,7 @@ namespace DuckInvaders
         {
             _player = new Player();
             _player.LoadContent(content);
-            
+            _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
         }
 
         public void UpdateGamePlay(GameTime gameTime)
