@@ -19,7 +19,7 @@ namespace DuckInvaders
         public event Action<string> OnMenuOptionSelected;
 
 
-        private List<string> options = new List<string>() { "Pike", "Cat", "Player", "Return" };
+        private List<string> options = new List<string>() { "Pike", "Cat", "Knight", "Return" };
         private int selectedAvatar = 0;
         public Options(SpriteFont font)
         {
@@ -69,6 +69,8 @@ namespace DuckInvaders
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 2:
+                        Game1.SelectedAvatarIndex = 2;
+                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 3:
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");

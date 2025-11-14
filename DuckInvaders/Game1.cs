@@ -14,6 +14,7 @@ namespace DuckInvaders
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
+        public static Texture2D HealthSymbol { get; private set; }
         public static int SelectedAvatarIndex { get; set; } = 0;
         public static List<Texture2D> Ducks { get; private set; }
         public static int SelectedAvatar = 0;
@@ -47,9 +48,10 @@ namespace DuckInvaders
             BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
             Avatars = new Texture2D[]
             {
+                //Standardstorleken för avatarena är 128x128 pixlar
                 Content.Load<Texture2D>("gadda"),
                 Content.Load<Texture2D>("misse"),
-                Content.Load<Texture2D>("player"),
+                Content.Load<Texture2D>("riddare"),
                 
                 
             };
@@ -59,6 +61,7 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("anka2"),
                 Content.Load<Texture2D>("normalDuck"),
             };
+            HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);

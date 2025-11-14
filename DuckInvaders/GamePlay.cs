@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DuckInvaders;
 
 namespace DuckInvaders
 {
@@ -30,6 +31,7 @@ namespace DuckInvaders
 
         public void LoadContent(ContentManager content)
         {
+            _font = content.Load<SpriteFont>("font");
             _player = new Player();
             _player.LoadContent(content);
             _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
@@ -57,6 +59,19 @@ namespace DuckInvaders
             foreach(var balls in _player.CannonBalls)
             {
                 balls.DrawBall(_spriteBatch);
+            }
+            DrawPlayerHealth(_spriteBatch);
+        }
+        private void DrawPlayerHealth(SpriteBatch _spriteBatch)
+        {
+            int currentHealth = _player.Health;
+            int heartSize = 30;
+            int padding = 5;
+
+            for (int i = 0; i < currentHealth; i++)
+            {
+                Vector2 heartPosition = new Vector2(padding + i * (heartSize + 2), padding);
+                _spriteBatch.Draw(Game1.HealthSymbol, heartPosition, Color.White);
             }
         }
     }
