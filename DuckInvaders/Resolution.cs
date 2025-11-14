@@ -7,7 +7,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SharpDX.XAudio2;
 
-namespace DuckInvaders.Content
+namespace DuckInvaders
 {
     public class Resolution
     {
@@ -42,8 +42,8 @@ namespace DuckInvaders.Content
             }
 
             _viewport = new Viewport(
-                (device.PresentationParameters.BackBufferWidth / 2) - (width / 2),
-                (device.PresentationParameters.BackBufferHeight / 2) - (height / 2),
+                device.PresentationParameters.BackBufferWidth / 2 - width / 2,
+                device.PresentationParameters.BackBufferHeight / 2 - height / 2,
                 width,
                 height
             );

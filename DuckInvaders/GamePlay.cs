@@ -52,10 +52,11 @@ namespace DuckInvaders
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
+            //Här ritas bakgrunden
 
             _miniDuck.DuckDraw(_spriteBatch);
-            
             _player.PlayerDraw(_spriteBatch);
+
             foreach(var balls in _player.CannonBalls)
             {
                 balls.DrawBall(_spriteBatch);
