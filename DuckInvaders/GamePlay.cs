@@ -49,6 +49,8 @@ namespace DuckInvaders
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
         {
+            //Här ritas bakgrunden
+
             _player.PlayerDraw(_spriteBatch);
             foreach(var balls in _player.CannonBalls)
             {

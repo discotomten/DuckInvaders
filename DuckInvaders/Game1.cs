@@ -1,5 +1,4 @@
-﻿using DuckInvaders.Content;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
@@ -52,8 +51,6 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("gadda"),
                 Content.Load<Texture2D>("misse"),
                 Content.Load<Texture2D>("riddare"),
-                
-                
             };
             Ducks = new List<Texture2D>
             {
