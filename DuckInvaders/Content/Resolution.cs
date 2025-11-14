@@ -21,6 +21,7 @@ namespace DuckInvaders.Content
         {
             _virtualWidth = virtualWidth;
             _virtualHeight = virtualHeight;
+            CalculateViewPort(device);
         }
 
         public static void CalculateViewPort(GraphicsDevice device)
