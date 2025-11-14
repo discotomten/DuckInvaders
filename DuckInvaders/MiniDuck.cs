@@ -34,10 +34,6 @@ public class MiniDuck : Duck
         //TODO
     }
 
-    public override void Move()
-    {
-        //TODO
-    }
 
     public override void OnDamage()
     {

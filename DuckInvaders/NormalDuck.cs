@@ -26,11 +26,6 @@ public class NormalDuck : Duck
         );
     }
 
-    public override void Move()
-    {
-        //TODO
-    }
-
     public override void OnDamage()
     {
         //TODO
