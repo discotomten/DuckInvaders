@@ -13,6 +13,7 @@ namespace DuckInvaders
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
+        public static int SelectedAvatarIndex { get; set; } = 0;
         public static List<Texture2D> Ducks { get; private set; }
         int selectedAvatar = 0;
 
