@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace DuckInvaders;
@@ -33,7 +34,7 @@ public class MegaDuck : Duck
         //TODO
     }
 
-    public override void Shoot()
+    public override void Shoot(List<CannonBall>cannonBalls)
     {
         //TODO
     }
