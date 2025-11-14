@@ -61,8 +61,10 @@ namespace DuckInvaders
                 switch (selectedAvatar)
                 {
                     case 0:
+                        Game1.SelectedAvatarIndex = 0;
                         break;
                     case 1:
+                        Game1.SelectedAvatarIndex = 1;
                         break;
                     case 2:
                         break;
