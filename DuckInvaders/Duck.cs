@@ -83,8 +83,14 @@ public abstract class Duck
 
     public void DuckDraw(SpriteBatch _spriteBatch)
     {
-       
-        
+        foreach (var item in placedDucks)
+        {
+
+            var key = item.Key;
+            var value = item.Value;
+
+            _spriteBatch.Draw(key, value, Color.White);
+        }
     }
 
     public abstract void OnDeath();
