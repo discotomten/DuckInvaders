@@ -13,19 +13,24 @@ namespace DuckInvaders
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
+        public static int SelectedAvatarIndex { get; set; } = 0;
         public static List<Texture2D> Ducks { get; private set; }
-        int selectedAvatar = 0;
+        public static int SelectedAvatar = 0;
+        public static int screenWidth = 1280, screenHeight = 720;
 
-        Player _player = new Player(GameFont);
+      
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
         Options _options = new Options(GameFont);
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+            _graphics.PreferredBackBufferWidth = screenWidth;
+            _graphics.PreferredBackBufferHeight = screenHeight;
         }
 
         protected override void Initialize()
@@ -57,7 +62,6 @@ namespace DuckInvaders
             _highScore = new HighScore(GameFont);
             _gamePlay.LoadContent(Content);
             _options = new Options(GameFont);
-            _player = new Player(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
@@ -125,6 +129,7 @@ namespace DuckInvaders
             {
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
+                    _gamePlay.LoadContent(Content);
                     gameState = GameState.Playing;
                     break;
                 case "Options":

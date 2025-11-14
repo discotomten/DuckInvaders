@@ -45,11 +45,14 @@ namespace DuckInvaders
 
         public void LoadContent(ContentManager content)
         {
-            Avatar = Game1.Avatars[0]; //Här kan vi hämta annat värde från Options om spelaren valt annan avatar, alt sätta default
             Position = new Vector2(300, 370);
             _cannonballTexture = content.Load<Texture2D>("Kanonkula");
         }
-        
+        public void SetAvatar(Texture2D avatar)
+        {
+            Avatar = avatar;
+        }
+
         //Gör så att man inte kan spamma skott
         KeyboardState previousKeyboard;
         public void Update(GameTime gameTime)
@@ -89,7 +92,7 @@ namespace DuckInvaders
             //TODO: Logik för när spelaren dör
         }
 
-        //Lite logik som förhoppningsvis funkar
+        //Lite logik som förhoppningsvis funkar 
         public void OnDamage(int damage)
         {
             if(!IsAlive) 
