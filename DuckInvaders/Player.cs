@@ -65,11 +65,12 @@ namespace DuckInvaders
             {
                 Position = new Vector2(Position.X + speed, Position.Y);
             }
+            //Skjutlogiken för Avataren
             if (keyboardState.IsKeyDown(Keys.Space) && previousKeyboard.IsKeyUp(Keys.Space))
             {
                 Vector2 startPos = Position;
                 Vector2 direction = new Vector2(0, -1);
-                float speed = 10f;
+                float speed = 3f;
 
                 cannonBalls.Add(new CannonBall(_cannonballTexture, Position, direction, speed));
             }
