@@ -16,15 +16,16 @@ public class MiniDuck : Duck
             texture: texture,
             position: position,
             cannonBallTexture: cannonBallTexture,
-            shootTimer: 3f,
-            shootCoolDown: 3f
+            shootTimer: 3f, 
+            shootCoolDown: 3f //Väntar 3 
             )
     { 
     }
     public override void Shoot(List<CannonBall> cannonBalls)
     {
-        cannonBalls.Add(
-            new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)
+        cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)
+        );
+        cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)
         );
     }
 
