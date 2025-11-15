@@ -22,7 +22,7 @@ public abstract class Duck
     public Vector2 Position = new Vector2(20, 30);
     protected float ShootTimer {  get; set; }
     protected float ShootCooldown { get; set; }
-    protected Texture2D CannonBallTexture { get; set; }
+    public Texture2D CannonBallTexture { get; set; }
 
     private MiniDuck _miniDuck;
 
@@ -31,7 +31,7 @@ public abstract class Duck
 
     //Hur långt det gått sedan position uppdaterades förra gången
     private TimeSpan _movementTimer;
-
+    
     private bool isFirstTime = true;
 
     private Dictionary<Texture2D, Vector2> placedDucks = new Dictionary<Texture2D, Vector2>();
@@ -59,14 +59,14 @@ public abstract class Duck
         ShootTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
         if(ShootTimer <= 0f)
         {
-            Shoot(cannonBall);
+            Shoot(duckCannonball);
             ShootTimer = ShootCooldown;
                
         }
-
+        
         if (isFirstTime)
         {
-
+            
             foreach (var duck in Game1.Ducks)
             {
                 placedDucks[duck] = Position;
@@ -109,12 +109,15 @@ public abstract class Duck
         {
             int xpos = new Random().Next(-50, 50);
             int ypos = new Random().Next(-50, 50);
-            var value = placedDucks[duck];
-            value = new Vector2(previousXPoisition + xpos, previousYPoisition + ypos);
-            previousXPoisition = (int)value.X;
-            previousYPoisition = (int)value.Y;
+            
+            var newPos = new Vector2(previousXPoisition + xpos, previousYPoisition + ypos);
+            previousXPoisition = (int)newPos.X;
+            previousYPoisition = (int)newPos.Y;
 
-            placedDucks[duck] = value;
+            placedDucks[duck] = newPos;
+
+            if (duck == this.Texture)
+                this.Position = newPos;
         }
     }
 
