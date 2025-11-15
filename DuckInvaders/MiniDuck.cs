@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using System.Numerics;
+using Microsoft.Xna.Framework;
 
 namespace DuckInvaders;
 
@@ -17,13 +17,16 @@ public class MiniDuck : Duck
             texture: texture,
             position: position,
             cannonBallTexture: cannonBallTexture,
-            shootTimer: 3f, 
-            shootCoolDown: 3f //Väntar 3 
+            shootTimer: 2f, 
+            shootCoolDown: 2f //Väntar 3sek
             )
     { 
     }
-    
-    public MiniDuck () { }
+
+    public MiniDuck()
+    {
+    }
+
     public override void Shoot(List<CannonBall> cannonBalls)
     {
         cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)

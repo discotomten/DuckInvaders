@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using System.Numerics;
+using Microsoft.Xna.Framework;
 
 namespace DuckInvaders;
 
@@ -16,8 +16,8 @@ public class MegaDuck : Duck
             texture: texture,
             position: position,
             cannonBallTexture: cannonBallTexture,
-            shootTimer: 6f,
-            shootCoolDown: 6f
+            shootTimer: 4f,
+            shootCoolDown: 4f // Väntar 4sek
             )
     
         

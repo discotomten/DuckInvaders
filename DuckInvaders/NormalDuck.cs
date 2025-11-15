@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using System.Numerics;
+using Microsoft.Xna.Framework;
 
 namespace DuckInvaders;
 
@@ -15,8 +15,8 @@ public class NormalDuck : Duck
             texture: texture,
             position: position,
             cannonBallTexture: cannonBallTexture,
-            shootTimer: 5f,
-            shootCoolDown: 5f
+            shootTimer: 4f,
+            shootCoolDown: 4f //Väntar 4sek
             )
     {   
     }
