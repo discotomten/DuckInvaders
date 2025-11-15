@@ -40,7 +40,13 @@ namespace DuckInvaders
             var normalTexture = content.Load<Texture2D>("anka2");
             var megaTexture = content.Load<Texture2D>("normalDuck");
             var cannonBallTexture = content.Load<Texture2D>("Kanonkula");
-            
+            for (int i = 0; i < 3; i++)
+            {
+                var pos = new Vector2(20, 30);
+                Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
+                Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
+                Ducksen.Add(new MegaDuck(megaTexture, pos, cannonBallTexture));
+            }
 
             _font = content.Load<SpriteFont>("font");
             _player = new Player();
