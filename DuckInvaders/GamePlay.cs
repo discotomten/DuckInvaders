@@ -2,7 +2,8 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using SharpDX.Direct2D1.Effects;
+
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,8 +20,8 @@ namespace DuckInvaders
         private NormalDuck _normalDuck = new NormalDuck();
         private MegaDuck _megaDuck = new MegaDuck();
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
-
-
+        public static List<Duck> Ducksen = new List<Duck>();
+        
         public GamePlay(SpriteFont font)
         {
             this._font = font; 
@@ -32,9 +33,15 @@ namespace DuckInvaders
         }
 
         public List<CannonBall> CannonBalls => _cannonBalls;
-
+        
         public void LoadContent(ContentManager content)
         {
+            var miniTexture = content.Load<Texture2D>("anka1");
+            var normalTexture = content.Load<Texture2D>("anka2");
+            var megaTexture = content.Load<Texture2D>("normalDuck");
+            var cannonBallTexture = content.Load<Texture2D>("Kanonkula");
+            
+
             _font = content.Load<SpriteFont>("font");
             _player = new Player();
             _player.LoadContent(content);
@@ -43,7 +50,8 @@ namespace DuckInvaders
 
         public void UpdateGamePlay(GameTime gameTime)
         {
-            _miniDuck.DuckUpdate(gameTime, _cannonBalls);
+            
+            
 
             _player.Update(gameTime);
             foreach (var balls in _player.CannonBalls)
@@ -59,9 +67,8 @@ namespace DuckInvaders
             float scale = 0.5f;
             //Här ritas bakgrunden
             _spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-
-            _miniDuck.DuckDraw(_spriteBatch);
             _player.PlayerDraw(_spriteBatch);
+            
 
             foreach(var balls in _player.CannonBalls)
             {
@@ -69,25 +76,10 @@ namespace DuckInvaders
             }
             DrawPlayerHealth(_spriteBatch);
 
-            DrawDuckCannonBall(_spriteBatch);
-           
+            
+                
         }
-        private void DrawDuckCannonBall(SpriteBatch _spriteBatch)
-        {
-            foreach(var balls in _miniDuck.duckCannonball)
-            {
-                balls.DrawBall(_spriteBatch);
-            }
-            foreach(var balls in _normalDuck.duckCannonball)
-            {
-                balls.DrawBall(_spriteBatch);
-            }
-            foreach(var balls in _megaDuck.duckCannonball)
-            {
-                balls.DrawBall(_spriteBatch);
-            }
 
-        }
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
         {
             int currentHealth = _player.Health;
