@@ -56,8 +56,14 @@ namespace DuckInvaders
 
         public void UpdateGamePlay(GameTime gameTime)
         {
-            
-            
+            foreach (var duck in Ducksen)
+            {
+                duck.DuckUpdate(gameTime, duck.duckCannonball);
+                foreach (var ball in duck.duckCannonball)
+                    ball.UpdateDuckBall(gameTime);
+                duck.duckCannonball.RemoveAll(b => !b.IsActive);
+            }
+
 
             _player.Update(gameTime);
             foreach (var balls in _player.CannonBalls)
