@@ -34,7 +34,7 @@ public abstract class Duck
     
     private bool isFirstTime = true;
 
-    private Dictionary<Texture2D, Vector2> placedDucks = new Dictionary<Texture2D, Vector2>();
+    //private Dictionary<Texture2D, Vector2> placedDucks = new Dictionary<Texture2D, Vector2>();
 
     public Duck(int score, int health, int damage, bool isAlive, Texture2D texture, Vector2 position, Texture2D cannonBallTexture, float shootTimer, float shootCoolDown)
     {
@@ -63,37 +63,19 @@ public abstract class Duck
             ShootTimer = ShootCooldown;
                
         }
-        
-        if (isFirstTime)
-        {
-            
-            foreach (var duck in Game1.Ducks)
-            {
-                placedDucks[duck] = Position;
-                Position.X += 90;
-            }
-            isFirstTime = false;
-        }
 
         _movementTimer += gameTime.ElapsedGameTime;
 
         if (_movementTimer >= _movementTime)
         {
             _movementTimer -= _movementTime;
-            Move(placedDucks);
+            Move();
         }
     }
 
     public void DuckDraw(SpriteBatch _spriteBatch)
     {
-        foreach (var item in placedDucks)
-        {
-
-            var key = item.Key;
-            var value = item.Value;
-
-            _spriteBatch.Draw(key, value, Color.White);
-        }
+        _spriteBatch.Draw(Texture, Position, Color.White);
     }
 
     public abstract void OnDeath();
@@ -102,23 +84,20 @@ public abstract class Duck
     public abstract void OnDamage();
 
 
-    public void Move(Dictionary<Texture2D, Vector2> placedDucks)
+    public void Move()
     {
 
-        foreach (var duck in placedDucks.Keys.ToList())
-        {
-            int xpos = new Random().Next(-50, 50);
-            int ypos = new Random().Next(-50, 50);
+        
+        int xpos = new Random().Next(-50, 50);
+        int ypos = new Random().Next(-50, 50);
             
-            var newPos = new Vector2(previousXPoisition + xpos, previousYPoisition + ypos);
-            previousXPoisition = (int)newPos.X;
-            previousYPoisition = (int)newPos.Y;
+        var newPos = new Vector2(previousXPoisition + xpos, previousYPoisition + ypos);
+        previousXPoisition = (int)newPos.X;
+        previousYPoisition = (int)newPos.Y;
 
-            placedDucks[duck] = newPos;
-
-            if (duck == this.Texture)
-                this.Position = newPos;
-        }
+            
+        this.Position = newPos;
+        
     }
 
 

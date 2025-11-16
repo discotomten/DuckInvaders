@@ -16,12 +16,9 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         private Player _player;
-        private MiniDuck _miniDuck = new MiniDuck();
-        private NormalDuck _normalDuck = new NormalDuck();
-        private MegaDuck _megaDuck = new MegaDuck();
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
-        
+
         public GamePlay(SpriteFont font)
         {
             this._font = font; 
@@ -40,12 +37,24 @@ namespace DuckInvaders
             var normalTexture = content.Load<Texture2D>("anka2");
             var megaTexture = content.Load<Texture2D>("normalDuck");
             var cannonBallTexture = content.Load<Texture2D>("Kanonkula");
-            for (int i = 0; i < 3; i++)
+
+    
+            var MegaPos = new Vector2(350, 20);
+            Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
+
+            for (int i = 0; i < 8; i++)
             {
-                var pos = new Vector2(20, 30);
-                Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
-                Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
-                Ducksen.Add(new MegaDuck(megaTexture, pos, cannonBallTexture));
+
+                var pos = new Vector2(60 + i * 90, 150);
+
+                if (i % 2 == 0)
+                {
+                    Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
+                }
+                else
+                {
+                    Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
+                }
             }
 
             _font = content.Load<SpriteFont>("font");

@@ -16,7 +16,7 @@ namespace DuckInvaders
         public static Texture2D[] Avatars { get; private set; }
         public static Texture2D HealthSymbol { get; private set; }
         public static int SelectedAvatarIndex { get; set; } = 0;
-        public static List<Texture2D> Ducks { get; private set; }
+        
         public static int SelectedAvatar = 0;
         public static int screenWidth = 1280, screenHeight = 720;
 
@@ -54,12 +54,6 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("misse"),
                 Content.Load<Texture2D>("riddare"),
             };
-            Ducks = new List<Texture2D>
-            {
-                Content.Load<Texture2D>("anka1"),
-                Content.Load<Texture2D>("anka2"),
-                Content.Load<Texture2D>("normalDuck"),
-            };
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
@@ -73,7 +67,6 @@ namespace DuckInvaders
             Resolution.Init(GraphicsDevice, 800, 450);
             //Ta även bort denna om vi ej får till pixlarna
 
-            // TODO: use this.Content to load your game content here
         }
 
         protected override void Update(GameTime gameTime)
