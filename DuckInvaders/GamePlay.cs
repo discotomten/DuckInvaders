@@ -69,11 +69,16 @@ namespace DuckInvaders
             {
                 duck.DuckUpdate(gameTime, duck.duckCannonball);
                 foreach (var ball in duck.duckCannonball)
+                { 
                     ball.UpdateDuckBall(gameTime);
+                    if (ball.IsActive && ball.BoundingBox.Intersects(_player.Hitbox))
+                    {
+                        _player.Health -= duck.Damage;
+                        ball.IsActive = false;
+                    }
+                }
                 duck.duckCannonball.RemoveAll(b => !b.IsActive);
             }
-
-
             _player.Update(gameTime);
             foreach (var balls in _player.CannonBalls)
             {
