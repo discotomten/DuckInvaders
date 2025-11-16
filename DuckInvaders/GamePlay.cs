@@ -83,10 +83,20 @@ namespace DuckInvaders
             foreach (var balls in _player.CannonBalls)
             {
                 balls.UpdateBall(gameTime);
-                if (balls.IsActive && balls.)
+                foreach (var duck in Ducksen)
+                {
+                    if (balls.IsActive && balls.BoundingBox.Intersects(duck.Hitbox))
+                    {
+                        duck.Health -= 1;
+                        balls.IsActive = false;
+                        if (!duck.IsAlive)
+                        {
+                            _player.Score += duck.Score;
+                        }
+                    }
+                }
             }
             _player.CannonBalls.RemoveAll(p => !p.IsActive);
-
         }
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
