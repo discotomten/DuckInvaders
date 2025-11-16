@@ -23,6 +23,18 @@ namespace DuckInvaders
         private float speed = 5f;
         public Texture2D Avatar { get; set; }
         public Vector2 Position { get; set; }
+        public Rectangle Hitbox
+        {
+            get
+            {
+                return new Rectangle
+                    ((int)Position.X,
+                    (int)Position.Y,
+                    Avatar.Width,
+                    Avatar.Height
+                    );
+            }
+        }
         public bool IsAlive => Health > 0;
         private SpriteFont _font;
         private List<CannonBall> cannonBalls = new List<CannonBall>();
