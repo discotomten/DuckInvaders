@@ -79,6 +79,7 @@ namespace DuckInvaders
                 }
                 duck.duckCannonball.RemoveAll(b => !b.IsActive);
             }
+            Ducksen.RemoveAll(d => !d.IsAlive);
             _player.Update(gameTime);
             foreach (var balls in _player.CannonBalls)
             {
