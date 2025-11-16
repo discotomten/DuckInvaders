@@ -83,6 +83,7 @@ namespace DuckInvaders
             foreach (var balls in _player.CannonBalls)
             {
                 balls.UpdateBall(gameTime);
+                if (balls.IsActive && balls.)
             }
             _player.CannonBalls.RemoveAll(p => !p.IsActive);
 

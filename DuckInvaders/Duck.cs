@@ -21,6 +21,18 @@ public abstract class Duck
     
     public Vector2 Position = new Vector2(20, 30);
     protected float ShootTimer {  get; set; }
+    public Rectangle Hitbox
+    {
+        get
+        {
+            return new Rectangle
+                ((int)Position.X,
+                (int)Position.Y,
+                Texture.Width,
+                Texture.Height
+                );
+        }
+    }
     protected float ShootCooldown { get; set; }
     public Texture2D CannonBallTexture { get; set; }
 
