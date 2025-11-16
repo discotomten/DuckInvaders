@@ -115,7 +115,7 @@ namespace DuckInvaders
 
             foreach (var duck in Ducksen)
             {
-                duck.DuckDraw(_spriteBatch);
+                    duck.DuckDraw(_spriteBatch);
                 foreach (var ball in duck.duckCannonball)
                     ball.DrawDuckBall(_spriteBatch);
             }

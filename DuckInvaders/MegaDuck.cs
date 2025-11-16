@@ -36,11 +36,6 @@ public class MegaDuck : Duck
         //TODO
     }
 
-    public override void OnDamage()
-    {
-        //TODO
-    }
-
     public override void OnDeath()
     {
         //TODO

@@ -41,12 +41,6 @@ public class MiniDuck : Duck
     }
 
 
-    public override void OnDamage()
-    {
-
-        
-        //TODO
-    }
 
     public override void OnDeath()
     {
