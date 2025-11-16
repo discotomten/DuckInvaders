@@ -93,8 +93,14 @@ public abstract class Duck
     public abstract void OnDeath();
 
 
-    public abstract void OnDamage();
-
+    public void OnDamage(int damage)
+    {
+        Health -= damage;
+        if (!IsAlive)
+        {
+            OnDeath();
+        }
+    }
 
     public void Move()
     {

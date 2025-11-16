@@ -73,7 +73,7 @@ namespace DuckInvaders
                     ball.UpdateDuckBall(gameTime);
                     if (ball.IsActive && ball.BoundingBox.Intersects(_player.Hitbox))
                     {
-                        _player.Health -= duck.Damage;
+                        _player.OnDamage(duck.Damage);
                         ball.IsActive = false;
                     }
                 }
@@ -87,7 +87,7 @@ namespace DuckInvaders
                 {
                     if (balls.IsActive && balls.BoundingBox.Intersects(duck.Hitbox))
                     {
-                        duck.Health -= 1;
+                        duck.OnDamage(1);
                         balls.IsActive = false;
                         if (!duck.IsAlive)
                         {
