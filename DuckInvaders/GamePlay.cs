@@ -21,7 +21,7 @@ namespace DuckInvaders
 
         public GamePlay(SpriteFont font)
         {
-            this._font = font; 
+            this._font = font;
         }
 
         public GamePlay()
@@ -30,7 +30,7 @@ namespace DuckInvaders
         }
 
         public List<CannonBall> CannonBalls => _cannonBalls;
-        
+
         public void LoadContent(ContentManager content)
         {
             var miniTexture = content.Load<Texture2D>("anka1");
@@ -38,7 +38,7 @@ namespace DuckInvaders
             var megaTexture = content.Load<Texture2D>("normalDuck");
             var cannonBallTexture = content.Load<Texture2D>("Kanonkula");
 
-    
+
             var MegaPos = new Vector2(350, 20);
             Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
 
@@ -89,9 +89,9 @@ namespace DuckInvaders
             //Här ritas bakgrunden
             _spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             _player.PlayerDraw(_spriteBatch);
-            
 
-            foreach(var balls in _player.CannonBalls)
+
+            foreach (var balls in _player.CannonBalls)
             {
                 balls.DrawBall(_spriteBatch);
             }

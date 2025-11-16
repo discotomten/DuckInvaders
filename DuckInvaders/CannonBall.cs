@@ -17,6 +17,10 @@ namespace DuckInvaders
 
         public bool IsActive = true;
 
+        public Rectangle BoundingBox => new Rectangle((int)Position.X,
+            (int)Position.Y,
+            texture.Width,
+            texture.Height);
         public CannonBall(Texture2D texture, Vector2 startPosition, Vector2 direction, float speed) 
         {
             this.texture = texture;
