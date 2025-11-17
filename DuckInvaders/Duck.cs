@@ -16,6 +16,9 @@ public abstract class Duck
     public int Health { get; set; }
     public int Damage { get; set; }
     public bool IsAlive => Health > 0;
+    private Vector2 _startPosition;
+    private Vector2 _targetPosition;
+    private float _moveProgress;
     
     public Texture2D Texture { get; set; }
     
