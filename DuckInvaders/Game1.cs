@@ -9,8 +9,7 @@ namespace DuckInvaders
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        private GameState gameState = GameState.Menu;
-        public static GameState CurrentState = GameState.Menu;
+        public GameState gameState = GameState.Menu;
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D GameBackgroundSprite { get; private set; }
@@ -26,6 +25,7 @@ namespace DuckInvaders
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
         Options _options = new Options(GameFont);
+        Player _player = new Player();
 
         public Game1()
         {
@@ -39,7 +39,8 @@ namespace DuckInvaders
 
         protected override void Initialize()
         {
-            _gamePlay = new GamePlay();
+            _gamePlay = new GamePlay(this);
+            _player = new Player(this);
             base.Initialize();
         }
 
@@ -63,6 +64,8 @@ namespace DuckInvaders
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
+            //_gamePlay.OnMenuOptionSelected += HandleMenuOptionSelected;
+            
 
             Resolution.Init(GraphicsDevice, 800, 450);
             //Ta även bort denna om vi ej får till pixlarna
@@ -87,7 +90,10 @@ namespace DuckInvaders
                 case GameState.HighScores:
                     _highScore.Update(this);
                     break;
-                    //TODO lägg till logik
+                case GameState.GameOver:
+                   //TODO: Lägg till logik
+                    break;
+                    
             }
 
             base.Update(gameTime);
@@ -116,6 +122,10 @@ namespace DuckInvaders
                 
                 case GameState.HighScores:
                     _highScore.Draw(_spriteBatch);
+                    break;
+                case GameState.GameOver:
+                    _spriteBatch.DrawString(GameFont, "Game Over", new Vector2(100, 100), Color.Red);
+                    //TODO: Lägg till logik
                     break;
                    
             }

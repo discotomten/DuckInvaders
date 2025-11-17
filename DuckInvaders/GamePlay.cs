@@ -18,16 +18,18 @@ namespace DuckInvaders
         private Player _player;
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
+        private Game1 game1;
 
         public GamePlay(SpriteFont font)
         {
             this._font = font;
         }
 
-        public GamePlay()
+        public GamePlay(Game1 game1)
         {
-            _player = new Player();
+            this.game1 = game1;
         }
+        public GamePlay() { }
 
         public List<CannonBall> CannonBalls => _cannonBalls;
 
@@ -58,7 +60,7 @@ namespace DuckInvaders
             }
 
             _font = content.Load<SpriteFont>("font");
-            _player = new Player();
+            _player = new Player(game1);
             _player.LoadContent(content);
             _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
         }
@@ -134,12 +136,6 @@ namespace DuckInvaders
             {
                 Vector2 heartPosition = new Vector2(padding + i * (heartSize + 2), padding);
                 _spriteBatch.Draw(Game1.HealthSymbol, heartPosition, Color.White);
-            }
-
-            // Kolla om spelaren är död
-            if (_player.Health <= 0)
-            {
-                Game1.CurrentState = GameState.GameOver;
             }
 
         }

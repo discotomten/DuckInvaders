@@ -38,12 +38,19 @@ namespace DuckInvaders
         public bool IsAlive => Health > 0;
         private SpriteFont _font;
         private List<CannonBall> cannonBalls = new List<CannonBall>();
+        private Game1 game1;
+
         public Player(string name, Texture2D avatar, Vector2 startPosition)
         {
             Name = name;
             Avatar = avatar;
             Position = startPosition;
             
+        }
+
+        public Player(Game1 game)
+        {
+            this.game1 = game;
         }
         public Player(SpriteFont font)
         {
@@ -107,10 +114,10 @@ namespace DuckInvaders
             _spriteBatch.Draw(Avatar,Position, Color.White);
             
         }
-        
-        public static void OnDeath()
+
+        public void OnDeath()
         {
-            //TODO: Logik för när spelaren dör
+            game1.gameState = GameState.GameOver;
         }
 
         //Lite logik som förhoppningsvis funkar 
