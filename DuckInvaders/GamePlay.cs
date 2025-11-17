@@ -19,6 +19,10 @@ namespace DuckInvaders
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
         private Game1 game1;
+        private Texture2D miniTexture;
+        private Texture2D normalTexture;
+        private Texture2D megaTexture;
+        private Texture2D cannonBallTexture;
 
         public GamePlay(SpriteFont font)
         {
@@ -35,29 +39,12 @@ namespace DuckInvaders
 
         public void LoadContent(ContentManager content)
         {
-            var miniTexture = content.Load<Texture2D>("anka1");
-            var normalTexture = content.Load<Texture2D>("anka2");
-            var megaTexture = content.Load<Texture2D>("normalDuck");
-            var cannonBallTexture = content.Load<Texture2D>("Kanonkula");
+            miniTexture = content.Load<Texture2D>("anka1");
+            normalTexture = content.Load<Texture2D>("anka2");
+            megaTexture = content.Load<Texture2D>("normalDuck");
+            cannonBallTexture = content.Load<Texture2D>("Kanonkula");
 
-
-            var MegaPos = new Vector2(350, 20);
-            Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
-
-            for (int i = 0; i < 8; i++)
-            {
-
-                var pos = new Vector2(60 + i * 90, 150);
-
-                if (i % 2 == 0)
-                {
-                    Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
-                }
-                else
-                {
-                    Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
-                }
-            }
+            DuckSetup();
 
             _font = content.Load<SpriteFont>("font");
             _player = new Player(game1);
@@ -138,6 +125,27 @@ namespace DuckInvaders
                 _spriteBatch.Draw(Game1.HealthSymbol, heartPosition, Color.White);
             }
 
+        }
+
+        private void DuckSetup()
+        {
+            var MegaPos = new Vector2(350, 20);
+            Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
+
+            for (int i = 0; i < 8; i++)
+            {
+
+                var pos = new Vector2(60 + i * 90, 150);
+
+                if (i % 2 == 0)
+                {
+                    Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
+                }
+                else
+                {
+                    Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
+                }
+            }
         }
     }
 }
