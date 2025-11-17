@@ -82,13 +82,22 @@ namespace DuckInvaders
             shadowPos.Y += 60;
 
             spriteBatch.DrawString(_font, "Enter your name:", shadowPos, Color.Black);
-            spriteBatch.DrawString(_font, "Enter your name:", pos, Color.Orange);
+            spriteBatch.DrawString(_font, "Enter your name:", pos, Color.DarkOrange);
 
             pos.Y += 40;
             shadowPos.Y += 40;
 
             spriteBatch.DrawString(_font, nameInput, shadowPos, Color.Black);
-            spriteBatch.DrawString(_font, nameInput, pos, Color.White);
+            spriteBatch.DrawString(_font, nameInput, pos, Color.Yellow);
+
+
+            // Gör första bokstav stor, resten små
+            if (nameInput.Length > 1)
+                nameInput = char.ToUpper(nameInput[0]) + nameInput.Substring(1).ToLower();
+            else
+                nameInput = nameInput.ToUpper();
+            
+
         }
         private char KeyToChar(Keys key)
         {
