@@ -90,6 +90,13 @@ public abstract class Duck
             _movementTimer -= _movementTime;
             Move();
         }
+        if (_moveProgress < 1f)
+        {
+            _moveProgress += (float)(gameTime.ElapsedGameTime.TotalMilliseconds / _movementTime.TotalMilliseconds);
+            if (_moveProgress > 1f)
+                _moveProgress = 1f;
+            Position = Vector2.Lerp(_startPosition, _targetPosition, _moveProgress);
+        }
     }
 
     public void DuckDraw(SpriteBatch _spriteBatch)
