@@ -15,7 +15,7 @@ namespace DuckInvaders
     public class GamePlay
     {
         private SpriteFont _font;
-        private Player _player;
+        public Player _player;
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
         private Game1 game1;
@@ -24,17 +24,12 @@ namespace DuckInvaders
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
 
-        public GamePlay(SpriteFont font)
-        {
-            this._font = font;
-        }
-
-        public GamePlay(Game1 game1)
+        public GamePlay(Game1 game1, Player player)
         {
             this.game1 = game1;
+            this._player = player;
         }
-        public GamePlay() { }
-
+  
         public List<CannonBall> CannonBalls => _cannonBalls;
 
         public void LoadContent(ContentManager content)
