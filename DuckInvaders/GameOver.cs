@@ -46,7 +46,6 @@ namespace DuckInvaders
                     }
                 }
             }
-
             // Spara state för nästa frame
             previousKeyboardState = k;
         }
@@ -55,7 +54,6 @@ namespace DuckInvaders
             float scale = 0.5f;
             spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             spriteBatch.DrawString(_font, "GAME OVER\n\nEnter your name: \n" + nameInput, new Vector2(100, 100), Color.Red);
-            float scale = 0.5f;
 
             // 1. BACKGROUND
             spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null,
