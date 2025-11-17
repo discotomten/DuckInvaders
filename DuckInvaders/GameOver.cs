@@ -24,6 +24,23 @@ namespace DuckInvaders
         KeyboardState previousKeyboardState;
         public void Update(GameTime gameTime)
         {
+            KeyboardState k = Keyboard.GetState();
+
+            foreach (var key in k.GetPressedKeys())
+            {
+                if (previousKeyboardState.IsKeyUp(key))
+                {
+                    if (key == Keys.Enter)
+
+                   
+                    nameInput = "";
+                }
+                else if (key == Keys.Back && nameInput.Length > 0)
+                {
+                    nameInput = nameInput.Substring(0, nameInput.Length - 1);
+                }
+               
+            }
 
         }
         public void Draw(SpriteBatch spriteBatch)
