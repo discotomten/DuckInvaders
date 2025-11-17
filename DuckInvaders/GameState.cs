@@ -1,9 +1,10 @@
 ﻿using System;
 
-public enum GameState
+public enum GameState 
 {
     Menu,
     Playing,
     Options,
     HighScores,
+    GameOver,
 }

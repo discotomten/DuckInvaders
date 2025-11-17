@@ -10,6 +10,7 @@ namespace DuckInvaders
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private GameState gameState = GameState.Menu;
+        public static GameState CurrentState = GameState.Menu;
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D GameBackgroundSprite { get; private set; }
