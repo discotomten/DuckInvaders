@@ -13,13 +13,12 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         private string nameInput = "";
+        KeyboardState previousKeyboard;
         
       public GameOver(SpriteFont font) 
       {
             _font = font;
       }
-
-
         KeyboardState previousKeyboardState;
 
         public void Update(GameTime gameTime)
@@ -54,8 +53,42 @@ namespace DuckInvaders
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.DrawString(_font, "GAME OVER\n\nEnter your name: \n" + nameInput, new Vector2(100, 100), Color.Red);
+            float scale = 0.5f;
 
-            
+            // 1. BACKGROUND
+            spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null,
+                Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+
+            // 2. MENU BACKGROUND BOX (grå rektangel)
+            Texture2D rectTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
+            rectTexture.SetData(new[] { Color.Gray });
+
+            int menuWidth = 550;
+            int menuHeight = 250;
+
+            Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
+            spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
+
+            // 3. TEXT POSITIONS
+            Vector2 pos = new Vector2(180, 160);
+            Vector2 shadowPos = pos + new Vector2(2, 2);
+            float textSize = 1f;
+
+            // 4. SHADOW + TEXT
+            spriteBatch.DrawString(_font, "GAME OVER", shadowPos, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "GAME OVER", pos, Color.Red, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+
+            pos.Y += 60;
+            shadowPos.Y += 60;
+
+            spriteBatch.DrawString(_font, "Enter your name:", shadowPos, Color.Black);
+            spriteBatch.DrawString(_font, "Enter your name:", pos, Color.Orange);
+
+            pos.Y += 40;
+            shadowPos.Y += 40;
+
+            spriteBatch.DrawString(_font, nameInput, shadowPos, Color.Black);
+            spriteBatch.DrawString(_font, nameInput, pos, Color.White);
         }
         private char KeyToChar(Keys key)
         {
@@ -67,6 +100,5 @@ namespace DuckInvaders
                 return (char)('0' + key - Keys.NumPad0);
             return '\0';
         }
-
     }
 }
