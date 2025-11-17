@@ -21,13 +21,25 @@ public abstract class Duck
     
     public Vector2 Position = new Vector2(20, 30);
     protected float ShootTimer {  get; set; }
+
+    public Vector2 MidBoxPoint
+    {
+        get
+        {
+            return new Vector2
+                (Position.X = Texture.Width / 2,
+                Position.Y = Texture.Height / 2);
+        }
+    }
+
+
     public Rectangle Hitbox
     {
         get
         {
             return new Rectangle
-                ((int)Position.X,
-                (int)Position.Y,
+                ((int)MidBoxPoint.X,
+                (int)MidBoxPoint.Y,
                 Texture.Width,
                 Texture.Height
                 );
