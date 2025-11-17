@@ -26,6 +26,7 @@ namespace DuckInvaders
         private GamePlay _gamePlay;
         Options _options = new Options(GameFont);
         Player _player = new Player();
+        GameOver _gameOver = new GameOver(GameFont);
 
         public Game1()
         {
@@ -61,6 +62,7 @@ namespace DuckInvaders
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
             _options = new Options(GameFont);
+            _gameOver = new GameOver(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
@@ -124,7 +126,9 @@ namespace DuckInvaders
                     _highScore.Draw(_spriteBatch);
                     break;
                 case GameState.GameOver:
-                    _spriteBatch.DrawString(GameFont, "Game Over", new Vector2(100, 100), Color.Red);
+                    _gameOver.Draw(_spriteBatch);
+                    //_spriteBatch.DrawString(GameFont, "Game Over", new Vector2(100, 100), Color.Red);
+                    
                     //TODO: Lägg till logik
                     break;
                    
