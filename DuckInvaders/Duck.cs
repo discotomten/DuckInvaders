@@ -111,12 +111,11 @@ public abstract class Duck
 
     public void Move()
     {
+        _startPosition = Position;
         int xpos = new Random().Next(-50, 50);
         int ypos = new Random().Next(-50, 50);
-        var newPos = new Vector2(Position.X + xpos, Position.Y + ypos);
-
-            
-        this.Position = newPos;
+        _targetPosition = new Vector2(Position.X + xpos, Position.Y + ypos);
+        _moveProgress = 0f;
         
     }
 
