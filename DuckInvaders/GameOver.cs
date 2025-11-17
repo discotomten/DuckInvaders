@@ -15,33 +15,41 @@ namespace DuckInvaders
         private string nameInput = "";
         
       public GameOver(SpriteFont font) 
-        {
+      {
             _font = font;
-            
-        }
+      }
 
 
         KeyboardState previousKeyboardState;
+
         public void Update(GameTime gameTime)
         {
             KeyboardState k = Keyboard.GetState();
 
             foreach (var key in k.GetPressedKeys())
             {
+                // kolla om tangenten just trycktes ner (var up i förra frame)
                 if (previousKeyboardState.IsKeyUp(key))
                 {
                     if (key == Keys.Enter)
-
-                   
-                    nameInput = "";
+                    {
+                        nameInput = "";
+                    }
+                    else if (key == Keys.Back && nameInput.Length > 0)
+                    {
+                        nameInput = nameInput.Substring(0, nameInput.Length - 1);
+                    }
+                    else
+                    {
+                        char c = KeyToChar(key);
+                        if (c != '\0' && nameInput.Length < 10)
+                            nameInput += c;
+                    }
                 }
-                else if (key == Keys.Back && nameInput.Length > 0)
-                {
-                    nameInput = nameInput.Substring(0, nameInput.Length - 1);
-                }
-               
             }
 
+            // Spara state för nästa frame
+            previousKeyboardState = k;
         }
         public void Draw(SpriteBatch spriteBatch)
         {
@@ -49,6 +57,16 @@ namespace DuckInvaders
 
             
         }
-    
+        private char KeyToChar(Keys key)
+        {
+            if (key >= Keys.A && key <= Keys.Z)
+                return key.ToString()[0];
+            if (key >= Keys.D0 && key <= Keys.D9)
+                return (char)('0' + (key - Keys.D0));
+            if (key >= Keys.NumPad0 && key <= Keys.NumPad9)
+                return (char)('0' + key - Keys.NumPad0);
+            return '\0';
+        }
+
     }
 }

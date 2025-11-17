@@ -93,6 +93,7 @@ namespace DuckInvaders
                     _highScore.Update(this);
                     break;
                 case GameState.GameOver:
+                    _gameOver.Update(gameTime);
                    //TODO: Lägg till logik
                     break;
                     
