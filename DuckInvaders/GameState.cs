@@ -6,4 +6,5 @@ public enum GameState
     Playing,
     Options,
     HighScores,
+    GameOver,
 }
