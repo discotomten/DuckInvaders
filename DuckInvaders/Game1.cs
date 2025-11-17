@@ -19,14 +19,14 @@ namespace DuckInvaders
         
         public static int SelectedAvatar = 0;
         public static int screenWidth = 1280, screenHeight = 720;
-
+        
       
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
         Options _options = new Options(GameFont);
-        Player _player = new Player();
-        GameOver _gameOver = new GameOver(GameFont);
+        Player _player;
+        GameOver _gameOver;
 
         public Game1()
         {
@@ -40,7 +40,7 @@ namespace DuckInvaders
 
         protected override void Initialize()
         {
-            _gamePlay = new GamePlay(this);
+            _gamePlay = new GamePlay(this,_player);
             _player = new Player(this);
             base.Initialize();
         }
@@ -62,7 +62,7 @@ namespace DuckInvaders
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
             _options = new Options(GameFont);
-            _gameOver = new GameOver(GameFont);
+            _gameOver = new GameOver(GameFont,_player);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
