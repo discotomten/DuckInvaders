@@ -13,12 +13,17 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         private string nameInput = "";
+        private Player _player;
         KeyboardState previousKeyboard;
         
-      public GameOver(SpriteFont font) 
+      public GameOver(SpriteFont font, Player player) 
       {
-            _font = font;
+            this._font = font;
+            this._player = player;
       }
+
+        
+
         KeyboardState previousKeyboardState;
 
         public void Update(GameTime gameTime)
@@ -32,6 +37,7 @@ namespace DuckInvaders
                 {
                     if (key == Keys.Enter)
                     {
+                        HighScore.AddScore(nameInput, _player.Score);
                         nameInput = "";
                     }
                     else if (key == Keys.Back && nameInput.Length > 0)
