@@ -1,6 +1,6 @@
 ﻿using System;
 
-public enum GameState
+public enum GameState 
 {
     Menu,
     Playing,
