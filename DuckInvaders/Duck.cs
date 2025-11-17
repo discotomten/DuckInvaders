@@ -65,6 +65,9 @@ public abstract class Duck
         CannonBallTexture = cannonBallTexture;
         ShootTimer = shootTimer;
         ShootCooldown = shootCoolDown;
+        _startPosition = Position;
+        _targetPosition = Position;
+        _moveProgress = 1f;
     }
 
     public Duck() { }
