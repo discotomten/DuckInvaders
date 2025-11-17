@@ -29,6 +29,11 @@ namespace DuckInvaders
             _font = font;
             Deserialize();
         }
+        public static void AddScore(string name, int score)
+        {
+            HighScores.Add(new Score(name, score));
+            Serialize();
+        }
         public static void Serialize()
         {
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true });
