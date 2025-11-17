@@ -135,6 +135,13 @@ namespace DuckInvaders
                 Vector2 heartPosition = new Vector2(padding + i * (heartSize + 2), padding);
                 _spriteBatch.Draw(Game1.HealthSymbol, heartPosition, Color.White);
             }
+
+            // Kolla om spelaren är död
+            if (_player.Health <= 0)
+            {
+                Game1.CurrentState = GameState.GameOver;
+            }
+
         }
     }
 }
