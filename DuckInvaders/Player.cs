@@ -52,13 +52,7 @@ namespace DuckInvaders
         {
             this.game1 = game;
         }
-        public Player(SpriteFont font)
-        {
-            this._font = font;
-        }
-
-        public Player() { }
-
+       
         public List<CannonBall> CannonBalls => cannonBalls;
         Texture2D _cannonballTexture;
 
@@ -74,6 +68,8 @@ namespace DuckInvaders
 
         //Gör så att man inte kan spamma skott
         KeyboardState previousKeyboard;
+        private Player player;
+
         public void Update(GameTime gameTime)
         {
 
