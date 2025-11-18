@@ -131,7 +131,7 @@ public abstract class Duck
         var newTarget = new Vector2(Position.X + xpos, Position.Y + ypos);
 
         newTarget.X = Math.Clamp(newTarget.X, 0, ScreenWidth - Texture.Width);
-        newTarget.Y = Math.Clamp(newTarget.Y, 400, ScreenHeight - Texture.Height);
+        newTarget.Y = Math.Clamp(newTarget.Y, 0, ScreenHeight - Texture.Height - 100);
         _targetPosition = newTarget;
         _moveProgress = 0f;
     }
