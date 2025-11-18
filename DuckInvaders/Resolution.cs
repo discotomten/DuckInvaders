@@ -11,22 +11,22 @@ namespace DuckInvaders
 {
     public class Resolution
     {
-        public static int VirtualWidth { get; private set; }
-        public static int VirtualHeight { get; private set; }
+        private static int _virtualWidth;
+        private static int _virtualHeight;
 
         private static Viewport _viewport;
         private static Matrix _scaleMatrix;
 
         public static void Init(GraphicsDevice device, int virtualWidth, int virtualHeight)
         {
-            VirtualWidth = virtualWidth;
-            VirtualHeight = virtualHeight;
+            _virtualWidth = virtualWidth;
+            _virtualHeight = virtualHeight;
             CalculateViewPort(device);
         }
 
         public static void CalculateViewPort(GraphicsDevice device)
         {
-            float targetAspect = (float)VirtualWidth / VirtualHeight;
+            float targetAspect = (float)_virtualWidth / _virtualHeight;
             float windowAspect = (float)device.PresentationParameters.BackBufferWidth
                 / device.PresentationParameters.BackBufferHeight;
             int width, height;
@@ -48,8 +48,8 @@ namespace DuckInvaders
                 height
             );
             _scaleMatrix = Matrix.CreateScale(
-                (float)_viewport.Width / VirtualWidth,
-                (float)_viewport.Height / VirtualHeight,
+                (float)_viewport.Width / _virtualWidth,
+                (float)_viewport.Height / _virtualHeight,
                 1f
             );
         }
