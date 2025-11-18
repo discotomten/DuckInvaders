@@ -25,11 +25,6 @@ namespace DuckInvaders
         {
             _font = font;
         }
-        public static void SetAvatar()
-        {
-            int selectedAvatar = 0;
-            int chosenAvatar = selectedAvatar;
-        }
         private bool IsKeyPressed(Keys key) => currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
         public void MenuUpdate(Game1 game)
         {
