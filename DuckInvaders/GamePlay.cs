@@ -96,7 +96,7 @@ namespace DuckInvaders
                 balls.DrawBall(_spriteBatch);
             }
             DrawPlayerHealth(_spriteBatch);
-
+            DrawPlayerLives(_spriteBatch);
             foreach (var duck in Ducksen)
             {
                     duck.DuckDraw(_spriteBatch);
@@ -123,12 +123,11 @@ namespace DuckInvaders
         private void DrawPlayerLives(SpriteBatch _spriteBatch)
         {
             int currentLives = _player.Lives;
-            int livesSize = 10;
-            int padding = 5;
-            for(int i = 0; i < livesSize; i++)
+            
+            for(int i = 0; i < currentLives; i++)
             {
-                Vector2 livesPosition = new Vector2(padding + i * (livesSize + 2), padding);
-                //if(_player.Avatar)_spriteBatch.Draw
+                _spriteBatch.Draw(Game1.Avatars[Game1.SelectedAvatarIndex], 
+                    new Rectangle(5 + i * 60, 35, 50, 50),Color.White);
             }
         }
 
