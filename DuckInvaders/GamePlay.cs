@@ -42,9 +42,7 @@ namespace DuckInvaders
             DuckSetup();
 
             _font = content.Load<SpriteFont>("font");
-            _player = new Player(game1);
-            _player.LoadContent(content);
-            _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
+            
         }
 
         public void UpdateGamePlay(GameTime gameTime)
