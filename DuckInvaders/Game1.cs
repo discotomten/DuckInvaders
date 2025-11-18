@@ -1,9 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Reflection.Metadata;
+using Microsoft.Xna.Framework.Media;
 namespace DuckInvaders
 {
     public class Game1 : Game
@@ -11,6 +13,7 @@ namespace DuckInvaders
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         public GameState gameState = GameState.Menu;
+        Song _menuSound;
         public static SpriteFont GameFont { get; private set; }
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D GameBackgroundSprite { get; private set; }
@@ -47,6 +50,10 @@ namespace DuckInvaders
 
         protected override void Initialize()
         {
+            _menuSound = Content.Load<Song>("MenuMusic");
+            MediaPlayer.IsRepeating = true;
+            MediaPlayer.Play(_menuSound);
+
             _player = new Player(this);
             _gamePlay = new GamePlay(this, _player);
             base.Initialize();
@@ -54,6 +61,7 @@ namespace DuckInvaders
 
         protected override void LoadContent()
         {
+            
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
             Avatars = new Texture2D[]

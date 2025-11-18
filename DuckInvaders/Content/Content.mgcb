@@ -140,6 +140,12 @@
 /processorParam:TextureFormat=Color
 /build:MenuBackground3.jpeg
 
+#begin MenuMusic.mp3
+/importer:Mp3Importer
+/processor:SongProcessor
+/processorParam:Quality=Best
+/build:MenuMusic.mp3
+
 #begin misse.PNG
 /importer:TextureImporter
 /processor:TextureProcessor
