@@ -11,7 +11,7 @@ using static System.Windows.Forms.Design.AxImporter;
 
 namespace DuckInvaders
 {
-    public class Options
+    public class AvatarSelector
     {
         private KeyboardState previousKeyboard;
         private KeyboardState currentKeyboard;
@@ -21,7 +21,7 @@ namespace DuckInvaders
 
         private List<string> options = new List<string>() { "Pike", "Cat", "Knight", "Return" };
         private int selectedAvatar = 0;
-        public Options(SpriteFont font)
+        public AvatarSelector(SpriteFont font)
         {
             _font = font;
         }

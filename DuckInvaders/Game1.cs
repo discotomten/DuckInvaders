@@ -27,7 +27,7 @@ namespace DuckInvaders
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
-        Options _options = new Options(GameFont);
+        AvatarSelector _options = new AvatarSelector(GameFont);
         Player _player;
         GameOver _gameOver;
 
@@ -67,7 +67,7 @@ namespace DuckInvaders
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
-            _options = new Options(GameFont);
+            _options = new AvatarSelector(GameFont);
             _gameOver = new GameOver(GameFont,_player);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
