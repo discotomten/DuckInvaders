@@ -135,7 +135,7 @@ namespace DuckInvaders
                     _avatarSelector.Draw(_spriteBatch);
                     break;
                 case GameState.BackgroundSelector:
-                    //TODO
+                    _backgroundSelector.Draw(_spriteBatch);
                     break;
 
                 case GameState.HighScores:
