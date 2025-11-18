@@ -23,13 +23,20 @@ namespace DuckInvaders
         private float speed = 5f;
         public Texture2D Avatar { get; set; }
         public Vector2 Position { get; set; }
+        public Vector2 MidBoxPoint
+        {
+            get
+            {
+                return new Vector2(Position.X + Avatar.Width / 2, Position.Y + Avatar.Height / 2);
+            }
+        }
         public Rectangle Hitbox
         {
             get
             {
                 return new Rectangle
-                    ((int)Position.X,
-                    (int)Position.Y,
+                    ((int)MidBoxPoint.X,
+                    (int)MidBoxPoint.Y,
                     Avatar.Width,
                     Avatar.Height
                     );

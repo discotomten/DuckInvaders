@@ -13,7 +13,7 @@ public class Menu
 
     private SpriteFont _font;
 
-    private List<string> options = new List<string>() { "Start game", "Options", "View List of Highscores", "Exit" };
+    private List<string> options = new List<string>() { "Start game", "Change Avatar", "Change Game Background", "View List of Highscores", "Exit" };
     private int selectedOption = 0;
     public event Action<string> OnMenuOptionSelected;
 
@@ -69,12 +69,15 @@ public class Menu
                     OnMenuOptionSelected?.Invoke("Play");
                     break;
                 case 1:
-                    OnMenuOptionSelected?.Invoke("Options");
+                    OnMenuOptionSelected?.Invoke("ChangeAvatar");
                     break;
                 case 2:
-                    OnMenuOptionSelected?.Invoke("Highscores");
+                    OnMenuOptionSelected?.Invoke("ChangeBackground");
                     break;
                 case 3:
+                    OnMenuOptionSelected?.Invoke("Highscores");
+                    break;
+                case 4:
                     OnMenuOptionSelected?.Invoke("Exit");
                     break;
             }

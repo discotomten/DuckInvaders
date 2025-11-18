@@ -7,4 +7,6 @@ public enum GameState
     Options,
     HighScores,
     GameOver,
+    AvatarSelector,
+    BackgroundSelector,
 }

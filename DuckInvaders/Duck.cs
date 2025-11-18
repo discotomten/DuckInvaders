@@ -140,8 +140,6 @@ public abstract class Duck
         newTarget.Y = Math.Clamp(newTarget.Y, 0, ScreenHeight - Texture.Height - 100);
         _targetPosition = newTarget;
         _moveProgress = 0f;
-        
-        
     }
 
 

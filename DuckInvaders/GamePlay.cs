@@ -24,6 +24,7 @@ namespace DuckInvaders
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
+        public Texture2D BackgroundTexture { get; private set; }
 
         public GamePlay(Game1 game1, Player player)
         {
@@ -44,6 +45,10 @@ namespace DuckInvaders
 
             _font = content.Load<SpriteFont>("font");
             
+        }
+        public void SetBackground(Texture2D background)
+        {
+            BackgroundTexture = background;
         }
 
         public void UpdateGamePlay(GameTime gameTime)
@@ -87,7 +92,7 @@ namespace DuckInvaders
         {
             float scale = 0.5f;
             //Här ritas bakgrunden
-            _spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            _spriteBatch.Draw(BackgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             _player.PlayerDraw(_spriteBatch);
             _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
 

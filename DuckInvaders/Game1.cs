@@ -18,11 +18,14 @@ namespace DuckInvaders
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D GameBackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
+        public static Texture2D[] Backgrounds { get; private set; }
         public static Texture2D HealthSymbol { get; private set; }
         
         public static int SelectedAvatarIndex { get; set; } = 0;
-        
-        public static int SelectedAvatar = 0;
+
+        public static int SelectedAvatar { get; set; } = 0;
+        public static int SelectedBackgroundIndex { get; set; } = 0;
+        public static int SelectedBackground { get; set; } = 0;
         public static int ScreenWidth { get; set; } = 1280;
         public static int ScreenHeight { get; set; } = 720;
 
@@ -30,7 +33,8 @@ namespace DuckInvaders
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
-        Options _options = new Options(GameFont);
+        AvatarSelector _avatarSelector = new AvatarSelector(GameFont);
+        BackgroundSelector _backgroundSelector = new BackgroundSelector(GameFont);
         Player _player;
         GameOver _gameOver;
 
@@ -51,7 +55,7 @@ namespace DuckInvaders
             MediaPlayer.Play(_menuSound);
 
             _player = new Player(this);
-            _gamePlay = new GamePlay(this,_player);
+            _gamePlay = new GamePlay(this, _player);
             base.Initialize();
         }
 
@@ -60,7 +64,6 @@ namespace DuckInvaders
             
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             BackgroundSprite = Content.Load<Texture2D>("Menubackground3");
-            GameBackgroundSprite = Content.Load<Texture2D>("gameBackground");
             Avatars = new Texture2D[]
             {
                 //Standardstorleken för avatarena är 128x128 pixlar
@@ -68,18 +71,28 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("misse"),
                 Content.Load<Texture2D>("riddare"),
             };
+            Backgrounds  = new Texture2D[]
+            {
+                Content.Load<Texture2D>("gameBackground"),
+                Content.Load<Texture2D>("gameBackground2"),
+                Content.Load<Texture2D>("gameBackground3"),
+            };
+            GameBackgroundSprite = Backgrounds[SelectedBackgroundIndex];
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
+            //MisseLiv = Content.Load<Texture2D>("misseLIV");
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
-            _options = new Options(GameFont);
-            _gameOver = new GameOver(GameFont,_player);
+            _avatarSelector = new AvatarSelector(GameFont);
+            _gameOver = new GameOver(GameFont, _player);
+            _backgroundSelector = new BackgroundSelector(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
-            _options.OnMenuOptionSelected += HandleMenuOptionSelected;
+            _avatarSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
-            
+            _backgroundSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
+
 
 
             Resolution.Init(GraphicsDevice, 800, 450);
@@ -101,17 +114,20 @@ namespace DuckInvaders
                 case GameState.Playing:
                     _gamePlay.UpdateGamePlay(gameTime);
                     break;
-                case GameState.Options:
-                    _options.MenuUpdate(this);
+                case GameState.AvatarSelector:
+                    _avatarSelector.MenuUpdate(this);
+                    break;
+                case GameState.BackgroundSelector:
+                    _backgroundSelector.Update(this);
                     break;
                 case GameState.HighScores:
                     _highScore.Update(this);
                     break;
                 case GameState.GameOver:
                     _gameOver.Update(gameTime);
-                   //TODO: Lägg till logik
+                    //TODO: Lägg till logik
                     break;
-                    
+
             }
 
             base.Update(gameTime);
@@ -133,21 +149,24 @@ namespace DuckInvaders
                 case GameState.Playing:
                     _gamePlay.DrawGameStart(_spriteBatch);
                     break;
-                
-                case GameState.Options:
-                    _options.Draw(_spriteBatch);
+
+                case GameState.AvatarSelector:
+                    _avatarSelector.Draw(_spriteBatch);
                     break;
-                
+                case GameState.BackgroundSelector:
+                    _backgroundSelector.Draw(_spriteBatch);
+                    break;
+
                 case GameState.HighScores:
                     _highScore.Draw(_spriteBatch);
                     break;
                 case GameState.GameOver:
                     _gameOver.Draw(_spriteBatch);
-                    
-                    
-                    
+
+
+
                     break;
-                   
+
             }
 
 
@@ -162,10 +181,14 @@ namespace DuckInvaders
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
                     _gamePlay.LoadContent(Content);
+                    _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);
                     gameState = GameState.Playing;
                     break;
-                case "Options":
-                    gameState = GameState.Options;
+                case "ChangeAvatar":
+                    gameState = GameState.AvatarSelector;
+                    break;
+                case "ChangeBackground":
+                    gameState = GameState.BackgroundSelector;
                     break;
                 case "Highscores":
                     gameState = GameState.HighScores;
