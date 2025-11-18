@@ -19,6 +19,8 @@ public abstract class Duck
     private Vector2 _startPosition;
     private Vector2 _targetPosition;
     private float _moveProgress;
+    public static int ScreenWidth { get; set; }
+    public static int ScreenHeight { get; set; }
     
     public Texture2D Texture { get; set; }
     
