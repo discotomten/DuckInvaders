@@ -2,8 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-
-
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
@@ -17,13 +16,17 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         public Player _player;
-        private List<CannonBall> _cannonBalls = new List<CannonBall>();
+        //private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
         private Game1 game1;
         private Texture2D miniTexture;
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
+
+        protected float MegaDuckSpecialAttackTimer { get; private set; }
+        protected float MegaDuckSpecialAttackCooldown { get; private set; }
+
         public Texture2D BackgroundTexture { get; private set; }
 
         public GamePlay(Game1 game1, Player player)
@@ -32,7 +35,7 @@ namespace DuckInvaders
             this._player = player;
         }
   
-        public List<CannonBall> CannonBalls => _cannonBalls;
+        //public List<CannonBall> CannonBalls => _cannonBalls;
 
         public void LoadContent(ContentManager content)
         {
@@ -86,6 +89,8 @@ namespace DuckInvaders
                 }
             }
             _player.CannonBalls.RemoveAll(p => !p.IsActive);
+
+            InvokeMegaDuckSpecialAttack(gameTime);
         }
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
@@ -108,8 +113,6 @@ namespace DuckInvaders
                 foreach (var ball in duck.duckCannonball)
                     ball.DrawDuckBall(_spriteBatch);
             }
-
-
         }
 
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
@@ -154,6 +157,23 @@ namespace DuckInvaders
                 {
                     Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
                 }
+            }
+        }
+
+        private void InvokeMegaDuckSpecialAttack(GameTime gameTime)
+        {
+
+            MegaDuckSpecialAttackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (MegaDuckSpecialAttackTimer <= 0f)
+            {
+                foreach (var duck in Ducksen)
+                {
+                    if (duck is MegaDuck megaDuck)
+                    {
+                        megaDuck.SpecialAttack();
+                    }
+                }
+                MegaDuckSpecialAttackTimer = MegaDuckSpecialAttackCooldown;
             }
         }
     }
