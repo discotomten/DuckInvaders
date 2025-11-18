@@ -69,6 +69,7 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("gameBackground2"),
                 Content.Load<Texture2D>("gameBackground3"),
             };
+            GameBackgroundSprite = Backgrounds[SelectedBackgroundIndex];
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
             _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);
