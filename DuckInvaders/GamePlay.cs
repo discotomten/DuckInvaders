@@ -58,6 +58,12 @@ namespace DuckInvaders
         {
             foreach (var duck in Ducksen)
             {
+                if (duck is MegaDuck megaDuck)
+                {
+                    megaDuck.SpecialAttackBall?.UpdateBall(gameTime);
+
+                }
+
                 duck.DuckUpdate(gameTime, duck.duckCannonball);
                 foreach (var ball in duck.duckCannonball)
                 { 
