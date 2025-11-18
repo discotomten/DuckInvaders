@@ -119,6 +119,14 @@ namespace DuckInvaders
                 foreach (var ball in duck.duckCannonball)
                     ball.DrawDuckBall(_spriteBatch);
             }
+
+            foreach (var duck in Ducksen)
+            {
+                if (duck is MegaDuck megaDuck)
+                {
+                    megaDuck.SpecialAttackBall?.DrawSpecialAttack(_spriteBatch);
+                }
+            }
         }
 
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
