@@ -94,8 +94,11 @@ namespace DuckInvaders
                 case GameState.Playing:
                     _gamePlay.UpdateGamePlay(gameTime);
                     break;
-                case GameState.Options:
+                case GameState.AvatarSelector:
                     _options.MenuUpdate(this);
+                    break;
+                case GameState.BackgroundSelector:
+                    //TODO
                     break;
                 case GameState.HighScores:
                     _highScore.Update(this);
@@ -127,8 +130,11 @@ namespace DuckInvaders
                     _gamePlay.DrawGameStart(_spriteBatch);
                     break;
 
-                case GameState.Options:
+                case GameState.AvatarSelector:
                     _options.Draw(_spriteBatch);
+                    break;
+                case GameState.BackgroundSelector:
+                    //TODO
                     break;
 
                 case GameState.HighScores:
