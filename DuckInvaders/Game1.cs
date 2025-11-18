@@ -16,7 +16,7 @@ namespace DuckInvaders
         public static Texture2D GameBackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
         public static Texture2D HealthSymbol { get; private set; }
-        //public static Texture2D MisseLiv {  get; private set; }
+        
         public static int SelectedAvatarIndex { get; set; } = 0;
         
         public static int SelectedAvatar = 0;
@@ -62,7 +62,6 @@ namespace DuckInvaders
             };
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
-            //MisseLiv = Content.Load<Texture2D>("misseLIV");
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
