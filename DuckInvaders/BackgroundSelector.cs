@@ -31,7 +31,7 @@ namespace DuckInvaders
             int chosenBackground = selectedBackground;
         }
         private bool IsKeyPressed(Keys key) => currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
-        public void MenuUpdate(Game1 game)
+        public void Update(Game1 game)
         {
             currentKeyboard = Keyboard.GetState();
             if (IsKeyPressed(Keys.Up))
@@ -55,15 +55,15 @@ namespace DuckInvaders
                 switch (selectedBackground)
                 {
                     case 0:
-                        Game1.SelectedAvatarIndex = 0;
+                        Game1.SelectedBackgroundIndex = 0;
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 1:
-                        Game1.SelectedAvatarIndex = 1;
+                        Game1.SelectedBackgroundIndex = 1;
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 2:
-                        Game1.SelectedAvatarIndex = 2;
+                        Game1.SelectedBackgroundIndex = 2;
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");
                         break;
                     case 3:

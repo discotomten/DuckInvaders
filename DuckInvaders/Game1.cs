@@ -19,7 +19,9 @@ namespace DuckInvaders
         //public static Texture2D MisseLiv {  get; private set; }
         public static int SelectedAvatarIndex { get; set; } = 0;
 
-        public static int SelectedAvatar = 0;
+        public static int SelectedAvatar { get; set; } = 0;
+        public static int SelectedBackgroundIndex { get; set; } = 0;
+        public static int SelectedBackground { get; set; } = 0;
         public static int ScreenWidth { get; set; } = 1280;
         public static int ScreenHeight { get; set; } = 720;
 
@@ -70,9 +72,11 @@ namespace DuckInvaders
             _highScore = new HighScore(GameFont);
             _avatarSelector = new AvatarSelector(GameFont);
             _gameOver = new GameOver(GameFont, _player);
+            _backgroundSelector = new BackgroundSelector(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _avatarSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
+            _backgroundSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
 
 
 
@@ -99,7 +103,7 @@ namespace DuckInvaders
                     _avatarSelector.MenuUpdate(this);
                     break;
                 case GameState.BackgroundSelector:
-                    //TODO
+                    _backgroundSelector.Update(this);
                     break;
                 case GameState.HighScores:
                     _highScore.Update(this);

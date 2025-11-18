@@ -24,6 +24,7 @@ namespace DuckInvaders
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
+        private Texture2D backgroundTexture;
 
         public GamePlay(Game1 game1, Player player)
         {
@@ -44,6 +45,10 @@ namespace DuckInvaders
 
             _font = content.Load<SpriteFont>("font");
             
+        }
+        private void SetBackground(Texture2D background)
+        {
+            backgroundTexture = background;
         }
 
         public void UpdateGamePlay(GameTime gameTime)
