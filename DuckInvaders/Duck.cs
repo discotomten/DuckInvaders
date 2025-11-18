@@ -125,16 +125,13 @@ public abstract class Duck
     public void Move()
     {
         _startPosition = Position;
-        int xpos = new Random().Next(-50, 50);
-        int ypos = new Random().Next(-50, 50);
+        int xpos = _random.Next(-50, 50);
+        int ypos = _random.Next(-50, 50);
 
         var newTarget = new Vector2(Position.X + xpos, Position.Y + ypos);
 
-        float halfW = Texture.Width / 2f;
-        float halfH = Texture.Height / 2f;
-
         newTarget.X = Math.Clamp(newTarget.X, 0, ScreenWidth - Texture.Width);
-        newTarget.Y = Math.Clamp(newTarget.Y, 0, ScreenHeight - Texture.Height);
+        newTarget.Y = Math.Clamp(newTarget.Y, 400, ScreenHeight - Texture.Height);
         _targetPosition = newTarget;
         _moveProgress = 0f;
     }

@@ -67,12 +67,12 @@ namespace DuckInvaders
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
-            Duck.ScreenWidth = ScreenWidth;
-            Duck.ScreenHeight = ScreenHeight;
             //_gamePlay.OnMenuOptionSelected += HandleMenuOptionSelected;
 
 
             Resolution.Init(GraphicsDevice, 800, 450);
+            Duck.ScreenWidth = Resolution.VirtualWidth;
+            Duck.ScreenHeight = Resolution.VirtualHeight;
             //Ta även bort denna om vi ej får till pixlarna
 
         }
