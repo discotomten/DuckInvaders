@@ -173,6 +173,7 @@ namespace DuckInvaders
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
                     _gamePlay.LoadContent(Content);
+                    _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);
                     gameState = GameState.Playing;
                     break;
                 case "ChangeAvatar":
