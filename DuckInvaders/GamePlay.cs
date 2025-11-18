@@ -16,7 +16,6 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         public Player _player;
-        //private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
         private Game1 game1;
         private Texture2D miniTexture;
@@ -34,8 +33,6 @@ namespace DuckInvaders
             this.game1 = game1;
             this._player = player;
         }
-  
-        //public List<CannonBall> CannonBalls => _cannonBalls;
 
         public void LoadContent(ContentManager content)
         {
@@ -60,8 +57,16 @@ namespace DuckInvaders
             {
                 if (duck is MegaDuck megaDuck)
                 {
-                    megaDuck.SpecialAttackBall?.UpdateBall(gameTime);
+                    if (megaDuck.SpecialAttackBall != null)
+                    {
+                        megaDuck.SpecialAttackBall.UpdateBall(gameTime);
 
+                        if (megaDuck.SpecialAttackBall.IsActive && megaDuck.SpecialAttackBall.BoundingBox.Intersects(_player.Hitbox))
+                        {
+                            _player.OnDamage(megaDuck.Damage);
+                            megaDuck.SpecialAttackBall.IsActive = false;
+                        }
+                    }
                 }
 
                 duck.DuckUpdate(gameTime, duck.duckCannonball);
@@ -97,6 +102,7 @@ namespace DuckInvaders
             _player.CannonBalls.RemoveAll(p => !p.IsActive);
 
             InvokeMegaDuckSpecialAttack(gameTime);
+
         }
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
