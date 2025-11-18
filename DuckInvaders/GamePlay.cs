@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -34,9 +35,9 @@ namespace DuckInvaders
 
         public void LoadContent(ContentManager content)
         {
-            miniTexture = content.Load<Texture2D>("anka1");
+            miniTexture = content.Load<Texture2D>("normalDuck");
             normalTexture = content.Load<Texture2D>("anka2");
-            megaTexture = content.Load<Texture2D>("normalDuck");
+            megaTexture = content.Load<Texture2D>("anka1");
             cannonBallTexture = content.Load<Texture2D>("Kanonkula");
 
             DuckSetup();
