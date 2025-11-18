@@ -60,28 +60,54 @@ namespace DuckInvaders
             // Grå box
             Texture2D rectTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
-
             Rectangle menuRect = new Rectangle(140, 140, 550, 250);
             spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
 
-            // Text
-            Vector2 pos = new Vector2(180, 160);
+            // Rubriker ovanför GAME OVER
+            Vector2 headerPos1 = new Vector2(180, 60);
+            Vector2 headerPos2 = new Vector2(180, 130);
+            Vector2 headerShadowPos1 = headerPos1 + new Vector2(2, 2);
+            Vector2 headerShadowPos2 = headerPos2 + new Vector2(2, 2);
+            float headerScale = 0.7f;
+
+            spriteBatch.DrawString(_font, "Press Enter to Continue", headerShadowPos1, Color.Black, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Press Enter to Continue", headerPos1, Color.AliceBlue, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
+
+            
+            // GAME OVER text separat
+            Vector2 gameOverPos = new Vector2(310, 160);
+            Vector2 gameOverShadowPos = gameOverPos + new Vector2(3, 3);
+            float gameOverScale = 1f;
+
+            spriteBatch.DrawString(_font, "GAME OVER", gameOverShadowPos, Color.Black, 0f, Vector2.Zero, gameOverScale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "GAME OVER", gameOverPos, Color.Red, 0f, Vector2.Zero, gameOverScale, SpriteEffects.None, 0f);
+
+            // Nu deklarera pos och shadowPos för resten av texten
+            Vector2 pos = new Vector2(180, 220);           // Startposition under GAME OVER
             Vector2 shadowPos = pos + new Vector2(2, 2);
 
-            spriteBatch.DrawString(_font, "GAME OVER", shadowPos, Color.Black);
-            spriteBatch.DrawString(_font, "GAME OVER", pos, Color.Red);
+            float nameScale = 0.7f; // mindre än default 1f
 
-            pos.Y += 60;
-            shadowPos.Y += 60;
+            spriteBatch.DrawString(_font, "Enter your name:", shadowPos, Color.Black, 0f, Vector2.Zero, nameScale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Enter your name:", pos, Color.DarkOrange, 0f, Vector2.Zero, nameScale, SpriteEffects.None, 0f);
 
-            spriteBatch.DrawString(_font, "Enter your name:", shadowPos, Color.Black);
-            spriteBatch.DrawString(_font, "Enter your name:", pos, Color.DarkOrange);
 
             pos.Y += 40;
             shadowPos.Y += 40;
 
             spriteBatch.DrawString(_font, nameInput, shadowPos, Color.Black);
             spriteBatch.DrawString(_font, nameInput, pos, Color.Yellow);
+
+            // Lägger till "Exit" en rad under namn-input
+            pos.Y += 100;
+            shadowPos.Y += 100;
+
+            pos.X += 100;          // ändra 50 till det värde du vill
+            shadowPos.X += 100;
+
+            spriteBatch.DrawString(_font, "Press Escape to Exit", shadowPos, Color.Black, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Press Escape to Exit", pos, Color.AliceBlue, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
+
         }
 
         private void FormatName()
