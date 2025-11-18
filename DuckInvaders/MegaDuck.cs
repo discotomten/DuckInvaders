@@ -6,6 +6,8 @@ namespace DuckInvaders;
 
 public class MegaDuck : Duck
 {
+    public CannonBall SpecialAttackBall { get; private set; }
+
     public MegaDuck(Texture2D texture, Vector2 position, Texture2D cannonBallTexture)
         : base(
 
@@ -31,9 +33,15 @@ public class MegaDuck : Duck
         cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(-1, 1), 5f));
     }
 
-    public static void SpecialAttack()
+    public void SpecialAttack()
     {
-        //TODO
+
+        if (SpecialAttackBall is null || SpecialAttackBall.IsActive == false)
+        {
+            SpecialAttackBall = new CannonBall(CannonBallTexture, new Vector2(Position.X, Position.Y), new Vector2(0, 1), 7f);
+            SpecialAttackBall.Scale = 4.0f;
+        }
+
     }
 
     public override void OnDeath()
