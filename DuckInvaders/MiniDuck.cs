@@ -53,20 +53,6 @@ public class MiniDuck : Duck
         base.DuckUpdate(gameTime, cannonBall);
     }
 
-    //public void Stealth()
-    //{
-    //    if (IsVisible)
-    //    {
-    //        IsVisible = false;
-    //    }
-    //    else
-    //    {
-    //        IsVisible = true;
-    //    }
-    //}
-
-
-
     public override void OnDeath()
     {
         //TODO

@@ -15,8 +15,12 @@ public abstract class Duck
     public int Health { get; set; }
     public int Damage { get; set; }
     public bool IsAlive => Health > 0;
-    private int previousXPoisition = new Random().Next(20, 300);
-    private int previousYPoisition = new Random().Next(20, 300);
+    private Vector2 _startPosition;
+    private Vector2 _targetPosition;
+    private float _moveProgress;
+    private static readonly Random _random = new Random();
+    public static int ScreenWidth { get; set; }
+    public static int ScreenHeight { get; set; }
     public Texture2D Texture { get; set; }
     
     public Vector2 Position = new Vector2(20, 30);
@@ -26,9 +30,7 @@ public abstract class Duck
     {
         get
         {
-            return new Vector2
-                (Position.X = Texture.Width / 2,
-                Position.Y = Texture.Height / 2);
+            return new Vector2(Position.X + Texture.Width / 2, Position.Y + Texture.Height /2);
         }
     }
 
@@ -48,17 +50,15 @@ public abstract class Duck
     protected float ShootCooldown { get; set; }
     public Texture2D CannonBallTexture { get; set; }
 
-    private MiniDuck _miniDuck;
+   
 
     //Tid innan varje position uppdateras
     private static readonly TimeSpan _movementTime = TimeSpan.FromMilliseconds(2000);
 
     //Hur långt det gått sedan position uppdaterades förra gången
     private TimeSpan _movementTimer;
+  
     
-    private bool isFirstTime = true;
-
-    //private Dictionary<Texture2D, Vector2> placedDucks = new Dictionary<Texture2D, Vector2>();
 
     public bool IsVisible { get; set; } = true;
 
@@ -72,6 +72,9 @@ public abstract class Duck
         CannonBallTexture = cannonBallTexture;
         ShootTimer = shootTimer;
         ShootCooldown = shootCoolDown;
+        _startPosition = Position;
+        _targetPosition = Position;
+        _moveProgress = 1f;
     }
 
     public Duck() { }
@@ -97,6 +100,13 @@ public abstract class Duck
             _movementTimer -= _movementTime;
             Move();
         }
+        if(_moveProgress < 1f)
+        {
+            _moveProgress += (float)(gameTime.ElapsedGameTime.TotalMilliseconds / _movementTime.TotalMilliseconds);
+            if(_moveProgress > 1f)
+                _moveProgress = 1f;
+            Position = Vector2.Lerp(_startPosition, _targetPosition, _moveProgress);
+        }
     }
 
     public void DuckDraw(SpriteBatch _spriteBatch)
@@ -119,17 +129,18 @@ public abstract class Duck
 
     public void Move()
     {
+        _startPosition = Position;
 
+        int xpos = _random.Next(-50, 50);
+        int ypos = _random.Next(-50, 50);
+            
+        var newTarget = new Vector2(Position.X + xpos, Position.Y + ypos);
+
+        newTarget.X = Math.Clamp(newTarget.X, 0, ScreenWidth - Texture.Width);
+        newTarget.Y = Math.Clamp(newTarget.Y, 0, ScreenHeight - Texture.Height - 100);
+        _targetPosition = newTarget;
+        _moveProgress = 0f;
         
-        int xpos = new Random().Next(-50, 50);
-        int ypos = new Random().Next(-50, 50);
-            
-        var newPos = new Vector2(previousXPoisition + xpos, previousYPoisition + ypos);
-        previousXPoisition = (int)newPos.X;
-        previousYPoisition = (int)newPos.Y;
-
-            
-        this.Position = newPos;
         
     }
 

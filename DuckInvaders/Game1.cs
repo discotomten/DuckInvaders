@@ -72,7 +72,7 @@ namespace DuckInvaders
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
-            //_gamePlay.OnMenuOptionSelected += HandleMenuOptionSelected;
+            
 
 
             Resolution.Init(GraphicsDevice, 800, 450);
@@ -136,9 +136,9 @@ namespace DuckInvaders
                     break;
                 case GameState.GameOver:
                     _gameOver.Draw(_spriteBatch);
-                    //_spriteBatch.DrawString(GameFont, "Game Over", new Vector2(100, 100), Color.Red);
                     
-                    //TODO: Lägg till logik
+                    
+                    
                     break;
                    
             }

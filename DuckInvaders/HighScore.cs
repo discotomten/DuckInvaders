@@ -29,6 +29,11 @@ namespace DuckInvaders
             _font = font;
             Deserialize();
         }
+        public static void AddScore(string name, int score)
+        {
+            HighScores.Add(new Score(name, score));
+            Serialize();
+        }
         public static void Serialize()
         {
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true });
@@ -41,9 +46,11 @@ namespace DuckInvaders
                 HighScores = new List<Score> { };
                 return;
             }
+
             string json = File.ReadAllText(filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
         }
+        
         public void Update(Game1 game)
         {
             currentKeyboard = Keyboard.GetState();
