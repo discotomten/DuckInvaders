@@ -120,6 +120,17 @@ namespace DuckInvaders
             }
 
         }
+        private void DrawPlayerLives(SpriteBatch _spriteBatch)
+        {
+            int currentLives = _player.Lives;
+            int livesSize = 10;
+            int padding = 5;
+            for(int i = 0; i < livesSize; i++)
+            {
+                Vector2 livesPosition = new Vector2(padding + i * (livesSize + 2), padding);
+                //if(_player.Avatar)_spriteBatch.Draw
+            }
+        }
 
         private void DuckSetup()
         {
