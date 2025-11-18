@@ -18,9 +18,10 @@ namespace DuckInvaders
         public static int SelectedAvatarIndex { get; set; } = 0;
         
         public static int SelectedAvatar = 0;
-        public static int screenWidth = 1280, screenHeight = 720;
-        
-      
+        public static int ScreenWidth { get; set; } = 1280;
+        public static int ScreenHeight { get; set; } = 720;
+
+
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
@@ -33,8 +34,8 @@ namespace DuckInvaders
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            _graphics.PreferredBackBufferWidth = screenWidth;
-            _graphics.PreferredBackBufferHeight = screenHeight;
+            _graphics.PreferredBackBufferWidth = ScreenWidth;
+            _graphics.PreferredBackBufferHeight = ScreenHeight;
             _graphics.ApplyChanges();
         }
 
@@ -66,8 +67,10 @@ namespace DuckInvaders
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
+            Duck.ScreenWidth = ScreenWidth;
+            Duck.ScreenHeight = ScreenHeight;
             //_gamePlay.OnMenuOptionSelected += HandleMenuOptionSelected;
-            
+
 
             Resolution.Init(GraphicsDevice, 800, 450);
             //Ta även bort denna om vi ej får till pixlarna
