@@ -55,6 +55,8 @@ public abstract class Duck
     //Hur långt det gått sedan position uppdaterades förra gången
     private TimeSpan _movementTimer;
 
+    public bool IsVisible { get; set; } = true;
+
     public Duck(int score, int health, int damage, bool isAlive, Texture2D texture, Vector2 position, Texture2D cannonBallTexture, float shootTimer, float shootCoolDown)
     {
         Score = score;
@@ -76,7 +78,7 @@ public abstract class Duck
     //Gör så att alla subAnkor måste ärva Shoot med override
     public abstract void Shoot(List<CannonBall> cannonBall);
     
-    public void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall) 
+    public virtual void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall) 
     {
         ShootTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
         if(ShootTimer <= 0f)
@@ -103,7 +105,8 @@ public abstract class Duck
     }
 
     public void DuckDraw(SpriteBatch _spriteBatch)
-    {
+    {   
+        if(IsVisible)
         _spriteBatch.Draw(Texture, Position, Color.White);
     }
 
