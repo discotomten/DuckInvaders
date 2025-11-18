@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata;
 namespace DuckInvaders
 {
     public class Game1 : Game
@@ -18,9 +19,10 @@ namespace DuckInvaders
         public static int SelectedAvatarIndex { get; set; } = 0;
         
         public static int SelectedAvatar = 0;
-        public static int screenWidth = 1280, screenHeight = 720;
-        
-      
+        public static int ScreenWidth { get; set; } = 1280;
+        public static int ScreenHeight { get; set; } = 720;
+
+
         Menu _menu = new Menu(GameFont);
         HighScore _highScore = new HighScore(GameFont);
         private GamePlay _gamePlay;
@@ -33,15 +35,15 @@ namespace DuckInvaders
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            _graphics.PreferredBackBufferWidth = screenWidth;
-            _graphics.PreferredBackBufferHeight = screenHeight;
+            _graphics.PreferredBackBufferWidth = ScreenWidth;
+            _graphics.PreferredBackBufferHeight = ScreenHeight;
             _graphics.ApplyChanges();
         }
 
         protected override void Initialize()
         {
-            _gamePlay = new GamePlay(this,_player);
             _player = new Player(this);
+            _gamePlay = new GamePlay(this,_player);
             base.Initialize();
         }
 
@@ -57,6 +59,9 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("misse"),
                 Content.Load<Texture2D>("riddare"),
             };
+            _player.LoadContent(Content);
+            _player.SetAvatar(Avatars[SelectedAvatarIndex]);
+            
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
@@ -67,9 +72,11 @@ namespace DuckInvaders
             _options.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
             //_gamePlay.OnMenuOptionSelected += HandleMenuOptionSelected;
-            
+
 
             Resolution.Init(GraphicsDevice, 800, 450);
+            Duck.ScreenWidth = Resolution.VirtualWidth;
+            Duck.ScreenHeight = Resolution.VirtualHeight;
             //Ta även bort denna om vi ej får till pixlarna
 
         }

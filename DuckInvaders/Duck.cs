@@ -19,6 +19,9 @@ public abstract class Duck
     private Vector2 _startPosition;
     private Vector2 _targetPosition;
     private float _moveProgress;
+    private static readonly Random _random = new Random();
+    public static int ScreenWidth { get; set; }
+    public static int ScreenHeight { get; set; }
     
     public Texture2D Texture { get; set; }
     
@@ -125,12 +128,14 @@ public abstract class Duck
     public void Move()
     {
         _startPosition = Position;
-        int xpos = new Random().Next(-50, 50);
-        int ypos = new Random().Next(-50, 50);
-        _targetPosition = new Vector2(Position.X + xpos, Position.Y + ypos);
+        int xpos = _random.Next(-50, 50);
+        int ypos = _random.Next(-50, 50);
+
+        var newTarget = new Vector2(Position.X + xpos, Position.Y + ypos);
+
+        newTarget.X = Math.Clamp(newTarget.X, 0, ScreenWidth - Texture.Width);
+        newTarget.Y = Math.Clamp(newTarget.Y, 0, ScreenHeight - Texture.Height - 100);
+        _targetPosition = newTarget;
         _moveProgress = 0f;
-        
     }
-
-
 }

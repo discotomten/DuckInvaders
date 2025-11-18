@@ -43,9 +43,7 @@ namespace DuckInvaders
             DuckSetup();
 
             _font = content.Load<SpriteFont>("font");
-            _player = new Player(game1);
-            _player.LoadContent(content);
-            _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
+            
         }
 
         public void UpdateGamePlay(GameTime gameTime)
@@ -91,7 +89,7 @@ namespace DuckInvaders
             //Här ritas bakgrunden
             _spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             _player.PlayerDraw(_spriteBatch);
-
+            _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
 
             foreach (var balls in _player.CannonBalls)
             {
