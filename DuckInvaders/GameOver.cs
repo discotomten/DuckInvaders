@@ -1,11 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DuckInvaders
 {
@@ -13,13 +8,12 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         private string nameInput = "";
-        KeyboardState previousKeyboard;
-        
-      public GameOver(SpriteFont font) 
-      {
+        private KeyboardState previousKeyboardState;
+
+        public GameOver(SpriteFont font)
+        {
             _font = font;
-      }
-        KeyboardState previousKeyboardState;
+        }
 
         public void Update(GameTime gameTime)
         {
@@ -27,56 +21,52 @@ namespace DuckInvaders
 
             foreach (var key in k.GetPressedKeys())
             {
-                // kolla om tangenten just trycktes ner (var up i förra frame)
+                // Kontrollera om key just trycktes ner
                 if (previousKeyboardState.IsKeyUp(key))
                 {
                     if (key == Keys.Enter)
                     {
-                        nameInput = "";
+                        FormatName();
+                        // TODO: skicka vidare namnet och gå till nästa meny
                     }
                     else if (key == Keys.Back && nameInput.Length > 0)
                     {
-                        nameInput = nameInput.Substring(0, nameInput.Length - 1);
+                        nameInput = nameInput.Remove(nameInput.Length - 1, 1);
                     }
                     else
                     {
                         char c = KeyToChar(key);
-                        if (c != '\0' && nameInput.Length < 10)
+                        if (c != '\0' && nameInput.Length < 20)
                             nameInput += c;
+
+                        FormatName();
                     }
                 }
             }
-            // Spara state för nästa frame
             previousKeyboardState = k;
         }
+
         public void Draw(SpriteBatch spriteBatch)
         {
             float scale = 0.5f;
-            spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, "GAME OVER\n\nEnter your name: \n" + nameInput, new Vector2(100, 100), Color.Red);
 
-            // 1. BACKGROUND
-            spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null,
-                Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            // Bakgrund
+            spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0),
+                null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-            // 2. MENU BACKGROUND BOX (grå rektangel)
+            // Grå box
             Texture2D rectTexture = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
 
-            int menuWidth = 550;
-            int menuHeight = 250;
-
-            Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
+            Rectangle menuRect = new Rectangle(140, 140, 550, 250);
             spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
 
-            // 3. TEXT POSITIONS
+            // Text
             Vector2 pos = new Vector2(180, 160);
             Vector2 shadowPos = pos + new Vector2(2, 2);
-            float textSize = 1f;
 
-            // 4. SHADOW + TEXT
-            spriteBatch.DrawString(_font, "GAME OVER", shadowPos, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, "GAME OVER", pos, Color.Red, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "GAME OVER", shadowPos, Color.Black);
+            spriteBatch.DrawString(_font, "GAME OVER", pos, Color.Red);
 
             pos.Y += 60;
             shadowPos.Y += 60;
@@ -89,24 +79,41 @@ namespace DuckInvaders
 
             spriteBatch.DrawString(_font, nameInput, shadowPos, Color.Black);
             spriteBatch.DrawString(_font, nameInput, pos, Color.Yellow);
-
-
-            // Gör första bokstav stor, resten små
-            if (nameInput.Length > 1)
-                nameInput = char.ToUpper(nameInput[0]) + nameInput.Substring(1).ToLower();
-            else
-                nameInput = nameInput.ToUpper();
-            
-
         }
+
+        private void FormatName()
+        {
+            if (string.IsNullOrWhiteSpace(nameInput))
+                return;
+
+            string[] parts = nameInput.Split(' ');
+
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (parts[i].Length == 0) continue;
+
+                if (parts[i].Length > 1)
+                    parts[i] = char.ToUpper(parts[i][0]) + parts[i].Substring(1).ToLower();
+                else
+                    parts[i] = parts[i].ToUpper();
+            }
+            nameInput = string.Join(" ", parts);
+        }
+
         private char KeyToChar(Keys key)
         {
+            if (key == Keys.Space)
+                return ' ';
+
             if (key >= Keys.A && key <= Keys.Z)
                 return key.ToString()[0];
+
             if (key >= Keys.D0 && key <= Keys.D9)
                 return (char)('0' + (key - Keys.D0));
+
             if (key >= Keys.NumPad0 && key <= Keys.NumPad9)
                 return (char)('0' + key - Keys.NumPad0);
+
             return '\0';
         }
     }
