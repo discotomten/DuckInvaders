@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,54 +16,34 @@ namespace DuckInvaders
     public class GamePlay
     {
         private SpriteFont _font;
-        private Player _player;
+        public Player _player;
         private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
         private Game1 game1;
+        private Texture2D miniTexture;
+        private Texture2D normalTexture;
+        private Texture2D megaTexture;
+        private Texture2D cannonBallTexture;
 
-        public GamePlay(SpriteFont font)
-        {
-            this._font = font;
-        }
-
-        public GamePlay(Game1 game1)
+        public GamePlay(Game1 game1, Player player)
         {
             this.game1 = game1;
+            this._player = player;
         }
-        public GamePlay() { }
-
+  
         public List<CannonBall> CannonBalls => _cannonBalls;
 
         public void LoadContent(ContentManager content)
         {
-            var miniTexture = content.Load<Texture2D>("anka1");
-            var normalTexture = content.Load<Texture2D>("anka2");
-            var megaTexture = content.Load<Texture2D>("normalDuck");
-            var cannonBallTexture = content.Load<Texture2D>("Kanonkula");
+            miniTexture = content.Load<Texture2D>("normalDuck");
+            normalTexture = content.Load<Texture2D>("anka2");
+            megaTexture = content.Load<Texture2D>("anka1");
+            cannonBallTexture = content.Load<Texture2D>("Kanonkula");
 
-
-            var MegaPos = new Vector2(350, 20);
-            Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
-
-            for (int i = 0; i < 8; i++)
-            {
-
-                var pos = new Vector2(60 + i * 90, 150);
-
-                if (i % 2 == 0)
-                {
-                    Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
-                }
-                else
-                {
-                    Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
-                }
-            }
+            DuckSetup();
 
             _font = content.Load<SpriteFont>("font");
-            _player = new Player(game1);
-            _player.LoadContent(content);
-            _player.SetAvatar(Game1.Avatars[Game1.SelectedAvatarIndex]);
+            
         }
 
         public void UpdateGamePlay(GameTime gameTime)
@@ -108,7 +89,7 @@ namespace DuckInvaders
             //Här ritas bakgrunden
             _spriteBatch.Draw(Game1.GameBackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             _player.PlayerDraw(_spriteBatch);
-
+            _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
 
             foreach (var balls in _player.CannonBalls)
             {
@@ -138,6 +119,27 @@ namespace DuckInvaders
                 _spriteBatch.Draw(Game1.HealthSymbol, heartPosition, Color.White);
             }
 
+        }
+
+        private void DuckSetup()
+        {
+            var MegaPos = new Vector2(350, 20);
+            Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
+
+            for (int i = 0; i < 8; i++)
+            {
+
+                var pos = new Vector2(60 + i * 90, 150);
+
+                if (i % 2 == 0)
+                {
+                    Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
+                }
+                else
+                {
+                    Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
+                }
+            }
         }
     }
 }

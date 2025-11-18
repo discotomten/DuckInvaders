@@ -1,13 +1,17 @@
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework;
+using System.Windows.Forms;
 
 namespace DuckInvaders;
 
 public class MiniDuck : Duck
 {
 
+    private float stealthTimer = 0f;
+    private float stealthInterval = 1.5f;
     public MiniDuck(Texture2D texture, Vector2 position, Texture2D cannonBallTexture)
         : base(
             score: 1,
@@ -35,10 +39,31 @@ public class MiniDuck : Duck
         );
     }
 
-    public static void Stealth()
+    public override void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall)
     {
-        //TODO
+
+        stealthTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        if (stealthTimer >= stealthInterval)
+        {
+            IsVisible = !IsVisible;
+            stealthTimer = 0f;
+        }
+
+        base.DuckUpdate(gameTime, cannonBall);
     }
+
+    //public void Stealth()
+    //{
+    //    if (IsVisible)
+    //    {
+    //        IsVisible = false;
+    //    }
+    //    else
+    //    {
+    //        IsVisible = true;
+    //    }
+    //}
 
 
 
