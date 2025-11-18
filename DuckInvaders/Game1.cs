@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata;
 namespace DuckInvaders
 {
     public class Game1 : Game
@@ -40,8 +41,8 @@ namespace DuckInvaders
 
         protected override void Initialize()
         {
-            _gamePlay = new GamePlay(this,_player);
             _player = new Player(this);
+            _gamePlay = new GamePlay(this,_player);
             base.Initialize();
         }
 
@@ -57,6 +58,9 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("misse"),
                 Content.Load<Texture2D>("riddare"),
             };
+            _player.LoadContent(Content);
+            _player.SetAvatar(Avatars[SelectedAvatarIndex]);
+            
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
