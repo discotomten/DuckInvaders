@@ -26,6 +26,11 @@ namespace DuckInvaders
             _font = font;
         }
         private bool IsKeyPressed(Keys key) => currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
+        public void ResetKeyboard()
+        {
+            previousKeyboard = Keyboard.GetState();
+            currentKeyboard = previousKeyboard;
+        }
         public void MenuUpdate(Game1 game)
         {
             //Kollar vad nuvarande tilltånd är för keyboard

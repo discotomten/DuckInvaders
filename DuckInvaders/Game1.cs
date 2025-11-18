@@ -186,9 +186,11 @@ namespace DuckInvaders
                     gameState = GameState.Playing;
                     break;
                 case "ChangeAvatar":
+                    _avatarSelector.ResetKeyboard();
                     gameState = GameState.AvatarSelector;
                     break;
                 case "ChangeBackground":
+                    _backgroundSelector.ResetKeyboard();
                     gameState = GameState.BackgroundSelector;
                     break;
                 case "Highscores":
