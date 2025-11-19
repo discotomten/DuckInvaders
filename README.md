@@ -11,7 +11,6 @@ Målet är att skjuta samtliga ankor inom tidsgränsen på 30 sekunder, samtidig
 
 Spelaren samlar poäng genom att skjuta ankor. Vid tillräckligt många poäng för att kvalificiera sig till en toppnotering i Highscore-listan får spelaren efter avslutat spel möjlighet att skriva in sitt namn för att sedan läggas till i Highscore-listan.
 
-
 ### Valmöjligheter i spelet
 När programmet startas kommer spelaren till en meny där det finns fyra valmöjligheter:
 * Start game 
@@ -30,14 +29,17 @@ I **Change Game Background** finns möjlighet att välja vilken bakgrund spelet 
 
 I **View List of Highscores** kan spelaren se de tidigare bästa spelomgångsresultaten.
 
+---
+
 ## Demo av spelet
+[DuckInvaders_Demo](https://github.com/user-attachments/assets/9146ffd4-7998-441c-acc5-df3d64294855)
 
-//Lägg in gif här
-
+---
 
 ## Så här spelar du
 //Beskrivning av start av program + kontroll av avatar
 
+---
 
 ## Teknisk info
 //Ska vi skriva om att det är gjort mha MonoGame Framework?
