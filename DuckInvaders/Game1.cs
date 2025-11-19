@@ -53,7 +53,7 @@ namespace DuckInvaders
             _menuSound = Content.Load<Song>("MenuMusic");
             MediaPlayer.IsRepeating = true;
             MediaPlayer.Play(_menuSound);
-
+            MediaPlayer.Volume = 0.1f;
             _player = new Player(this);
             _gamePlay = new GamePlay(this, _player);
             base.Initialize();
