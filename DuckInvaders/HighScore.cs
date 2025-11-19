@@ -41,13 +41,12 @@ namespace DuckInvaders
         }
         public static void Deserialize()
         {
-            if (!File.Exists(filePath))
+            string json = File.ReadAllText(filePath);
+            if (!File.Exists(filePath) || string.IsNullOrWhiteSpace(json))
             {
                 HighScores = new List<Score> { };
                 return;
             }
-
-            string json = File.ReadAllText(filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
         }
         
