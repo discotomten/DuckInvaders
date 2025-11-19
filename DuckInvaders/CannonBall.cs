@@ -17,6 +17,8 @@ namespace DuckInvaders
 
         public bool IsActive = true;
 
+        public float Scale = 0f;
+
         public Rectangle BoundingBox => new Rectangle((int)Position.X,
             (int)Position.Y,
             texture.Width,
@@ -44,12 +46,15 @@ namespace DuckInvaders
                 spriteBatch.Draw(texture, Position, Color.White);
 
         }
-        public void UpdateDuckBall(GameTime gameTime)
+
+        public void DrawSpecialAttack(SpriteBatch spriteBatch)
         {
-            Position += Velocity;
-            if (Position.X < 0 || Position.X > 800 || Position.Y < 0 || Position.Y > 480)
-                IsActive = false;
+            if (IsActive)
+            {
+                spriteBatch.Draw(texture, Position, null, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
+            }  
         }
+        
         public void DrawDuckBall(SpriteBatch spriteBatch)
         {
             if(IsActive)

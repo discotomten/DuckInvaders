@@ -69,6 +69,11 @@ namespace DuckInvaders
             }
             previousKeyboard = currentKeyboard;
         }
+        public void ResetKeyboard()
+        {
+            previousKeyboard = Keyboard.GetState();
+            currentKeyboard = previousKeyboard;
+        }
         public void Draw(SpriteBatch _spriteBatch)
         {
             //TODO: Kanske snygga till det här lite mer om vi får tid

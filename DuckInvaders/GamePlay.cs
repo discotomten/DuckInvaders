@@ -2,8 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-
-
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.CodeDom;
 using System.Collections.Generic;
@@ -17,13 +16,18 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         public Player _player;
-        private List<CannonBall> _cannonBalls = new List<CannonBall>();
         public static List<Duck> Ducksen = new List<Duck>();
         private Game1 game1;
         private Texture2D miniTexture;
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
+
+        protected float MegaDuckSpecialAttackTimer { get; private set; }
+        protected float MegaDuckSpecialAttackCooldown { get; private set; }
+
+        private double countdownTimer = 30;
+      
         public Texture2D BackgroundTexture { get; private set; }
 
         public GamePlay(Game1 game1, Player player)
@@ -31,8 +35,6 @@ namespace DuckInvaders
             this.game1 = game1;
             this._player = player;
         }
-  
-        public List<CannonBall> CannonBalls => _cannonBalls;
 
         public void LoadContent(ContentManager content)
         {
@@ -53,12 +55,39 @@ namespace DuckInvaders
 
         public void UpdateGamePlay(GameTime gameTime)
         {
+
+            if(gameTime.TotalGameTime.TotalSeconds > 30)
+            {
+                game1.gameState = GameState.GameOver;
+            }
+
+            countdownTimer -= gameTime.ElapsedGameTime.TotalSeconds;
+
+            if(countdownTimer < 0)
+            {
+                countdownTimer = 0;
+            }
+
             foreach (var duck in Ducksen)
             {
+                if (duck is MegaDuck megaDuck)
+                {
+                    if (megaDuck.SpecialAttackBall != null)
+                    {
+                        megaDuck.SpecialAttackBall.UpdateBall(gameTime);
+
+                        if (megaDuck.SpecialAttackBall.IsActive && megaDuck.SpecialAttackBall.BoundingBox.Intersects(_player.Hitbox))
+                        {
+                            _player.OnDamage(megaDuck.Damage);
+                            megaDuck.SpecialAttackBall.IsActive = false;
+                        }
+                    }
+                }
+
                 duck.DuckUpdate(gameTime, duck.duckCannonball);
                 foreach (var ball in duck.duckCannonball)
                 { 
-                    ball.UpdateDuckBall(gameTime);
+                    ball.UpdateBall(gameTime);
                     if (ball.IsActive && ball.BoundingBox.Intersects(_player.Hitbox))
                     {
                         _player.OnDamage(duck.Damage);
@@ -86,6 +115,9 @@ namespace DuckInvaders
                 }
             }
             _player.CannonBalls.RemoveAll(p => !p.IsActive);
+
+            InvokeMegaDuckSpecialAttack(gameTime);
+
         }
 
         public void DrawGameStart(SpriteBatch _spriteBatch)
@@ -93,6 +125,7 @@ namespace DuckInvaders
             float scale = 0.5f;
             //Här ritas bakgrunden
             _spriteBatch.Draw(BackgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            DrawCountdownTimer(_spriteBatch);
             _player.PlayerDraw(_spriteBatch);
             _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
 
@@ -109,6 +142,18 @@ namespace DuckInvaders
                     ball.DrawDuckBall(_spriteBatch);
             }
 
+            foreach (var duck in Ducksen)
+            {
+                if (duck is MegaDuck megaDuck)
+                {
+                    megaDuck.SpecialAttackBall?.DrawSpecialAttack(_spriteBatch);
+                }
+            }
+        }
+
+        private void DrawCountdownTimer(SpriteBatch _spriteBatch)
+        {
+            _spriteBatch.DrawString(_font, $"Tid kvar: {countdownTimer:F0}", new Vector2(550, 70), Color.Gold);
 
         }
 
@@ -154,6 +199,23 @@ namespace DuckInvaders
                 {
                     Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
                 }
+            }
+        }
+
+        private void InvokeMegaDuckSpecialAttack(GameTime gameTime)
+        {
+
+            MegaDuckSpecialAttackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (MegaDuckSpecialAttackTimer <= 0f)
+            {
+                foreach (var duck in Ducksen)
+                {
+                    if (duck is MegaDuck megaDuck)
+                    {
+                        megaDuck.SpecialAttack();
+                    }
+                }
+                MegaDuckSpecialAttackTimer = MegaDuckSpecialAttackCooldown;
             }
         }
     }
