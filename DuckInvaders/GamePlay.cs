@@ -25,7 +25,7 @@ namespace DuckInvaders
 
         protected float MegaDuckSpecialAttackTimer { get; private set; }
         protected float MegaDuckSpecialAttackCooldown { get; private set; }
-
+      
         public Texture2D BackgroundTexture { get; private set; }
 
         public GamePlay(Game1 game1, Player player)
@@ -53,6 +53,12 @@ namespace DuckInvaders
 
         public void UpdateGamePlay(GameTime gameTime)
         {
+
+            if(gameTime.TotalGameTime.TotalSeconds > 30)
+            {
+                game1.gameState = GameState.GameOver;
+            }
+
             foreach (var duck in Ducksen)
             {
                 if (duck is MegaDuck megaDuck)
