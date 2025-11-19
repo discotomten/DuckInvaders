@@ -25,6 +25,8 @@ namespace DuckInvaders
 
         protected float MegaDuckSpecialAttackTimer { get; private set; }
         protected float MegaDuckSpecialAttackCooldown { get; private set; }
+
+        private double countdownTimer = 30;
       
         public Texture2D BackgroundTexture { get; private set; }
 
@@ -57,6 +59,13 @@ namespace DuckInvaders
             if(gameTime.TotalGameTime.TotalSeconds > 30)
             {
                 game1.gameState = GameState.GameOver;
+            }
+
+            countdownTimer -= gameTime.ElapsedGameTime.TotalSeconds;
+
+            if(countdownTimer < 0)
+            {
+                countdownTimer = 0;
             }
 
             foreach (var duck in Ducksen)
@@ -116,6 +125,7 @@ namespace DuckInvaders
             float scale = 0.5f;
             //Här ritas bakgrunden
             _spriteBatch.Draw(BackgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            DrawCountdownTimer(_spriteBatch);
             _player.PlayerDraw(_spriteBatch);
             _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
 
@@ -139,6 +149,12 @@ namespace DuckInvaders
                     megaDuck.SpecialAttackBall?.DrawSpecialAttack(_spriteBatch);
                 }
             }
+        }
+
+        private void DrawCountdownTimer(SpriteBatch _spriteBatch)
+        {
+            _spriteBatch.DrawString(_font, $"Tid kvar: {countdownTimer:F0}", new Vector2(550, 70), Color.Gold);
+
         }
 
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
