@@ -11,7 +11,7 @@ namespace DuckInvaders
         private Player _player;
         private KeyboardState previousKeyboardState;
         private float blinkTimer = 0f;
-        private bool showGameOver = true;
+        private bool showGameOver = false;
 
         public GameOver(SpriteFont font, Player player)
         {
