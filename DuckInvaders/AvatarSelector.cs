@@ -101,8 +101,8 @@ namespace DuckInvaders
             Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
 
-            _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-            _spriteBatch.DrawString(_font, "Select Avatar",headerShadow, Color.Yellow, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, "Select Avatar",headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
 
             for (int i = 0; i < options.Count; i++)
             {

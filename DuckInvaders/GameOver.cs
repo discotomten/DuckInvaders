@@ -83,7 +83,7 @@ namespace DuckInvaders
             float headerScale = 0.7f;
 
             spriteBatch.DrawString(_font, "Press Enter to Continue", headerShadowPos1, Color.Black, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, "Press Enter to Continue", headerPos1, Color.AliceBlue, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Press Enter to Continue", headerPos1, Color.RoyalBlue, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
 
             
             // GAME OVER text separat
@@ -121,7 +121,7 @@ namespace DuckInvaders
             shadowPos.X += 80;
 
             spriteBatch.DrawString(_font, "Press Escape to Exit", shadowPos, Color.Black, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString(_font, "Press Escape to Exit", pos, Color.AliceBlue, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_font, "Press Escape to Exit", pos, Color.RoyalBlue, 0f, Vector2.Zero, headerScale, SpriteEffects.None, 0f);
         }
 
         private void FormatName()

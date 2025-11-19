@@ -80,7 +80,7 @@ namespace DuckInvaders
             Rectangle menuRect = new Rectangle(140, 50, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
             _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(252, 52), Color.Black);
-            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(250, 50), Color.Red);
+            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(250, 50), Color.RoyalBlue);
             foreach (var score in HighScores)
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";
