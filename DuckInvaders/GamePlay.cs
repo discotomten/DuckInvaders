@@ -72,7 +72,7 @@ namespace DuckInvaders
                 duck.DuckUpdate(gameTime, duck.duckCannonball);
                 foreach (var ball in duck.duckCannonball)
                 { 
-                    ball.UpdateDuckBall(gameTime);
+                    ball.UpdateBall(gameTime);
                     if (ball.IsActive && ball.BoundingBox.Intersects(_player.Hitbox))
                     {
                         _player.OnDamage(duck.Damage);

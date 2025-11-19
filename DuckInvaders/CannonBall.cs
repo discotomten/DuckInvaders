@@ -54,12 +54,7 @@ namespace DuckInvaders
                 spriteBatch.Draw(texture, Position, null, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
             }  
         }
-        public void UpdateDuckBall(GameTime gameTime)
-        {
-            Position += Velocity;
-            if (Position.X < 0 || Position.X > 800 || Position.Y < 0 || Position.Y > 480)
-                IsActive = false;
-        }
+        
         public void DrawDuckBall(SpriteBatch spriteBatch)
         {
             if(IsActive)
