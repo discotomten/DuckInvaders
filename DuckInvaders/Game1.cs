@@ -92,6 +92,7 @@ namespace DuckInvaders
             _avatarSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
             _highScore.OnMenuOptionSelected += HandleMenuOptionSelected;
             _backgroundSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
+            _gameOver.OnMenuOptionSelected += HandleMenuOptionSelected;
 
 
 
