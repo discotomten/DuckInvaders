@@ -34,6 +34,7 @@ namespace DuckInvaders
         public static void AddScore(string name, int score)
         {
             HighScores.Add(new Score(name, score));
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
             Serialize();
         }
         public static void Serialize()
@@ -50,6 +51,7 @@ namespace DuckInvaders
             }
             string json = File.ReadAllText(filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
         }
         
         public void Update(Game1 game)
@@ -73,7 +75,8 @@ namespace DuckInvaders
             Vector2 shadowPosition = new Vector2(152, 152);
             Vector2 headerPosition = new Vector2(250, 100);
             Vector2 headerShadow = new Vector2(252, 102);
-            float textSize = 1f;
+            float textSize = 0.5f;
+            float headerSize = 1f;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
             int number = 1;
             float backgroundScale = 1.4f;
@@ -86,18 +89,18 @@ namespace DuckInvaders
             int menuHeight = (int)(unscaledMenuHeight * backgroundScale);
             int menuX = 140 - (menuWidth - unscaledMenuWidth) / 2;
             int menuY = 140 - (menuHeight - unscaledMenuHeight) / 2;
-            Rectangle menuRect = new Rectangle(menuX, menuY, menuWidth, menuHeight);
+            Rectangle menuRect = new Rectangle(menuX, menuY, menuWidth, 400);
             _spriteBatch.Draw(Game1.MenuBackgroundTexture, menuRect, Color.Gray * 0.4f);
             _spriteBatch.Draw(Game1.MenuBackgroundTexture, menuRect, Color.Gray * 0.4f);
-            _spriteBatch.DrawString(_font, MenuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-            _spriteBatch.DrawString(_font, MenuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, MenuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, headerSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, MenuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, headerSize, SpriteEffects.None, 0f);
             foreach (var score in HighScores)
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";
                 _spriteBatch.DrawString(_font, scoreText, shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 _spriteBatch.DrawString(_font, scoreText, position, Color.Orange, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-                position.Y += 50;
-                shadowPosition.Y += 50;
+                position.Y += 25;
+                shadowPosition.Y += 25;
                 number++;
             }
         }
