@@ -13,7 +13,6 @@ namespace DuckInvaders
 {
     public class BackgroundSelector : Menu
     {
-        private SpriteFont _font;
         public new event Action<string> OnMenuOptionSelected;
 
         protected override string MenuHeader { get; } = "Select Background";

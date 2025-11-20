@@ -13,10 +13,8 @@ namespace DuckInvaders
 {
     public class AvatarSelector : Menu
     {
-        private SpriteFont _font;
         public new event Action<string> OnMenuOptionSelected;
         protected override string MenuHeader { get; } = "Select Avatar";
-
         protected override List<string> Options { get; } = new List<string>() { "Pike", "Cat", "Knight", "Return" };
         public AvatarSelector(SpriteFont font) : base(font)
         {
