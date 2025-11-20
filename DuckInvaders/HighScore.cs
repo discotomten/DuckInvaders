@@ -94,7 +94,7 @@ namespace DuckInvaders
             _spriteBatch.Draw(Game1.MenuBackgroundTexture, menuRect, Color.Gray * 0.4f);
             _spriteBatch.DrawString(_font, MenuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, headerSize, SpriteEffects.None, 0f);
             _spriteBatch.DrawString(_font, MenuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, headerSize, SpriteEffects.None, 0f);
-            foreach (var score in HighScores)
+            foreach (var score in HighScores.Take(10).ToList())
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";
                 _spriteBatch.DrawString(_font, scoreText, shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
