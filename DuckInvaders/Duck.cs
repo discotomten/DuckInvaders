@@ -131,8 +131,8 @@ public abstract class Duck
     {
         _startPosition = Position;
 
-        int xpos = _random.Next(-50, 50);
-        int ypos = _random.Next(-50, 50);
+        int xpos = _random.Next(-200, 200);
+        int ypos = _random.Next(-200, 200);
             
         var newTarget = new Vector2(Position.X + xpos, Position.Y + ypos);
 
