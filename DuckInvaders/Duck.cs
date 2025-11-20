@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Graphics.PackedVector;
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -34,7 +35,6 @@ public abstract class Duck
         }
     }
 
-
     public Rectangle Hitbox
     {
         get
@@ -50,16 +50,12 @@ public abstract class Duck
     protected float ShootCooldown { get; set; }
     public Texture2D CannonBallTexture { get; set; }
 
-   
-
     //Tid innan varje position uppdateras
-    private static readonly TimeSpan _movementTime = TimeSpan.FromMilliseconds(2000);
+    private readonly TimeSpan _movementTime = TimeSpan.FromMilliseconds(2000);
 
     //Hur långt det gått sedan position uppdaterades förra gången
     private TimeSpan _movementTimer;
   
-    
-
     public bool IsVisible { get; set; } = true;
 
     public Duck(int score, int health, int damage, bool isAlive, Texture2D texture, Vector2 position, Texture2D cannonBallTexture, float shootTimer, float shootCoolDown)
@@ -78,17 +74,17 @@ public abstract class Duck
     }
 
     public Duck() { }
-    public List<CannonBall> duckCannonball = new List<CannonBall>();
+    public List<CannonBall> DuckCannonball { get; set; } = new List<CannonBall>();
 
     //Gör så att alla subAnkor måste ärva Shoot med override
     public abstract void Shoot(List<CannonBall> cannonBall);
     
-    public virtual void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall) 
+    public virtual void Update(GameTime gameTime, List<CannonBall> cannonBall) 
     {
         ShootTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
         if(ShootTimer <= 0f)
         {
-            Shoot(duckCannonball);
+            Shoot(DuckCannonball);
             ShootTimer = ShootCooldown;
                
         }
@@ -100,6 +96,7 @@ public abstract class Duck
             _movementTimer -= _movementTime;
             Move();
         }
+
         if(_moveProgress < 1f)
         {
             _moveProgress += (float)(gameTime.ElapsedGameTime.TotalMilliseconds / _movementTime.TotalMilliseconds);
@@ -109,22 +106,26 @@ public abstract class Duck
         }
     }
 
-    public void DuckDraw(SpriteBatch _spriteBatch)
+    public void DrawDuck(SpriteBatch _spriteBatch)
     {   
         if(IsVisible)
         _spriteBatch.Draw(Texture, Position, Color.White);
     }
 
-    public abstract void OnDeath();
+    //public void OnDeath(Duck duck)
+    //{
+        
+    //}
+
 
 
     public void OnDamage(int damage)
     {
         Health -= damage;
-        if (!IsAlive)
-        {
-            OnDeath();
-        }
+        //if (!IsAlive)
+        //{
+        //    OnDeath();
+        //}
     }
 
     public void Move()
