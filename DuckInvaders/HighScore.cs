@@ -67,7 +67,7 @@ namespace DuckInvaders
         {
             //TODO: Kanske snygga till det här lite mer om vi får tid
             float scale = 0.5f;
-            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(10).ToList();
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(5).ToList();
             Vector2 position = new Vector2(150, 150);
             Vector2 shadowPosition = new Vector2(152, 152);
             int number = 1;
