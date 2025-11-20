@@ -11,77 +11,48 @@ using static System.Windows.Forms.Design.AxImporter;
 
 namespace DuckInvaders
 {
-    public class AvatarSelector
+    public class AvatarSelector : Menu
     {
-        private KeyboardState previousKeyboard;
-        private KeyboardState currentKeyboard;
         private SpriteFont _font;
         public event Action<string> OnMenuOptionSelected;
 
 
         private List<string> options = new List<string>() { "Pike", "Cat", "Knight", "Return" };
-        private int selectedAvatar = 0;
         public AvatarSelector(SpriteFont font)
         {
             _font = font;
         }
-        private bool IsKeyPressed(Keys key) => currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
         public void ResetKeyboard()
         {
             previousKeyboard = Keyboard.GetState();
             currentKeyboard = previousKeyboard;
         }
-        public void MenuUpdate(Game1 game)
+        public override void Update(Game1 game)
         {
-            //Kollar vad nuvarande tilltånd är för keyboard
-            currentKeyboard = Keyboard.GetState();
-
-            //Minskar selectedOption om vi trycker på uppåtpil
-            if (IsKeyPressed(Keys.Up))
-            {
-                selectedAvatar--;
-            }
-            //Ökar selectedOption om vi trycker på nedåtpil
-            if (IsKeyPressed(Keys.Down))
-            {
-                selectedAvatar++;
-            }
-            //Säkerställer att vi inte är utanför "längden" på listan av options
-            if (selectedAvatar < 0)
-            {
-                selectedAvatar = options.Count - 1;
-            }
-            else if (selectedAvatar >= options.Count)
-            {
-                selectedAvatar = 0;
-            }
-            //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
-            if (IsKeyPressed(Keys.Enter))
-            {
-                switch (selectedAvatar)
-                {
-                    case 0:
-                        Game1.SelectedAvatarIndex = 0;
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                    case 1:
-                        Game1.SelectedAvatarIndex = 1;
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                    case 2:
-                        Game1.SelectedAvatarIndex = 2;
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                    case 3:
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                }
-
-            }
-            //sätt previous till den här omgångens keyboard
-            previousKeyboard = currentKeyboard;
+            base.Update(game);
         }
-        public void Draw(SpriteBatch _spriteBatch)
+        protected override void InvokeOption(int position)
+        {
+            switch (position)
+            {
+                case 0:
+                    Game1.SelectedAvatarIndex = 0;
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+                case 1:
+                    Game1.SelectedAvatarIndex = 1;
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+                case 2:
+                    Game1.SelectedAvatarIndex = 2;
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+                case 3:
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+            }
+        }
+        public override void Draw(SpriteBatch _spriteBatch)
         {
             //TODO: Kanske snygga till det här lite mer om vi får tid
             float scale = 0.5f;
@@ -103,7 +74,7 @@ namespace DuckInvaders
 
             for (int i = 0; i < options.Count; i++)
             {
-                Color color = (selectedAvatar == i) ? Color.Red : Color.Orange;
+                Color color = (selectedOption == i) ? Color.Red : Color.Orange;
                 _spriteBatch.DrawString(_font, options[i], shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 _spriteBatch.DrawString(_font, options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 position.Y += 50;

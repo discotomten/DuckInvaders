@@ -110,13 +110,13 @@ namespace DuckInvaders
             switch (gameState)
             {
                 case GameState.Menu:
-                    _menu.MenuUpdate(this);
+                    _menu.Update(this);
                     break;
                 case GameState.Playing:
                     _gamePlay.UpdateGamePlay(gameTime);
                     break;
                 case GameState.AvatarSelector:
-                    _avatarSelector.MenuUpdate(this);
+                    _avatarSelector.Update(this);
                     break;
                 case GameState.BackgroundSelector:
                     _backgroundSelector.Update(this);

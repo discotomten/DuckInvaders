@@ -8,13 +8,13 @@ using Microsoft.Xna.Framework.Input;
 
 public class Menu
 {
-    private KeyboardState currentKeyboard;
-    private KeyboardState previousKeyboard;
+    protected KeyboardState previousKeyboard;
+    protected KeyboardState currentKeyboard;
 
     private SpriteFont _font;
 
     private List<string> options = new List<string>() { "Start game", "Change Avatar", "Change Game Background", "View List of Highscores", "Exit" };
-    private int selectedOption = 0;
+    protected int selectedOption = 0;
     public event Action<string> OnMenuOptionSelected;
 
     private HighScore highScore;
@@ -27,30 +27,27 @@ public class Menu
     {
         _font = font;
     }
+    public Menu() { }
 
-    private bool IsKeyPressed(Keys key)
+    protected virtual bool IsKeyPressed(Keys key)
     {
         return currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
     }
 
-    public void MenuUpdate(Game1 game)
+    public virtual void Update(Game1 game)
     {
-        //Kollar vad nuvarande tilltånd är för keyboard
         currentKeyboard = Keyboard.GetState();
 
-        //Minskar selectedOption om vi trycker på uppåtpil
         if (IsKeyPressed(Keys.Up))
         {
             selectedOption--;
         }
 
-        //Ökar selectedOption om vi trycker på nedåtpil
         if (IsKeyPressed(Keys.Down))
         {
             selectedOption++;
         }
 
-        //Säkerställer att vi inte är utanför "längden" på listan av options
         if (selectedOption < 0)
         {
             selectedOption = options.Count - 1;
@@ -60,16 +57,14 @@ public class Menu
             selectedOption = 0;
         }
 
-        //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
         if (IsKeyPressed(Keys.Enter))
         {
             InvokeOption(selectedOption);
         }
-        //sätt previous till den här omgångens keyboard
         previousKeyboard = currentKeyboard;
 
     }
-    private void InvokeOption(int position)
+    protected virtual void InvokeOption(int position)
     {
         switch (selectedOption)
         {
@@ -91,7 +86,7 @@ public class Menu
         }
     }
 
-    public void Draw(SpriteBatch _spriteBatch)
+    public virtual void Draw(SpriteBatch _spriteBatch)
     {
         //TODO: Kanske snygga till det här lite mer om vi får tid
         float scale = 0.5f;
