@@ -100,7 +100,10 @@ public class Menu
 
         Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
         rectTexture.SetData(new[] { Color.Gray });
-        int menuWidth = Options.Max().Length * 20;
+        float maxWidth = Options.Select(option => _font.MeasureString(option).X).Max();
+        float headerWidth = _font.MeasureString(MenuHeader).X;
+        float finalWidth = Math.Max(maxWidth, headerWidth) + 40;
+        int menuWidth = (int)finalWidth;
         int menuHeight = Options.Count * 50;
         Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
         _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
