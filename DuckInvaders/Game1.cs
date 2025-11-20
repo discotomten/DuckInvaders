@@ -18,6 +18,7 @@ namespace DuckInvaders
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D GameBackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
+        public static Texture2D MenuBackgroundTexture { get; private set; }
         public static Texture2D[] Backgrounds { get; private set; }
         public static Texture2D HealthSymbol { get; private set; }
         
@@ -77,6 +78,7 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("gameBackground2"),
                 Content.Load<Texture2D>("gameBackground3"),
             };
+            MenuBackgroundTexture = Content.Load<Texture2D>("duckMenuBackground");
             GameBackgroundSprite = Backgrounds[SelectedBackgroundIndex];
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
