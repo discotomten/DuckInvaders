@@ -18,6 +18,7 @@ namespace DuckInvaders
         public static Texture2D BackgroundSprite { get; private set; }
         public static Texture2D GameBackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
+        public static Texture2D MenuBackgroundTexture { get; private set; }
         public static Texture2D[] Backgrounds { get; private set; }
         public static Texture2D HealthSymbol { get; private set; }
         
@@ -77,6 +78,7 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("gameBackground2"),
                 Content.Load<Texture2D>("gameBackground3"),
             };
+            MenuBackgroundTexture = Content.Load<Texture2D>("duckMenuBackground");
             GameBackgroundSprite = Backgrounds[SelectedBackgroundIndex];
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
@@ -110,13 +112,13 @@ namespace DuckInvaders
             switch (gameState)
             {
                 case GameState.Menu:
-                    _menu.MenuUpdate(this);
+                    _menu.Update(this);
                     break;
                 case GameState.Playing:
-                    _gamePlay.UpdateGamePlay(gameTime);
+                    _gamePlay.Update(gameTime);
                     break;
                 case GameState.AvatarSelector:
-                    _avatarSelector.MenuUpdate(this);
+                    _avatarSelector.Update(this);
                     break;
                 case GameState.BackgroundSelector:
                     _backgroundSelector.Update(this);
@@ -145,10 +147,10 @@ namespace DuckInvaders
             switch (gameState)
             {
                 case GameState.Menu:
-                    _menu.MenuDraw(_spriteBatch);
+                    _menu.Draw(_spriteBatch);
                     break;
                 case GameState.Playing:
-                    _gamePlay.DrawGameStart(_spriteBatch);
+                    _gamePlay.DrawGamePlay(_spriteBatch);
                     break;
 
                 case GameState.AvatarSelector:
@@ -181,6 +183,7 @@ namespace DuckInvaders
             {
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
+                    _gamePlay.ResetGame();
                     _gamePlay.LoadContent(Content);
                     _player.SetAvatar(Avatars[SelectedAvatarIndex]);
                     _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);
