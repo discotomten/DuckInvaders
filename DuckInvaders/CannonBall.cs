@@ -15,9 +15,9 @@ namespace DuckInvaders
 
         private Texture2D texture;
 
-        public bool IsActive = true;
+        public bool IsActive { get; set; } = true;
 
-        public float Scale = 0f;
+        public float Scale { get; set; } = 0f;
 
         public Rectangle BoundingBox => new Rectangle((int)Position.X,
             (int)Position.Y,
