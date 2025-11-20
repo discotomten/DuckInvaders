@@ -22,6 +22,7 @@ namespace DuckInvaders
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
+        private CannonBall _cannonBall = new CannonBall();
         public bool WonGame { get; private set; } = false;
 
         protected float MegaDuckSpecialAttackTimer { get; private set; }
@@ -79,7 +80,7 @@ namespace DuckInvaders
                     {
                         megaDuck.SpecialAttackBall.UpdateBall(gameTime);
 
-                        if (megaDuck.SpecialAttackBall.IsActive && megaDuck.SpecialAttackBall.BoundingBox.Intersects(_player.Hitbox))
+                        if (CheckIfBallIntersects(megaDuck.SpecialAttackBall, _player.Hitbox))
                         {
                             _player.OnDamage(megaDuck.Damage);
                             megaDuck.SpecialAttackBall.IsActive = false;
@@ -91,7 +92,7 @@ namespace DuckInvaders
                 foreach (var ball in duck.duckCannonball)
                 { 
                     ball.UpdateBall(gameTime);
-                    if (ball.IsActive && ball.BoundingBox.Intersects(_player.Hitbox))
+                    if (CheckIfBallIntersects(ball, _player.Hitbox))
                     {
                         _player.OnDamage(duck.Damage);
                         ball.IsActive = false;
@@ -106,7 +107,7 @@ namespace DuckInvaders
                 balls.UpdateBall(gameTime);
                 foreach (var duck in Ducksen)
                 {
-                    if (balls.IsActive && balls.BoundingBox.Intersects(duck.Hitbox))
+                    if (CheckIfBallIntersects(balls, duck.Hitbox))
                     {
                         duck.OnDamage(1);
                         balls.IsActive = false;
@@ -220,6 +221,15 @@ namespace DuckInvaders
                 }
                 MegaDuckSpecialAttackTimer = MegaDuckSpecialAttackCooldown;
             }
+        }
+
+        public bool CheckIfBallIntersects <T>(CannonBall ball, T input)
+        {
+            if (ball.IsActive && input is Rectangle unitBox && ball.BoundingBox.Intersects(unitBox))
+            {
+                return true;
+            }
+            return false;
         }
     }
 }
