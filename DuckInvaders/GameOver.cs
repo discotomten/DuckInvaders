@@ -8,7 +8,7 @@ namespace DuckInvaders
     public class GameOver
     {
         private SpriteFont _font;
-        private string nameInput = "";
+        private string _nameInput = "";
         private Player _player;
         private KeyboardState previousKeyboardState;
         private float blinkTimer = 0f;
@@ -45,20 +45,20 @@ namespace DuckInvaders
                 {
                     if (key == Keys.Enter)
                     {
-                        HighScore.AddScore(nameInput, _player.Score);
+                        HighScore.AddScore(_nameInput, _player.Score);
                         FormatName();
-
+                        _nameInput = "";
                         OnMenuOptionSelected?.Invoke("ReturnToMenu");
                     }
-                    else if (key == Keys.Back && nameInput.Length > 0)
+                    else if (key == Keys.Back && _nameInput.Length > 0)
                     {
-                        nameInput = nameInput.Remove(nameInput.Length - 1, 1);
+                        _nameInput = _nameInput.Remove(_nameInput.Length - 1, 1);
                     }
                     else
                     {
                         char c = KeyToChar(key);
-                        if (c != '\0' && nameInput.Length < 20)
-                            nameInput += c;
+                        if (c != '\0' && _nameInput.Length < 20)
+                            _nameInput += c;
 
                         FormatName();
                     }
@@ -96,10 +96,10 @@ namespace DuckInvaders
 
         private void FormatName()
         {
-            if (string.IsNullOrWhiteSpace(nameInput))
+            if (string.IsNullOrWhiteSpace(_nameInput))
                 return;
 
-            string[] parts = nameInput.Split(' ');
+            string[] parts = _nameInput.Split(' ');
 
             for (int i = 0; i < parts.Length; i++)
             {
@@ -110,7 +110,7 @@ namespace DuckInvaders
                 else
                     parts[i] = parts[i].ToUpper();
             }
-            nameInput = string.Join(" ", parts);
+            _nameInput = string.Join(" ", parts);
         }
 
         private char KeyToChar(Keys key)
@@ -198,8 +198,8 @@ namespace DuckInvaders
             _pos.Y += 40;
             _shadowPos.Y += 40;
 
-            spriteBatch.DrawString(_font, nameInput, _shadowPos, Color.Black);
-            spriteBatch.DrawString(_font, nameInput, _pos, Color.Yellow);
+            spriteBatch.DrawString(_font, _nameInput, _shadowPos, Color.Black);
+            spriteBatch.DrawString(_font, _nameInput, _pos, Color.Yellow);
 
             // Lägger till "Exit" en rad under namn-input
             _pos.Y += 100;
