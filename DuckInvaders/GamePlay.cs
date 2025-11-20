@@ -88,8 +88,8 @@ namespace DuckInvaders
                     }
                 }
 
-                duck.DuckUpdate(gameTime, duck.duckCannonball);
-                foreach (var ball in duck.duckCannonball)
+                duck.Update(gameTime, duck.DuckCannonball);
+                foreach (var ball in duck.DuckCannonball)
                 { 
                     ball.UpdateBall(gameTime);
                     if (CheckIfBallIntersects(ball, _player.Hitbox))
@@ -98,7 +98,7 @@ namespace DuckInvaders
                         ball.IsActive = false;
                     }
                 }
-                duck.duckCannonball.RemoveAll(b => !b.IsActive);
+                duck.DuckCannonball.RemoveAll(b => !b.IsActive);
             }
             _ducksen.RemoveAll(d => !d.IsAlive);
             _player.Update(gameTime);
@@ -121,7 +121,6 @@ namespace DuckInvaders
             _player.CannonBalls.RemoveAll(p => !p.IsActive);
 
             InvokeMegaDuckSpecialAttack(gameTime);
-
         }
 
         public void DrawGamePlay(SpriteBatch _spriteBatch)
@@ -140,8 +139,8 @@ namespace DuckInvaders
             DrawPlayerLives(_spriteBatch);
             foreach (var duck in _ducksen)
             {
-                    duck.DuckDraw(_spriteBatch);
-                foreach (var ball in duck.duckCannonball)
+                    duck.DrawDuck(_spriteBatch);
+                foreach (var ball in duck.DuckCannonball)
                     ball.DrawDuckBall(_spriteBatch);
             }
 
