@@ -19,7 +19,7 @@ När programmet startas kommer spelaren till en meny där det finns fyra valmöj
 * View List of Highscores
 * Exit
 
-//Alternativt lägga in bild på menyn här?
+
 
 Val i menyn görs genom att använda uppåtpil/nedåtpil på tangentbordet och bekräfta val genom att trycka 'Enter'.
 
@@ -36,11 +36,45 @@ I **View List of Highscores** kan spelaren se de tidigare bästa spelomgångsres
 
 ---
 
-## Så här spelar du
-//Beskrivning av start av program + kontroll av avatar
+## Så här installerar och spelar du spelet
+### 1. Installera .NET SDK
+Om du inte redan har det, ladda ner .NET SDK:  
+https://dotnet.microsoft.com/download
+
+### 2. Klona projektet  
+Öppna valfri terminal (Kommandotolken/Powershell/Terminal och kör:
+
+``` bash
+git clone https://github.com/EduEdugrade/net25-kurs-1-grupparbete-h2o.git
+```
+### 3. Gå till projektmappen
+Navigera till mappen som innehåller projektet t.ex:
+``` bash
+cd net25-kurs-1-grupparbete-h2o/DuckInvaders
+```
+### 4. Kör programmet med:
+``` bash
+dotnet run
+```
+### Spelkontroller:
+- Välj **Start Game** i menyn för att börja spela.
+- **Högerpiltangent** för att röra sig till höger och **Vänsterpiltangent** för att röra sig till vänster.
+- **Space** för att skjuta på fienderna.
+- **Esc** för att avbryta spelet och gå tillbaka till menyn.
 
 ---
 
 ## Teknisk info
-//Ska vi skriva om att det är gjort mha MonoGame Framework?
+Spelet är utvecklat i MonoGame, ett open-source-ramverk för både 2D och 3D-spelutveckling baserat på XNA-arkitekturen.  
+### Huvudpunkter om MonoGame:  
+- Cross-platform: Ska i teorin fungerar på Windows, macOS, Linux, Android, IOS och konsoler, datorer som använder **ARM-arkitekturen kan stöta på problem ibland**.
+- Använder en klassisk game loop med **Update()** och **Draw()**.
+- Asset-hantering via en **Content-Pipeline(bilder, ljud, fonts, etc)**.
+### Tekniska delar i det här projektet:
+- Sprites renderas med **SpriteBatch**.
+- Input läses via **Keyboard.GetState()**.
+- Använder en enum-baserad **GameState-lösning** för (Playing/Menu/GameOver etc).
+- Ljud spelas med en **MediaPlayer** eller **SoundEffect**.
+- Logik, fysik och grafik uppdateras med den interna **MonoGame-loopen**.  
 
+---
