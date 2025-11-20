@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using SharpDX.Direct2D1.Effects;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,7 @@ namespace DuckInvaders
 
     {
         private SpriteFont _font;
+        private string MenuHeader { get; } = "High Scores";
         private KeyboardState currentKeyboard;
         private KeyboardState previousKeyboard;
         private static readonly string filePath = "highscores.json";
@@ -32,6 +34,7 @@ namespace DuckInvaders
         public static void AddScore(string name, int score)
         {
             HighScores.Add(new Score(name, score));
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
             Serialize();
         }
         public static void Serialize()
@@ -48,6 +51,7 @@ namespace DuckInvaders
             }
             string json = File.ReadAllText(filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
+            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
         }
         
         public void Update(Game1 game)
@@ -65,28 +69,38 @@ namespace DuckInvaders
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
-            //TODO: Kanske snygga till det här lite mer om vi får tid
             float scale = 0.5f;
-            HighScores = HighScores.OrderByDescending(s => s.PlayerScore).Take(5).ToList();
+
             Vector2 position = new Vector2(150, 150);
             Vector2 shadowPosition = new Vector2(152, 152);
-            int number = 1;
+            Vector2 headerPosition = new Vector2(250, 100);
+            Vector2 headerShadow = new Vector2(252, 102);
+            float textSize = 0.5f;
+            float headerSize = 1f;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
-            rectTexture.SetData(new[] { Color.Gray });
-            int menuWidth = 580;
-            int menuHeight = HighScores.Count * 100;
-            Rectangle menuRect = new Rectangle(140, 50, menuWidth, menuHeight);
-            _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
-            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(252, 52), Color.Black);
-            _spriteBatch.DrawString(_font, "Press Escape to return", new Vector2(250, 50), Color.RoyalBlue);
-            foreach (var score in HighScores)
+            int number = 1;
+            float backgroundScale = 1.4f;
+            float maxWidth = HighScores.Select(option => _font.MeasureString(option.ToString()).X).Max();
+            float headerWidth = _font.MeasureString(MenuHeader).X;
+            float finalWidth = Math.Max(maxWidth, headerWidth) + 40;
+            int unscaledMenuWidth = (int)finalWidth;
+            int unscaledMenuHeight = HighScores.Count * 50;
+            int menuWidth = (int)(unscaledMenuWidth * backgroundScale);
+            int menuHeight = (int)(unscaledMenuHeight * backgroundScale);
+            int menuX = 140 - (menuWidth - unscaledMenuWidth) / 2;
+            int menuY = 140 - (menuHeight - unscaledMenuHeight) / 2;
+            Rectangle menuRect = new Rectangle(menuX, menuY, menuWidth, 400);
+            _spriteBatch.Draw(Game1.MenuBackgroundTexture, menuRect, Color.Gray * 0.4f);
+            _spriteBatch.Draw(Game1.MenuBackgroundTexture, menuRect, Color.Gray * 0.4f);
+            _spriteBatch.DrawString(_font, MenuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, headerSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, MenuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, headerSize, SpriteEffects.None, 0f);
+            foreach (var score in HighScores.Take(10).ToList())
             {
                 string scoreText = $"{number} - {score.PlayerName}: {score.PlayerScore}";
-                _spriteBatch.DrawString(_font, scoreText, shadowPosition, Color.Black);
-                _spriteBatch.DrawString(_font, scoreText, position, Color.Orange);
-                position.Y += 40;
-                shadowPosition.Y += 40;
+                _spriteBatch.DrawString(_font, scoreText, shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+                _spriteBatch.DrawString(_font, scoreText, position, Color.Orange, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+                position.Y += 25;
+                shadowPosition.Y += 25;
                 number++;
             }
         }

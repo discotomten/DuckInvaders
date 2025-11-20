@@ -88,7 +88,7 @@ namespace DuckInvaders
             _menu = new Menu(GameFont);
             _highScore = new HighScore(GameFont);
             _avatarSelector = new AvatarSelector(GameFont);
-            _gameOver = new GameOver(GameFont, _player);
+            _gameOver = new GameOver(GameFont, _player, _gamePlay);
             _backgroundSelector = new BackgroundSelector(GameFont);
             _menu.OnMenuOptionSelected += HandleMenuOptionSelected;
             _avatarSelector.OnMenuOptionSelected += HandleMenuOptionSelected;
@@ -183,6 +183,7 @@ namespace DuckInvaders
             {
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
+                    _gamePlay.ResetGame();
                     _gamePlay.LoadContent(Content);
                     _player.SetAvatar(Avatars[SelectedAvatarIndex]);
                     _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);

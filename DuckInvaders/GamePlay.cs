@@ -38,6 +38,16 @@ namespace DuckInvaders
             this._player = player;
         }
 
+        public void ResetGame()
+        {
+            _ducksen.Clear();
+            _player.Health = 5;
+            _player.Lives = 3;
+            _player.Score = 0;
+            _countdownTimer = 30;
+            WonGame = false;
+        }
+
         public void LoadContent(ContentManager content)
         {
             _miniTexture = content.Load<Texture2D>("normalDuck");
@@ -58,7 +68,7 @@ namespace DuckInvaders
         public void Update(GameTime gameTime)
         {
             
-            if(gameTime.TotalGameTime.TotalSeconds > 30 || _ducksen.Count == 0)
+            if(_countdownTimer <= 0 || _ducksen.Count == 0)
             {
                 _game1.gameState = GameState.GameOver;
                 WonGame = true;
