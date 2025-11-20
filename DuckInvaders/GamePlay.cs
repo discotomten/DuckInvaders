@@ -54,7 +54,7 @@ namespace DuckInvaders
             BackgroundTexture = background;
         }
 
-        public void UpdateGamePlay(GameTime gameTime)
+        public void Update(GameTime gameTime)
         {
             
             if(gameTime.TotalGameTime.TotalSeconds > 30 || Ducksen.Count == 0)
@@ -123,7 +123,7 @@ namespace DuckInvaders
 
         }
 
-        public void DrawGameStart(SpriteBatch _spriteBatch)
+        public void DrawGamePlay(SpriteBatch _spriteBatch)
         {
             float scale = 0.5f;
             //Här ritas bakgrunden
