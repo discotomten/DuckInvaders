@@ -81,9 +81,5 @@ namespace DuckInvaders
                 shadowPosition.Y += 50;
             }
         }
-        public static void ChangeColour()
-        {
-            //TODO: Logik för att ändra färg på avatar
-        }
     }
 }

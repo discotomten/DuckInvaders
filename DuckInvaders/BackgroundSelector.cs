@@ -18,7 +18,6 @@ namespace DuckInvaders
 
 
         private List<string> options = new List<string>() { "Pond", "Space", "Desert", "Return" };
-        private int selectedBackground = 0;
         public BackgroundSelector(SpriteFont font)
         {
             _font = font;
@@ -78,7 +77,7 @@ namespace DuckInvaders
 
             for (int i = 0; i < options.Count; i++)
             {
-                Color color = (selectedBackground == i) ? Color.Red : Color.Orange;
+                Color color = (selectedOption == i) ? Color.Red : Color.Orange;
                 _spriteBatch.DrawString(_font, options[i], shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 _spriteBatch.DrawString(_font, options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
                 position.Y += 50;
