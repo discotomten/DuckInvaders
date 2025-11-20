@@ -22,6 +22,7 @@ namespace DuckInvaders
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
+        public bool WonGame { get; private set; } = false;
 
         protected float MegaDuckSpecialAttackTimer { get; private set; }
         protected float MegaDuckSpecialAttackCooldown { get; private set; }
@@ -55,10 +56,12 @@ namespace DuckInvaders
 
         public void UpdateGamePlay(GameTime gameTime)
         {
-
-            if(gameTime.TotalGameTime.TotalSeconds > 30)
+            
+            if(gameTime.TotalGameTime.TotalSeconds > 30 || Ducksen.Count == 0)
             {
                 game1.gameState = GameState.GameOver;
+                WonGame = true;
+
             }
 
             countdownTimer -= gameTime.ElapsedGameTime.TotalSeconds;
