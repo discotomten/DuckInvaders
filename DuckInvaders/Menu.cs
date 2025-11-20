@@ -10,10 +10,10 @@ public class Menu
 {
     protected KeyboardState previousKeyboard;
     protected KeyboardState currentKeyboard;
-
+    protected string menuHeader = "Main Menu";
     private SpriteFont _font;
 
-    private List<string> options = new List<string>() { "Start game", "Change Avatar", "Change Game Background", "View List of Highscores", "Exit" };
+    protected virtual List<string> Options { get; } = new List<string>() { "Start game", "Change Avatar", "Change Game Background", "View List of Highscores", "Exit" };
     protected int selectedOption = 0;
     public event Action<string> OnMenuOptionSelected;
 
@@ -50,9 +50,9 @@ public class Menu
 
         if (selectedOption < 0)
         {
-            selectedOption = options.Count - 1;
+            selectedOption = Options.Count - 1;
         }
-        else if (selectedOption >= options.Count)
+        else if (selectedOption >= Options.Count)
         {
             selectedOption = 0;
         }
@@ -93,21 +93,26 @@ public class Menu
 
         Vector2 position = new Vector2(150, 150);
         Vector2 shadowPosition = new Vector2(152, 152);
+        Vector2 headerPosition = new Vector2(250, 100);
+        Vector2 headerShadow = new Vector2(252, 102);
         float textSize = 1f;
         _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
         Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
         rectTexture.SetData(new[] { Color.Gray });
-        int menuWidth = options.Max().Length * 20;
-        int menuHeight = options.Count * 50;
+        int menuWidth = Options.Max().Length * 20;
+        int menuHeight = Options.Count * 50;
         Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
         _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
+        _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
+        _spriteBatch.DrawString(_font, menuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+        _spriteBatch.DrawString(_font, menuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
 
-        for (int i = 0; i < options.Count; i++)
+        for (int i = 0; i < Options.Count; i++)
         {
             Color color = (selectedOption == i) ? Color.Red : Color.Orange;
-            _spriteBatch.DrawString(_font, options[i], shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-            _spriteBatch.DrawString(_font, options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, Options[i], shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_font, Options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
             position.Y += 50;
             shadowPosition.Y += 50;
         }

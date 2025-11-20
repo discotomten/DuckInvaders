@@ -15,7 +15,7 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         public event Action<string> OnMenuOptionSelected;
-
+        private string menuHeader = "Select Avatar";
 
         private List<string> options = new List<string>() { "Pike", "Cat", "Knight", "Return" };
         public AvatarSelector(SpriteFont font)
@@ -54,32 +54,7 @@ namespace DuckInvaders
         }
         public override void Draw(SpriteBatch _spriteBatch)
         {
-            //TODO: Kanske snygga till det här lite mer om vi får tid
-            float scale = 0.5f;
-
-            Vector2 position = new Vector2(150, 150);
-            Vector2 headerPosition = new Vector2(250, 100);
-            Vector2 shadowPosition = new Vector2(152, 152);
-            Vector2 headerShadow = new Vector2(252, 102);
-            float textSize = 1f;
-            _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
-            rectTexture.SetData(new[] { Color.Gray });
-            int menuWidth = options.Max().Length * 70;
-            int menuHeight = options.Count * 50;
-            Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
-            _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
-            _spriteBatch.DrawString(_font, "Select Avatar",headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-            _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-
-            for (int i = 0; i < options.Count; i++)
-            {
-                Color color = (selectedOption == i) ? Color.Red : Color.Orange;
-                _spriteBatch.DrawString(_font, options[i], shadowPosition, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-                _spriteBatch.DrawString(_font, options[i], position, color, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-                position.Y += 50;
-                shadowPosition.Y += 50;
-            }
+            base.Draw(_spriteBatch);
         }
     }
 }
