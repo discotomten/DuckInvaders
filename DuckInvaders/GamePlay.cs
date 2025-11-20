@@ -130,7 +130,7 @@ namespace DuckInvaders
             DrawBackground(_spriteBatch);
             DrawCountdownTimer(_spriteBatch);
             _player.PlayerDraw(_spriteBatch);
-            _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
+            DrawScore(_spriteBatch);
 
             foreach (var balls in _player.CannonBalls)
             {
@@ -152,6 +152,11 @@ namespace DuckInvaders
                     megaDuck.SpecialAttackBall?.DrawSpecialAttack(_spriteBatch);
                 }
             }
+        }
+
+        private void DrawScore(SpriteBatch _spriteBatch)
+        {
+            _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550, 10), Color.Gold);
         }
 
         private void DrawBackground(SpriteBatch _spriteBatch)
