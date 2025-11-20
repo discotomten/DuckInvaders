@@ -11,10 +11,8 @@ using static System.Windows.Forms.Design.AxImporter;
 
 namespace DuckInvaders
 {
-    public class BackgroundSelector
+    public class BackgroundSelector : Menu
     {
-        private KeyboardState previousKeyboard;
-        private KeyboardState currentKeyboard;
         private SpriteFont _font;
         public event Action<string> OnMenuOptionSelected;
 
@@ -25,49 +23,30 @@ namespace DuckInvaders
         {
             _font = font;
         }
-        private bool IsKeyPressed(Keys key) => currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
         public void Update(Game1 game)
         {
-            currentKeyboard = Keyboard.GetState();
-            if (IsKeyPressed(Keys.Up))
+            base.Update(game);
+        }
+        protected override void InvokeOption(int position)
+        {
+            switch (position)
             {
-                selectedBackground--;
+                case 0:
+                    Game1.SelectedBackgroundIndex = 0;
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+                case 1:
+                    Game1.SelectedBackgroundIndex = 1;
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+                case 2:
+                    Game1.SelectedBackgroundIndex = 2;
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
+                case 3:
+                    OnMenuOptionSelected?.Invoke("ReturnToMenu");
+                    break;
             }
-            if (IsKeyPressed(Keys.Down))
-            {
-                selectedBackground++;
-            }
-            if (selectedBackground < 0)
-            {
-                selectedBackground = options.Count - 1;
-            }
-            else if (selectedBackground >= options.Count)
-            {
-                selectedBackground = 0;
-            }
-            if (IsKeyPressed(Keys.Enter))
-            {
-                switch (selectedBackground)
-                {
-                    case 0:
-                        Game1.SelectedBackgroundIndex = 0;
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                    case 1:
-                        Game1.SelectedBackgroundIndex = 1;
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                    case 2:
-                        Game1.SelectedBackgroundIndex = 2;
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                    case 3:
-                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
-                        break;
-                }
-
-            }
-            previousKeyboard = currentKeyboard;
         }
         public void ResetKeyboard()
         {
