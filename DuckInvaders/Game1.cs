@@ -183,6 +183,7 @@ namespace DuckInvaders
             {
                 //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
+                    _gamePlay.ResetGame();
                     _gamePlay.LoadContent(Content);
                     _player.SetAvatar(Avatars[SelectedAvatarIndex]);
                     _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);
