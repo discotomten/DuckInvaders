@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -12,6 +13,8 @@ namespace DuckInvaders
         private KeyboardState previousKeyboardState;
         private float blinkTimer = 0f;
         private bool showGameOver = false;
+        public event Action<string> OnMenuOptionSelected;
+
 
         public GameOver(SpriteFont font, Player player)
         {
@@ -34,7 +37,7 @@ namespace DuckInvaders
                     {
                         HighScore.AddScore(nameInput, _player.Score);
                         FormatName();
-                        // TODO: skicka vidare namnet och gå till nästa meny
+                        OnMenuOptionSelected?.Invoke("ReturnToMenu");
                     }
                     else if (key == Keys.Back && nameInput.Length > 0)
                     {
