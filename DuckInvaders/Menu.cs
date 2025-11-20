@@ -10,9 +10,9 @@ public class Menu
 {
     protected KeyboardState previousKeyboard;
     protected KeyboardState currentKeyboard;
-    protected string menuHeader = "Main Menu";
     private SpriteFont _font;
 
+    protected virtual string MenuHeader { get; } = "Main Menu";
     protected virtual List<string> Options { get; } = new List<string>() { "Start game", "Change Avatar", "Change Game Background", "View List of Highscores", "Exit" };
     protected int selectedOption = 0;
     public event Action<string> OnMenuOptionSelected;
@@ -105,8 +105,8 @@ public class Menu
         Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
         _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
         _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
-        _spriteBatch.DrawString(_font, menuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
-        _spriteBatch.DrawString(_font, menuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+        _spriteBatch.DrawString(_font, MenuHeader, headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
+        _spriteBatch.DrawString(_font, MenuHeader, headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
 
         for (int i = 0; i < Options.Count; i++)
         {

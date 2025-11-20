@@ -15,12 +15,11 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         public event Action<string> OnMenuOptionSelected;
-        private string menuHeader = "Select Avatar";
+        protected override string MenuHeader { get; } = "Select Avatar";
 
-        private List<string> options = new List<string>() { "Pike", "Cat", "Knight", "Return" };
-        public AvatarSelector(SpriteFont font)
+        protected override List<string> Options { get; } = new List<string>() { "Pike", "Cat", "Knight", "Return" };
+        public AvatarSelector(SpriteFont font) : base(font)
         {
-            _font = font;
         }
         public void ResetKeyboard()
         {
