@@ -115,7 +115,7 @@ namespace DuckInvaders
                     _menu.Update(this);
                     break;
                 case GameState.Playing:
-                    _gamePlay.UpdateGamePlay(gameTime);
+                    _gamePlay.Update(gameTime);
                     break;
                 case GameState.AvatarSelector:
                     _avatarSelector.Update(this);
@@ -150,7 +150,7 @@ namespace DuckInvaders
                     _menu.Draw(_spriteBatch);
                     break;
                 case GameState.Playing:
-                    _gamePlay.DrawGameStart(_spriteBatch);
+                    _gamePlay.DrawGamePlay(_spriteBatch);
                     break;
 
                 case GameState.AvatarSelector:
