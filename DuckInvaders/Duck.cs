@@ -23,7 +23,7 @@ public abstract class Duck
     public static int ScreenHeight { get; set; }
     public Texture2D Texture { get; set; }
     
-    public Vector2 Position = new Vector2(20, 30);
+    public Vector2 Position { get; set; } = new Vector2(20, 30);
     protected float ShootTimer {  get; set; }
 
     public Vector2 MidBoxPoint
