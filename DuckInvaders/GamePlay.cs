@@ -15,35 +15,35 @@ namespace DuckInvaders
     public class GamePlay
     {
         private SpriteFont _font;
-        public Player _player;
-        public static List<Duck> Ducksen = new List<Duck>();
-        private Game1 game1;
-        private Texture2D miniTexture;
-        private Texture2D normalTexture;
-        private Texture2D megaTexture;
-        private Texture2D cannonBallTexture;
+        private Player _player;
+        private List<Duck> _ducksen = new List<Duck>();
+        private Game1 _game1;
+        private Texture2D _miniTexture;
+        private Texture2D _normalTexture;
+        private Texture2D _megaTexture;
+        private Texture2D _cannonBallTexture;
         private float _scale = 0.5f;
         public bool WonGame { get; private set; } = false;
 
-        protected float MegaDuckSpecialAttackTimer { get; private set; }
-        protected float MegaDuckSpecialAttackCooldown { get; private set; }
+        private float MegaDuckSpecialAttackTimer { get; set; }
+        private float MegaDuckSpecialAttackCooldown { get; set; }
 
-        private double countdownTimer = 30;
+        private double _countdownTimer = 30;
       
-        public Texture2D BackgroundTexture { get; private set; }
+        private Texture2D _backgroundTexture { get; set; }
 
         public GamePlay(Game1 game1, Player player)
         {
-            this.game1 = game1;
+            this._game1 = game1;
             this._player = player;
         }
 
         public void LoadContent(ContentManager content)
         {
-            miniTexture = content.Load<Texture2D>("normalDuck");
-            normalTexture = content.Load<Texture2D>("anka2");
-            megaTexture = content.Load<Texture2D>("anka1");
-            cannonBallTexture = content.Load<Texture2D>("Kanonkula");
+            _miniTexture = content.Load<Texture2D>("normalDuck");
+            _normalTexture = content.Load<Texture2D>("anka2");
+            _megaTexture = content.Load<Texture2D>("anka1");
+            _cannonBallTexture = content.Load<Texture2D>("Kanonkula");
 
             DuckSetup();
 
@@ -52,27 +52,27 @@ namespace DuckInvaders
         }
         public void SetBackground(Texture2D background)
         {
-            BackgroundTexture = background;
+            _backgroundTexture = background;
         }
 
         public void Update(GameTime gameTime)
         {
             
-            if(gameTime.TotalGameTime.TotalSeconds > 30 || Ducksen.Count == 0)
+            if(gameTime.TotalGameTime.TotalSeconds > 30 || _ducksen.Count == 0)
             {
-                game1.gameState = GameState.GameOver;
+                _game1.gameState = GameState.GameOver;
                 WonGame = true;
 
             }
 
-            countdownTimer -= gameTime.ElapsedGameTime.TotalSeconds;
+            _countdownTimer -= gameTime.ElapsedGameTime.TotalSeconds;
 
-            if(countdownTimer < 0)
+            if(_countdownTimer < 0)
             {
-                countdownTimer = 0;
+                _countdownTimer = 0;
             }
 
-            foreach (var duck in Ducksen)
+            foreach (var duck in _ducksen)
             {
                 if (duck is MegaDuck megaDuck)
                 {
@@ -100,12 +100,12 @@ namespace DuckInvaders
                 }
                 duck.duckCannonball.RemoveAll(b => !b.IsActive);
             }
-            Ducksen.RemoveAll(d => !d.IsAlive);
+            _ducksen.RemoveAll(d => !d.IsAlive);
             _player.Update(gameTime);
             foreach (var balls in _player.CannonBalls)
             {
                 balls.UpdateBall(gameTime);
-                foreach (var duck in Ducksen)
+                foreach (var duck in _ducksen)
                 {
                     if (CheckIfBallIntersects(balls, duck.Hitbox))
                     {
@@ -138,14 +138,14 @@ namespace DuckInvaders
             }
             DrawPlayerHealth(_spriteBatch);
             DrawPlayerLives(_spriteBatch);
-            foreach (var duck in Ducksen)
+            foreach (var duck in _ducksen)
             {
                     duck.DuckDraw(_spriteBatch);
                 foreach (var ball in duck.duckCannonball)
                     ball.DrawDuckBall(_spriteBatch);
             }
 
-            foreach (var duck in Ducksen)
+            foreach (var duck in _ducksen)
             {
                 if (duck is MegaDuck megaDuck)
                 {
@@ -161,12 +161,12 @@ namespace DuckInvaders
 
         private void DrawBackground(SpriteBatch _spriteBatch)
         {
-            _spriteBatch.Draw(BackgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+            _spriteBatch.Draw(_backgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
         }
 
         private void DrawCountdownTimer(SpriteBatch _spriteBatch)
         {
-            _spriteBatch.DrawString(_font, $"Tid kvar: {countdownTimer:F0}", new Vector2(550, 70), Color.Gold);
+            _spriteBatch.DrawString(_font, $"Tid kvar: {_countdownTimer:F0}", new Vector2(550, 70), Color.Gold);
 
         }
 
@@ -198,7 +198,7 @@ namespace DuckInvaders
         private void DuckSetup()
         {
             var MegaPos = new Vector2(350, 20);
-            Ducksen.Add(new MegaDuck(megaTexture, MegaPos, cannonBallTexture));
+            _ducksen.Add(new MegaDuck(_megaTexture, MegaPos, _cannonBallTexture));
 
             for (int i = 0; i < 8; i++)
             {
@@ -207,11 +207,11 @@ namespace DuckInvaders
 
                 if (i % 2 == 0)
                 {
-                    Ducksen.Add(new MiniDuck(miniTexture, pos, cannonBallTexture));
+                    _ducksen.Add(new MiniDuck(_miniTexture, pos, _cannonBallTexture));
                 }
                 else
                 {
-                    Ducksen.Add(new NormalDuck(normalTexture, pos, cannonBallTexture));
+                    _ducksen.Add(new NormalDuck(_normalTexture, pos, _cannonBallTexture));
                 }
             }
         }
@@ -222,7 +222,7 @@ namespace DuckInvaders
             MegaDuckSpecialAttackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (MegaDuckSpecialAttackTimer <= 0f)
             {
-                foreach (var duck in Ducksen)
+                foreach (var duck in _ducksen)
                 {
                     if (duck is MegaDuck megaDuck)
                     {
