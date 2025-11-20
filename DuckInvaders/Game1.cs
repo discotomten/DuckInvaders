@@ -145,7 +145,7 @@ namespace DuckInvaders
             switch (gameState)
             {
                 case GameState.Menu:
-                    _menu.MenuDraw(_spriteBatch);
+                    _menu.Draw(_spriteBatch);
                     break;
                 case GameState.Playing:
                     _gamePlay.DrawGameStart(_spriteBatch);

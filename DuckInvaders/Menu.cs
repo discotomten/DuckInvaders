@@ -63,31 +63,35 @@ public class Menu
         //Väljer ett menyval med "Enter" -> går till case och logik beroende på vilket option
         if (IsKeyPressed(Keys.Enter))
         {
-            switch (selectedOption)
-            {
-                case 0:
-                    OnMenuOptionSelected?.Invoke("Play");
-                    break;
-                case 1:
-                    OnMenuOptionSelected?.Invoke("ChangeAvatar");
-                    break;
-                case 2:
-                    OnMenuOptionSelected?.Invoke("ChangeBackground");
-                    break;
-                case 3:
-                    OnMenuOptionSelected?.Invoke("Highscores");
-                    break;
-                case 4:
-                    OnMenuOptionSelected?.Invoke("Exit");
-                    break;
-            }
+            InvokeOption(selectedOption);
         }
         //sätt previous till den här omgångens keyboard
         previousKeyboard = currentKeyboard;
 
     }
+    private void InvokeOption(int position)
+    {
+        switch (selectedOption)
+        {
+            case 0:
+                OnMenuOptionSelected?.Invoke("Play");
+                break;
+            case 1:
+                OnMenuOptionSelected?.Invoke("ChangeAvatar");
+                break;
+            case 2:
+                OnMenuOptionSelected?.Invoke("ChangeBackground");
+                break;
+            case 3:
+                OnMenuOptionSelected?.Invoke("Highscores");
+                break;
+            case 4:
+                OnMenuOptionSelected?.Invoke("Exit");
+                break;
+        }
+    }
 
-    public void MenuDraw(SpriteBatch _spriteBatch)
+    public void Draw(SpriteBatch _spriteBatch)
     {
         //TODO: Kanske snygga till det här lite mer om vi får tid
         float scale = 0.5f;

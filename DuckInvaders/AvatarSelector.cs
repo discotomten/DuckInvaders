@@ -92,15 +92,12 @@ namespace DuckInvaders
             Vector2 headerShadow = new Vector2(252, 102);
             float textSize = 1f;
             _spriteBatch.Draw(Game1.BackgroundSprite, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-
-
             Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, 1, 1);
             rectTexture.SetData(new[] { Color.Gray });
             int menuWidth = options.Max().Length * 70;
             int menuHeight = options.Count * 50;
             Rectangle menuRect = new Rectangle(140, 140, menuWidth, menuHeight);
             _spriteBatch.Draw(rectTexture, menuRect, Color.Gray * 0.5f);
-
             _spriteBatch.DrawString(_font, "Select Avatar",headerShadow, Color.Black, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
             _spriteBatch.DrawString(_font, "Select Avatar",headerPosition, Color.RoyalBlue, 0f, Vector2.Zero, textSize, SpriteEffects.None, 0f);
 
