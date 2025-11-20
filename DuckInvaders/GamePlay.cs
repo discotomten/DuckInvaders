@@ -22,7 +22,7 @@ namespace DuckInvaders
         private Texture2D normalTexture;
         private Texture2D megaTexture;
         private Texture2D cannonBallTexture;
-        private CannonBall _cannonBall = new CannonBall();
+        private float _scale = 0.5f;
         public bool WonGame { get; private set; } = false;
 
         protected float MegaDuckSpecialAttackTimer { get; private set; }
@@ -126,9 +126,8 @@ namespace DuckInvaders
 
         public void DrawGamePlay(SpriteBatch _spriteBatch)
         {
-            float scale = 0.5f;
-            //Här ritas bakgrunden
-            _spriteBatch.Draw(BackgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            
+            DrawBackground(_spriteBatch);
             DrawCountdownTimer(_spriteBatch);
             _player.PlayerDraw(_spriteBatch);
             _spriteBatch.DrawString(Game1.GameFont, $"Score: {_player.Score}", new Vector2(550,10),Color.Gold);
@@ -155,11 +154,17 @@ namespace DuckInvaders
             }
         }
 
+        private void DrawBackground(SpriteBatch _spriteBatch)
+        {
+            _spriteBatch.Draw(BackgroundTexture, new Vector2(-100, 0), null, Color.White, 0f, Vector2.Zero, _scale, SpriteEffects.None, 0f);
+        }
+
         private void DrawCountdownTimer(SpriteBatch _spriteBatch)
         {
             _spriteBatch.DrawString(_font, $"Tid kvar: {countdownTimer:F0}", new Vector2(550, 70), Color.Gold);
 
         }
+
 
         private void DrawPlayerHealth(SpriteBatch _spriteBatch)
         {
