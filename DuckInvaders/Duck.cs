@@ -112,20 +112,11 @@ public abstract class Duck
         _spriteBatch.Draw(Texture, Position, Color.White);
     }
 
-    //public void OnDeath(Duck duck)
-    //{
-        
-    //}
-
-
 
     public void OnDamage(int damage)
     {
         Health -= damage;
-        //if (!IsAlive)
-        //{
-        //    OnDeath();
-        //}
+        
     }
 
     public void Move()

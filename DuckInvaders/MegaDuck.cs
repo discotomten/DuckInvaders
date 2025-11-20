@@ -21,10 +21,8 @@ public class MegaDuck : Duck
             shootTimer: 4f,
             shootCoolDown: 4f // Väntar 4sek
             )
+    { }
     
-        
-    {
-    }
     public MegaDuck() { }
     public override void Shoot(List<CannonBall> cannonBalls)
     {
@@ -43,11 +41,5 @@ public class MegaDuck : Duck
         }
 
     }
-
-    public override void OnDeath()
-    {
-        //TODO
-    }
-
     
 }

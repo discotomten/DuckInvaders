@@ -26,12 +26,5 @@ public class NormalDuck : Duck
         cannonBalls.Add(new CannonBall(CannonBallTexture, Position, new Vector2(0, 1), 5f)
         );
     }
-
-
-    public override void OnDeath()
-    {
-        //TODO
-    }
-
    
 }

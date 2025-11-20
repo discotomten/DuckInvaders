@@ -39,7 +39,7 @@ public class MiniDuck : Duck
         );
     }
 
-    public override void DuckUpdate(GameTime gameTime, List<CannonBall> cannonBall)
+    public override void Update(GameTime gameTime, List<CannonBall> cannonBall)
     {
 
         stealthTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -50,13 +50,7 @@ public class MiniDuck : Duck
             stealthTimer = 0f;
         }
 
-        base.DuckUpdate(gameTime, cannonBall);
+        base.Update(gameTime, cannonBall);
     }
-
-    public override void OnDeath()
-    {
-        //TODO
-    }
-
     
 }
