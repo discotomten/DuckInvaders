@@ -15,7 +15,7 @@ namespace DuckInvaders
         private bool showGameOver = false;
         public event Action<string> OnMenuOptionSelected;
 
-        private Game1 game1;
+        
         private GamePlay _gamePlay;
 
         private float _gameOverScale = 2f;

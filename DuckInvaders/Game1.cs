@@ -82,7 +82,6 @@ namespace DuckInvaders
             GameBackgroundSprite = Backgrounds[SelectedBackgroundIndex];
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
-            //MisseLiv = Content.Load<Texture2D>("misseLIV");
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
             GameFont = Content.Load<SpriteFont>("font");
             _menu = new Menu(GameFont);
