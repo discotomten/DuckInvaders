@@ -50,7 +50,7 @@ namespace DuckInvaders
             previousKeyboard = Keyboard.GetState();
             currentKeyboard = previousKeyboard;
         }
-        public void Draw(SpriteBatch _spriteBatch)
+        public override void Draw(SpriteBatch _spriteBatch)
         {
             base.Draw(_spriteBatch);
         }
