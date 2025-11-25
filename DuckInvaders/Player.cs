@@ -38,29 +38,14 @@ namespace DuckInvaders
             }
         }
         public bool IsAlive => Health > 0;
-        private SpriteFont _font;
         private List<CannonBall> cannonBalls = new List<CannonBall>();
         private Game1 game1;
-
-        public Player(string name, Texture2D avatar, Vector2 startPosition)
-        {
-            Name = name;
-            Avatar = avatar;
-            Position = startPosition;
-
-        }
 
         public Player(Game1 game)
         {
             this.game1 = game;
         }
-        public Player(SpriteFont font)
-        {
-            this._font = font;
-        }
-
-        public Player() { }
-
+       
         public List<CannonBall> CannonBalls => cannonBalls;
         Texture2D _cannonballTexture;
 
