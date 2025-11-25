@@ -19,16 +19,16 @@ namespace DuckInvaders
         public static Texture2D GameBackgroundSprite { get; private set; }
         public static Texture2D[] Avatars { get; private set; }
         public static Texture2D MenuBackgroundTexture { get; private set; }
-        public static Texture2D[] Backgrounds { get; private set; }
+
+        private Texture2D[] _backgrounds;
         public static Texture2D HealthSymbol { get; private set; }
         
         public static int SelectedAvatarIndex { get; set; } = 0;
 
-        public static int SelectedAvatar { get; set; } = 0;
         public static int SelectedBackgroundIndex { get; set; } = 0;
-        public static int SelectedBackground { get; set; } = 0;
-        public static int ScreenWidth { get; set; } = 1280;
-        public static int ScreenHeight { get; set; } = 720;
+
+        private int _screenWidth = 1280;
+        private int _screenHeight = 720;
 
 
         Menu _menu = new Menu(GameFont);
@@ -44,8 +44,8 @@ namespace DuckInvaders
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            _graphics.PreferredBackBufferWidth = ScreenWidth;
-            _graphics.PreferredBackBufferHeight = ScreenHeight;
+            _graphics.PreferredBackBufferWidth = _screenWidth;
+            _graphics.PreferredBackBufferHeight = _screenHeight;
             _graphics.ApplyChanges();
         }
 
@@ -72,14 +72,14 @@ namespace DuckInvaders
                 Content.Load<Texture2D>("misse"),
                 Content.Load<Texture2D>("riddare"),
             };
-            Backgrounds  = new Texture2D[]
+            _backgrounds  = new Texture2D[]
             {
                 Content.Load<Texture2D>("gameBackground"),
                 Content.Load<Texture2D>("gameBackground2"),
                 Content.Load<Texture2D>("gameBackground3"),
             };
             MenuBackgroundTexture = Content.Load<Texture2D>("duckMenuBackground");
-            GameBackgroundSprite = Backgrounds[SelectedBackgroundIndex];
+            GameBackgroundSprite = _backgrounds[SelectedBackgroundIndex];
             _player.LoadContent(Content);
             _player.SetAvatar(Avatars[SelectedAvatarIndex]);
             HealthSymbol = Content.Load<Texture2D>("HealthTexture");
@@ -100,7 +100,6 @@ namespace DuckInvaders
             Resolution.Init(GraphicsDevice, 800, 450);
             Duck.ScreenWidth = Resolution.VirtualWidth;
             Duck.ScreenHeight = Resolution.VirtualHeight;
-            //Ta även bort denna om vi ej får till pixlarna
 
         }
 
@@ -127,7 +126,6 @@ namespace DuckInvaders
                     break;
                 case GameState.GameOver:
                     _gameOver.Update(gameTime);
-                    //TODO: Lägg till logik
                     break;
 
             }
@@ -139,7 +137,6 @@ namespace DuckInvaders
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
             Resolution.Apply(GraphicsDevice);
-            //Ta bort parametrar för _spriteBatch.Begin() om vi inte löser pixlarna
             _spriteBatch.Begin(transformMatrix: Resolution.GetScaleMatrix(),
                 samplerState: SamplerState.PointClamp);
 
@@ -151,27 +148,20 @@ namespace DuckInvaders
                 case GameState.Playing:
                     _gamePlay.DrawGamePlay(_spriteBatch);
                     break;
-
                 case GameState.AvatarSelector:
                     _avatarSelector.Draw(_spriteBatch);
                     break;
                 case GameState.BackgroundSelector:
                     _backgroundSelector.Draw(_spriteBatch);
                     break;
-
                 case GameState.HighScores:
                     _highScore.Draw(_spriteBatch);
                     break;
                 case GameState.GameOver:
                     _gameOver.Draw(_spriteBatch);
-
-
-
                     break;
 
             }
-
-
             _spriteBatch.End();
 
             base.Draw(gameTime);
@@ -180,12 +170,11 @@ namespace DuckInvaders
         {
             switch (selectedOption)
             {
-                //Vi kanske får göra detta på ett annat sätt?
                 case "Play":
                     _gamePlay.ResetGame();
                     _gamePlay.LoadContent(Content);
                     _player.SetAvatar(Avatars[SelectedAvatarIndex]);
-                    _gamePlay.SetBackground(Backgrounds[SelectedBackgroundIndex]);
+                    _gamePlay.SetBackground(_backgrounds[SelectedBackgroundIndex]);
                     gameState = GameState.Playing;
                     break;
                 case "ChangeAvatar":

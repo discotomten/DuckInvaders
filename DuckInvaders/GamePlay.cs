@@ -25,8 +25,8 @@ namespace DuckInvaders
         private float _scale = 0.5f;
         public bool WonGame { get; private set; } = false;
 
-        private float MegaDuckSpecialAttackTimer { get; set; }
-        private float MegaDuckSpecialAttackCooldown { get; set; }
+        private float _megaDuckSpecialAttackTimer;
+        private float _megaDuckSpecialAttackCooldown;
 
         private double _countdownTimer = 30;
       
@@ -228,8 +228,8 @@ namespace DuckInvaders
         private void InvokeMegaDuckSpecialAttack(GameTime gameTime)
         {
 
-            MegaDuckSpecialAttackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-            if (MegaDuckSpecialAttackTimer <= 0f)
+            _megaDuckSpecialAttackTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (_megaDuckSpecialAttackTimer <= 0f)
             {
                 foreach (var duck in _ducksen)
                 {
@@ -238,7 +238,7 @@ namespace DuckInvaders
                         megaDuck.SpecialAttack();
                     }
                 }
-                MegaDuckSpecialAttackTimer = MegaDuckSpecialAttackCooldown;
+                _megaDuckSpecialAttackTimer = _megaDuckSpecialAttackCooldown;
             }
         }
 
