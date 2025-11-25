@@ -27,24 +27,17 @@ public abstract class Duck
     public Vector2 Position { get; set; } = new Vector2(20, 30);
     protected float ShootTimer {  get; set; }
 
-    public Vector2 MidBoxPoint
-    {
-        get
-        {
-            return new Vector2(Position.X + Texture.Width / 2, Position.Y + Texture.Height /2);
-        }
-    }
-
     public Rectangle Hitbox
     {
         get
         {
-            return new Rectangle
-                ((int)MidBoxPoint.X,
-                (int)MidBoxPoint.Y,
-                Texture.Width,
-                Texture.Height
-                );
+            float scale = 0.6f;
+            int width = (int)(Texture.Width * scale);
+            int height = (int)(Texture.Height * scale);
+            int x = (int)(Position.X + (Texture.Width - width) / 2);
+            int y = (int)(Position.Y + (Texture.Height - height) / 2);
+
+            return new Rectangle(x, y, width, height);
         }
     }
     protected float ShootCooldown { get; set; }
@@ -107,9 +100,11 @@ public abstract class Duck
     }
 
     public void DrawDuck(SpriteBatch _spriteBatch)
-    {   
-        if(IsVisible)
+    {
+        if (IsVisible)
+        {
         _spriteBatch.Draw(Texture, Position, Color.White);
+        }
     }
 
 

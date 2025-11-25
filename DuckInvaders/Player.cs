@@ -23,23 +23,18 @@ namespace DuckInvaders
         private float speed = 5f;
         public Texture2D Avatar { get; set; }
         public Vector2 Position { get; set; }
-        public Vector2 MidBoxPoint
-        {
-            get
-            {
-                return new Vector2(Position.X + Avatar.Width / 2, Position.Y + Avatar.Height / 2);
-            }
-        }
+
         public Rectangle Hitbox
         {
             get
             {
-                return new Rectangle
-                    ((int)MidBoxPoint.X,
-                    (int)MidBoxPoint.Y,
-                    Avatar.Width,
-                    Avatar.Height
-                    );
+                float scale = 0.6f;
+                int width = (int)(Avatar.Width * scale);
+                int height = (int)(Avatar.Height * scale);
+                int x = (int)(Position.X + (Avatar.Width - width) / 2);
+                int y = (int)(Position.Y + (Avatar.Height - height) / 2);
+
+                return new Rectangle(x, y, width, height);
             }
         }
         public bool IsAlive => Health > 0;
@@ -119,7 +114,8 @@ namespace DuckInvaders
         public void PlayerDraw(SpriteBatch _spriteBatch)
         {
             _spriteBatch.Draw(Avatar, Position, Color.White);
-            
+
+
         }
 
         public void OnDeath()
@@ -148,14 +144,6 @@ namespace DuckInvaders
                 }
             }
             //TODO: Logik för när spelaren tar skada
-        }
-        public static void Shoot()
-        {
-            //TODO: Logik för när spelaren skjuter
-        }
-        public static void Move(Vector2 direction)
-        {
-            //TODO: Logik för när spelaren rör sig
         }
         private void Respawn()
         {
