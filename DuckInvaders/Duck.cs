@@ -103,6 +103,7 @@ public abstract class Duck
     {   
         if(IsVisible)
         _spriteBatch.Draw(Texture, Position, Color.White);
+        
     }
 
 
