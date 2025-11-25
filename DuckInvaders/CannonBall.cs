@@ -43,7 +43,7 @@ namespace DuckInvaders
         public void DrawBall(SpriteBatch spriteBatch)
         {
             if (IsActive)
-                spriteBatch.Draw(texture, Position, Color.White);
+                spriteBatch.Draw(_texture, _position, Color.White);
 
         }
 
