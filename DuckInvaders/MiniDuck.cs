@@ -10,8 +10,8 @@ namespace DuckInvaders;
 public class MiniDuck : Duck
 {
 
-    private float stealthTimer = 0f;
-    private float stealthInterval = 1.5f;
+    private float _stealthTimer = 0f;
+    private float _stealthInterval = 1.5f;
     public MiniDuck(Texture2D texture, Vector2 position, Texture2D cannonBallTexture)
         : base(
             score: 1,
@@ -42,12 +42,12 @@ public class MiniDuck : Duck
     public override void Update(GameTime gameTime, List<CannonBall> cannonBall)
     {
 
-        stealthTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _stealthTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        if (stealthTimer >= stealthInterval)
+        if (_stealthTimer >= _stealthInterval)
         {
             IsVisible = !IsVisible;
-            stealthTimer = 0f;
+            _stealthTimer = 0f;
         }
 
         base.Update(gameTime, cannonBall);

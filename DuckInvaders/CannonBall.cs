@@ -10,23 +10,23 @@ namespace DuckInvaders
 {
     public class CannonBall
     {
-        public Vector2 Position { get; set; }
-        public Vector2 Velocity { get; set; }
+        private Vector2 _position { get; set; }
+        private Vector2 Velocity { get; set; }
 
-        private Texture2D texture;
+        private Texture2D _texture;
 
         public bool IsActive { get; set; } = true;
 
         public float Scale { get; set; } = 0f;
 
-        public Rectangle BoundingBox => new Rectangle((int)Position.X,
-            (int)Position.Y,
-            texture.Width,
-            texture.Height);
+        public Rectangle BoundingBox => new Rectangle((int)_position.X,
+            (int)_position.Y,
+            _texture.Width,
+            _texture.Height);
         public CannonBall(Texture2D texture, Vector2 startPosition, Vector2 direction, float speed) 
         {
-            this.texture = texture;
-            Position = startPosition;
+            this._texture = texture;
+            _position = startPosition;
             Velocity = direction * speed;
         }
 
@@ -34,16 +34,16 @@ namespace DuckInvaders
 
         public void UpdateBall(GameTime gameTime)
         {
-            Position += Velocity;
+            _position += Velocity;
 
             //Inaktivera om den går utanför skärmen
-            if (Position.X < 0 || Position.X > 800 || Position.Y < 0 || Position.Y > 480)
+            if (_position.X < 0 || _position.X > 800 || _position.Y < 0 || _position.Y > 480)
                 IsActive = false;
         }
         public void DrawBall(SpriteBatch spriteBatch)
         {
             if (IsActive)
-                spriteBatch.Draw(texture, Position, Color.White);
+                spriteBatch.Draw(_texture, _position, Color.White);
 
         }
 
@@ -51,14 +51,14 @@ namespace DuckInvaders
         {
             if (IsActive)
             {
-                spriteBatch.Draw(texture, Position, null, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
+                spriteBatch.Draw(_texture, _position, null, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
             }  
         }
         
         public void DrawDuckBall(SpriteBatch spriteBatch)
         {
             if(IsActive)
-            spriteBatch.Draw(texture, Position, Color.Red);
+            spriteBatch.Draw(_texture, _position, Color.Red);
         }
        
     }
