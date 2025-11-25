@@ -150,14 +150,6 @@ namespace DuckInvaders
             }
             //TODO: Logik för när spelaren tar skada
         }
-        public static void Shoot()
-        {
-            //TODO: Logik för när spelaren skjuter
-        }
-        public static void Move(Vector2 direction)
-        {
-            //TODO: Logik för när spelaren rör sig
-        }
         private void Respawn()
         {
             Health = 5;
