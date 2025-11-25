@@ -28,12 +28,13 @@ namespace DuckInvaders
         {
             get
             {
-                return new Rectangle
-                    ((int)MidBoxPoint.X,
-                    (int)MidBoxPoint.Y,
-                    Avatar.Width,
-                    Avatar.Height
-                    );
+                float scale = 0.6f;
+                int width = (int)(Avatar.Width * scale);
+                int height = (int)(Avatar.Height * scale);
+                int x = (int)(Position.X + (Avatar.Width - width) / 2);
+                int y = (int)(Position.Y + (Avatar.Height - height) / 2);
+
+                return new Rectangle(x, y, width, height);
             }
         }
         public bool IsAlive => Health > 0;
