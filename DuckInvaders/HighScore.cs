@@ -20,9 +20,9 @@ namespace DuckInvaders
     {
         private SpriteFont _font;
         private string MenuHeader { get; } = "High Scores";
-        private KeyboardState currentKeyboard;
-        private KeyboardState previousKeyboard;
-        private static readonly string filePath = "highscores.json";
+        private KeyboardState _currentKeyboard;
+        private KeyboardState _previousKeyboard;
+        private static readonly string _filePath = "highscores.json";
         public event Action<string> OnMenuOptionSelected;
 
         private static List<Score> HighScores { get; set; } = new List<Score>();
@@ -40,32 +40,32 @@ namespace DuckInvaders
         public static void Serialize()
         {
             string json = JsonSerializer.Serialize(HighScores, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(filePath, json);
+            File.WriteAllText(_filePath, json);
         }
         public static void Deserialize()
         {
-            if (!File.Exists(filePath))
+            if (!File.Exists(_filePath))
             {
                 HighScores = new List<Score> { };
                 return;
             }
-            string json = File.ReadAllText(filePath);
+            string json = File.ReadAllText(_filePath);
             HighScores = JsonSerializer.Deserialize<List<Score>>(json) ?? new List<Score>();
             HighScores = HighScores.OrderByDescending(s => s.PlayerScore).ToList();
         }
         
         public void Update(Game1 game)
         {
-            currentKeyboard = Keyboard.GetState();
+            _currentKeyboard = Keyboard.GetState();
             if (IsKeyPressed(Keys.Escape))
             {
                 OnMenuOptionSelected?.Invoke("ReturnToMenu");
             }
-            previousKeyboard = currentKeyboard;
+            _previousKeyboard = _currentKeyboard;
         }
         private bool IsKeyPressed(Keys key)
         {
-            return currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
+            return _currentKeyboard.IsKeyDown(key) && _previousKeyboard.IsKeyUp(key);
         }
         public void Draw(SpriteBatch _spriteBatch)
         {
