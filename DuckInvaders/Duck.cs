@@ -100,10 +100,11 @@ public abstract class Duck
     }
 
     public void DrawDuck(SpriteBatch _spriteBatch)
-    {   
-        if(IsVisible)
+    {
+        if (IsVisible)
+        {
         _spriteBatch.Draw(Texture, Position, Color.White);
-        
+        }
     }
 
 

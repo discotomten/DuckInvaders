@@ -114,6 +114,8 @@ namespace DuckInvaders
         public void PlayerDraw(SpriteBatch _spriteBatch)
         {
             _spriteBatch.Draw(Avatar, Position, Color.White);
+
+
         }
 
         public void OnDeath()
