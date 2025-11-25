@@ -10,9 +10,9 @@ namespace DuckInvaders
         private SpriteFont _font;
         private string _nameInput = "";
         private Player _player;
-        private KeyboardState previousKeyboardState;
-        private float blinkTimer = 0f;
-        private bool showGameOver = false;
+        private KeyboardState _previousKeyboardState;
+        private float _blinkTimer = 0f;
+        private bool _showGameOver = false;
         public event Action<string> OnMenuOptionSelected;
 
         
@@ -23,7 +23,6 @@ namespace DuckInvaders
         private Vector2 _gameOverShadowPos;
         private Vector2 _shadowPos;
         private Vector2 _pos;
-        //private float headerScale;
         
         public GameOver(SpriteFont font, Player player, GamePlay gamePlay)
         {
@@ -31,7 +30,7 @@ namespace DuckInvaders
             this._player = player;
             this._gamePlay = gamePlay;
 
-            previousKeyboardState = Keyboard.GetState();
+            _previousKeyboardState = Keyboard.GetState();
         }
         
         public void Update(GameTime gameTime)
@@ -40,8 +39,7 @@ namespace DuckInvaders
 
             foreach (var key in k.GetPressedKeys())
             {
-                // Kontrollera om key just trycktes ner
-                if (previousKeyboardState.IsKeyUp(key))
+                if (_previousKeyboardState.IsKeyUp(key))
                 {
                     if (key == Keys.Enter)
                     {
@@ -65,14 +63,14 @@ namespace DuckInvaders
                 }
             }
             // Blink-effekt för GAME OVER & Vinst
-            blinkTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+            _blinkTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-                if (blinkTimer >= 0.4f) 
+                if (_blinkTimer >= 0.4f) 
                 {
-                    showGameOver = !showGameOver;
-                    blinkTimer = 0f;
+                    _showGameOver = !_showGameOver;
+                    _blinkTimer = 0f;
                 }
-                previousKeyboardState = k;
+                _previousKeyboardState = k;
         }
 
         public void Draw(SpriteBatch spriteBatch)
@@ -134,7 +132,7 @@ namespace DuckInvaders
         public void DrawGameOver(SpriteBatch spriteBatch)
         {
 
-            if (showGameOver)
+            if (_showGameOver)
             {
               spriteBatch.DrawString(_font, "GAME OVER", _gameOverShadowPos, 
                   Color.Black, 0f, Vector2.Zero, _gameOverScale, SpriteEffects.None, 0f);
@@ -146,7 +144,7 @@ namespace DuckInvaders
         public void DrawVictory(SpriteBatch spriteBatch)
         {
 
-            if (showGameOver)
+            if (_showGameOver)
             {
                 spriteBatch.DrawString(_font, "VICTORY", _gameOverShadowPos, 
                     Color.Black, 0f, Vector2.Zero, _gameOverScale, SpriteEffects.None, 0f);

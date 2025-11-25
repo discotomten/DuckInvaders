@@ -25,9 +25,8 @@ namespace DuckInvaders
         
         public static int SelectedAvatarIndex { get; set; } = 0;
 
-        //public static int SelectedAvatar { get; set; } = 0;
         public static int SelectedBackgroundIndex { get; set; } = 0;
-        //public static int SelectedBackground { get; set; } = 0;
+
         private int _screenWidth = 1280;
         private int _screenHeight = 720;
 
