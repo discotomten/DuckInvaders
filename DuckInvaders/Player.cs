@@ -23,13 +23,7 @@ namespace DuckInvaders
         private float speed = 5f;
         public Texture2D Avatar { get; set; }
         public Vector2 Position { get; set; }
-        public Vector2 MidBoxPoint
-        {
-            get
-            {
-                return new Vector2(Position.X + Avatar.Width / 2, Position.Y + Avatar.Height / 2);
-            }
-        }
+
         public Rectangle Hitbox
         {
             get
@@ -119,7 +113,13 @@ namespace DuckInvaders
         public void PlayerDraw(SpriteBatch _spriteBatch)
         {
             _spriteBatch.Draw(Avatar, Position, Color.White);
-            
+            //Draw a rectangle around the player hitbox for testing
+            Texture2D rectTexture = new Texture2D(_spriteBatch.GraphicsDevice, Hitbox.Width, Hitbox.Height);
+            Color[] data = new Color[Hitbox.Width * Hitbox.Height];
+            for (int i = 0; i < data.Length; i++) data[i] = Color.Red * 0.3f;
+            rectTexture.SetData(data);
+            _spriteBatch.Draw(rectTexture, new Vector2(Hitbox.X, Hitbox.Y), Color.White);
+
         }
 
         public void OnDeath()
