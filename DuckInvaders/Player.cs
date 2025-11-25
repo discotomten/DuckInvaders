@@ -20,7 +20,7 @@ namespace DuckInvaders
         public int Health { get; set; } = 5;
         public int Lives { get; set; } = 3;
         public int Score { get; set; } = 0;
-        private float speed = 5f;
+        private readonly float _speed = 5f;
         public Texture2D Avatar { get; set; }
         public Vector2 Position { get; set; }
 
@@ -83,11 +83,11 @@ namespace DuckInvaders
             
             if (keyboardState.IsKeyDown(Keys.Left))
             {
-                Position = new Vector2(Position.X - speed, Position.Y);
+                Position = new Vector2(Position.X - _speed, Position.Y);
             }
             if (keyboardState.IsKeyDown(Keys.Right))
             {
-                Position = new Vector2(Position.X + speed, Position.Y);
+                Position = new Vector2(Position.X + _speed, Position.Y);
             }
             //Kan behöva kolla i dessa värden beroenden på hur de fungerar med andra avatarer
             if (Position.X < 0)
