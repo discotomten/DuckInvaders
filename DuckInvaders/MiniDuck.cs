@@ -22,7 +22,7 @@ public class MiniDuck : Duck
             position: position,
             cannonBallTexture: cannonBallTexture,
             shootTimer: 2f, 
-            shootCoolDown: 2f //Väntar 3sek
+            shootCoolDown: 2f 
             )
     { 
     }

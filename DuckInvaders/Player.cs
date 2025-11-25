@@ -15,7 +15,7 @@ namespace DuckInvaders
 {
     public class Player
     {
-        //Kan behöva ändra åtkomstnivåer för properties/metoder, men det märker vi senare 
+        
         public string Name { get; set; }
         public int Health { get; set; } = 5;
         public int Lives { get; set; } = 3;
@@ -47,7 +47,7 @@ namespace DuckInvaders
             Name = name;
             Avatar = avatar;
             Position = startPosition;
-            
+
         }
 
         public Player(Game1 game)
@@ -74,7 +74,7 @@ namespace DuckInvaders
             Avatar = avatar;
         }
 
-        //Gör så att man inte kan spamma skott
+        
         KeyboardState previousKeyboard;
         public void Update(GameTime gameTime)
         {
@@ -89,7 +89,7 @@ namespace DuckInvaders
             {
                 Position = new Vector2(Position.X + _speed, Position.Y);
             }
-            //Kan behöva kolla i dessa värden beroenden på hur de fungerar med andra avatarer
+            
             if (Position.X < 0)
             {
                 Position = new Vector2(0, Position.Y);
@@ -98,7 +98,7 @@ namespace DuckInvaders
             {
                 Position = new Vector2(780, Position.Y);
             }
-            //Skjutlogiken för Avataren
+            
             if (keyboardState.IsKeyDown(Keys.Space) && previousKeyboard.IsKeyUp(Keys.Space))
             {
                 Vector2 startPos = Position;
@@ -123,7 +123,7 @@ namespace DuckInvaders
             game1.gameState = GameState.GameOver;
         }
 
-        //Lite logik som förhoppningsvis funkar 
+        
         public void OnDamage(int damage)
         {
             if(!IsAlive) 
@@ -143,7 +143,7 @@ namespace DuckInvaders
                     OnDeath();
                 }
             }
-            //TODO: Logik för när spelaren tar skada
+            
         }
         private void Respawn()
         {

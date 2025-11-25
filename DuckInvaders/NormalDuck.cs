@@ -16,7 +16,7 @@ public class NormalDuck : Duck
             position: position,
             cannonBallTexture: cannonBallTexture,
             shootTimer: 4f,
-            shootCoolDown: 4f //Väntar 4sek
+            shootCoolDown: 4f 
             )
     {   
     }
